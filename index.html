@@ -1,0 +1,2933 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="oled">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#08090f" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nexisity" />
+  <meta name="description" content="Nexisity — Your All-in-One Study Space. Offline-first Study OS with FSRS flashcards, Pomodoro timer, synthesized ambient music, smart notes, built-in AI tutor, and Capture Hub." />
+  <meta property="og:title" content="Nexisity — Your All-in-One Study Space." />
+  <meta property="og:description" content="Your personal offline-first Study OS: FSRS flashcards, Pomodoro timer, synthesized focus music, smart notes, built-in AI tutor, and OCR/PDF/Voice capture." />
+  <meta property="og:type" content="website" />
+  <title>Nexisity — Your All-in-One Study Space.</title>
+  <!-- Exact Nexisity Brand Emblem: Indigo-to-Royal-Blue Squircle (#4338ca -> #6366f1) + Bold Geometric White 'N' + Solid Cyan Top-Right Dot (#38bdf8) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='56' y2='56' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%234338ca'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='56' height='56' rx='15' fill='url(%23g)'/%3E%3Cpath d='M17.5 40V16H22.4L33.6 32.2V16H38.5V40H33.6L22.4 23.8V40H17.5Z' fill='%23ffffff'/%3E%3Ccircle cx='39.8' cy='15.8' r='4.2' fill='%2338bdf8'/%3E%3C/svg%3E" />
+  <style>
+    :root, [data-theme="oled"] {
+      --bg: #08090f;
+      --bg-grad-1: rgba(99, 102, 241, 0.18);
+      --bg-grad-2: rgba(56, 189, 248, 0.11);
+      --surface: #0f1422;
+      --surface-2: #161d30;
+      --glass: rgba(15, 20, 34, 0.86);
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --good: #10b981;
+      --warn: #f59e0b;
+      --bad: #f43f5e;
+      --grid-line: rgba(129, 140, 248, 0.07);
+      --shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.68);
+    }
+
+    [data-theme="sepia"] {
+      --bg: #f5efe6;
+      --bg-grad-1: rgba(180, 83, 9, 0.11);
+      --bg-grad-2: rgba(13, 148, 136, 0.08);
+      --surface: #fcf8f0;
+      --surface-2: #efe6d5;
+      --glass: rgba(252, 248, 240, 0.88);
+      --border: rgba(120, 85, 45, 0.18);
+      --text: #2c2216;
+      --muted: #6e5a44;
+      --accent: #b45309;
+      --accent-hover: #92400e;
+      --accent-soft: rgba(180, 83, 9, 0.14);
+      --good: #0f766e;
+      --warn: #d97706;
+      --bad: #be123c;
+      --grid-line: rgba(120, 85, 45, 0.08);
+      --shadow: 0 14px 32px -14px rgba(66, 44, 18, 0.18);
+    }
+
+    [data-theme="daylight"] {
+      --bg: #f8fafc;
+      --bg-grad-1: rgba(79, 70, 229, 0.10);
+      --bg-grad-2: rgba(14, 165, 233, 0.09);
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --glass: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --good: #059669;
+      --warn: #d97706;
+      --bad: #e11d48;
+      --grid-line: rgba(79, 70, 229, 0.06);
+      --shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.12);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .bg-mesh {
+      background-image:
+        radial-gradient(circle at 15% 12%, var(--bg-grad-1), transparent 46%),
+        radial-gradient(circle at 88% 82%, var(--bg-grad-2), transparent 46%),
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    .hidden { display: none !important; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-sm {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #ffffff; box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.5); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-install {
+      background: linear-gradient(135deg, #4338ca, #6366f1);
+      color: #ffffff;
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.55);
+    }
+    .btn-soft { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-soft:hover { border-color: var(--accent); }
+    .btn-good { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.35); color: var(--good); }
+    .btn-warn { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.35); color: var(--warn); }
+    .btn-bad { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.32); color: var(--bad); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
+    .textarea { resize: vertical; min-height: 96px; line-height: 1.55; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .pill-good {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--good);
+    }
+    .muted { color: var(--muted); }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Nexisity Brand Emblem */
+    .nx-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px -6px rgba(99, 102, 241, 0.58);
+    }
+    .nx-emblem svg { display: block; width: 100%; height: 100%; }
+
+    /* User Avatar Badge */
+    .avatar-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #ffffff;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .avatar-badge:hover { transform: scale(1.04); border-color: var(--accent); }
+    .avatar-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* App Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 252px;
+      flex-shrink: 0;
+      padding: 18px 14px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 18px 18px 98px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .nav-item {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 800; }
+
+    /* Mobile Bottom Bar */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 40;
+      border-radius: 22px;
+      padding: 7px 6px;
+      align-items: center;
+      justify-content: space-around;
+      box-shadow: var(--shadow);
+    }
+    .bnav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .bnav-btn.active { color: var(--accent); background: var(--accent-soft); }
+    .bnav-cap {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border: none;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.48);
+    }
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .bottom-nav { display: flex; }
+      .main-area { padding: 14px 14px 96px; }
+    }
+
+    /* 8 Subject Cover Banners */
+    .indigo-grid { background: radial-gradient(circle at 85% 20%, rgba(129,140,248,0.5), transparent 55%), linear-gradient(135deg, #1e1b4b, #4338ca); }
+    .emerald-waves { background: radial-gradient(circle at 85% 20%, rgba(52,211,153,0.45), transparent 55%), linear-gradient(135deg, #064e3b, #059669); }
+    .amber-topo { background: radial-gradient(circle at 85% 20%, rgba(251,191,36,0.45), transparent 55%), linear-gradient(135deg, #451a03, #b45309); }
+    .rose-mesh { background: radial-gradient(circle at 85% 20%, rgba(251,113,133,0.45), transparent 55%), linear-gradient(135deg, #4c0519, #be123c); }
+    .cyan-circuit { background: radial-gradient(circle at 85% 20%, rgba(34,211,238,0.45), transparent 55%), linear-gradient(135deg, #083344, #0e7490); }
+    .violet-prism { background: radial-gradient(circle at 85% 20%, rgba(192,132,252,0.45), transparent 55%), linear-gradient(135deg, #2e1065, #6d28d9); }
+    .slate-lines { background: radial-gradient(circle at 85% 20%, rgba(148,163,184,0.40), transparent 55%), linear-gradient(135deg, #0f172a, #334155); }
+    .teal-dots { background: radial-gradient(circle at 85% 20%, rgba(45,212,191,0.45), transparent 55%), linear-gradient(135deg, #042f2e, #0f766e); }
+
+    .subj-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 16px;
+      color: #ffffff;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .subj-svg-bg {
+      position: absolute;
+      right: -12px;
+      bottom: -14px;
+      width: 110px;
+      height: 110px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    /* 3D Flashcard Flip */
+    .flip-scene { perspective: 1000px; min-height: 220px; cursor: pointer; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-scene.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .flip-back { transform: rotateY(180deg); background: var(--surface-2); }
+
+    /* Heatmap (30 days in 3x10 grid) */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .hm-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .hm-1 { background: rgba(99, 102, 241, 0.35); border-color: rgba(99, 102, 241, 0.45); }
+    .hm-2 { background: rgba(99, 102, 241, 0.65); border-color: rgba(99, 102, 241, 0.75); }
+    .hm-3 { background: var(--good); border-color: var(--good); }
+
+    /* Pomodoro Ring & Daily Recall Ring */
+    .pomo-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pomo-svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+    .pomo-center { position: relative; z-index: 1; text-align: center; }
+
+    .goal-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .goal-ring-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+
+    .sound-tile {
+      padding: 13px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .sound-tile.playing { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--good));
+      transition: width 0.25s ease;
+    }
+
+    /* Pulse & Modal & Toast */
+    @keyframes pulseMic {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.5; }
+    }
+    .mic-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f43f5e;
+      animation: pulseMic 1.1s infinite;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .toast-box {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 80;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+    .ad-slot {
+      border: 1px dashed var(--border);
+      background: var(--surface-2);
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-size: 12px;
+    }
+    #err-banner {
+      display: none;
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 9999;
+      background: #4c0519;
+      color: #ffe4e6;
+      border: 1px solid #f43f5e;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="bg-mesh">
+  <div id="err-banner"></div>
+  <div id="root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+    window.onerror = function (msg, url, line) {
+      var b = document.getElementById('err-banner');
+      if (b) {
+        b.style.display = 'block';
+        b.textContent = 'Runtime Notice: ' + msg + (line ? ' (Line ' + line + ')' : '');
+      }
+      return false;
+    };
+
+    window.deferredInstallPrompt = null;
+    window.nexisityAppInstalled = false;
+
+    (function () {
+      'use strict';
+
+      var USERS_KEY = 'nexisity_users_v6';
+      var SESSION_KEY = 'nexisity_session_v6';
+      var THEME_KEY = 'nexisity_theme_v6';
+
+      var COVER_THEMES = [
+        { id: 'indigo-grid', label: 'Indigo Grid' },
+        { id: 'emerald-waves', label: 'Emerald Waves' },
+        { id: 'amber-topo', label: 'Amber Topo' },
+        { id: 'rose-mesh', label: 'Rose Mesh' },
+        { id: 'cyan-circuit', label: 'Cyan Circuit' },
+        { id: 'violet-prism', label: 'Violet Prism' },
+        { id: 'slate-lines', label: 'Slate Lines' },
+        { id: 'teal-dots', label: 'Teal Dots' }
+      ];
+
+      var AVATAR_RINGS = [
+        { id: 'indigo', label: 'Indigo', bg: 'linear-gradient(135deg, #4338ca, #6366f1)' },
+        { id: 'emerald', label: 'Emerald', bg: 'linear-gradient(135deg, #047857, #10b981)' },
+        { id: 'rose', label: 'Rose', bg: 'linear-gradient(135deg, #be123c, #fb7185)' },
+        { id: 'amber', label: 'Amber', bg: 'linear-gradient(135deg, #b45309, #f59e0b)' },
+        { id: 'cyan', label: 'Cyan', bg: 'linear-gradient(135deg, #0e7490, #38bdf8)' },
+        { id: 'violet', label: 'Violet', bg: 'linear-gradient(135deg, #6d28d9, #a855f7)' },
+        { id: 'slate', label: 'Slate', bg: 'linear-gradient(135deg, #1e293b, #475569)' },
+        { id: 'sunset', label: 'Sunset', bg: 'linear-gradient(135deg, #c2410c, #ec4899)' }
+      ];
+
+      var AVATAR_PRESETS = [
+        'Initial', '🎓', '📚', '🧠', '⚡', '🚀',
+        '🔬', '💻', '🩺', '⚖️', '🎨', '✨'
+      ];
+
+      var state = {
+        theme: localStorage.getItem(THEME_KEY) || 'oled',
+        user: null,
+        authMode: 'signin',
+        tab: 'home',
+        selectedSubjectId: '',
+        captureOpen: false,
+        subjectModalOpen: false,
+        profileModalOpen: false,
+        installModalOpen: false,
+        canNativeInstall: false,
+        isInstalledStandalone: false,
+        editingNoteId: '',
+        noteMode: 'standard',
+        cardIndex: 0,
+        cardFlipped: false,
+        typeAnswer: '',
+        typeFeedback: '',
+        aiInput: '',
+        aiOutput: '',
+        examQuestions: [],
+        examAnswers: {},
+        examSubmitted: false,
+        planSubTab: 'timer',
+        scheduleDayFilter: 'All',
+        pomoMode: 'focus25',
+        pomoDurationSec: 25 * 60,
+        pomoRemainingSec: 25 * 60,
+        pomoRunning: false,
+        pomoCustomMins: 30,
+        ambientTrack: 'none',
+        ambientVolume: 0.45,
+        captureText: '',
+        captureSubjectId: '',
+        ocrPreviewUrl: '',
+        ocrStatus: '',
+        ocrProgress: 0,
+        ocrBusy: false,
+        dictating: false,
+        dictationStatus: '',
+        audioRecording: false,
+        audioUrl: '',
+        audioFileName: '',
+        pdfStatus: '',
+        data: null
+      };
+
+      var recognition = null;
+      var dictationBuffer = '';
+      var mediaRecorder = null;
+      var audioChunks = [];
+      var pomoInterval = null;
+      var loadedScripts = {};
+
+      // Offline Web Audio Synthesizer
+      var audioCtx = null;
+      var masterGain = null;
+      var activeNodes = [];
+      var chordTimer = null;
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Check Standalone Installed Mode
+      function checkStandaloneMode() {
+        var mq = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches;
+        var iosSa = window.navigator && window.navigator.standalone === true;
+        state.isInstalledStandalone = !!(mq || iosSa || window.nexisityAppInstalled);
+      }
+
+      // Detect Embedded Sandbox / Preview Frame
+      function isSandboxedPreview() {
+        var inIframe = false;
+        try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+        var host = (window.location && window.location.hostname) || '';
+        return inIframe || host.indexOf('googleusercontent.com') !== -1 || window.location.protocol === 'srcdoc:';
+      }
+
+      // Native PWA Install Prompt Listeners
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.deferredInstallPrompt = e;
+        state.canNativeInstall = true;
+        render();
+      });
+
+      window.addEventListener('appinstalled', function () {
+        window.deferredInstallPrompt = null;
+        window.nexisityAppInstalled = true;
+        state.canNativeInstall = false;
+        state.isInstalledStandalone = true;
+        state.installModalOpen = false;
+        toast('Nexisity installed on your device!');
+        render();
+      });
+
+      function triggerInstallFlow() {
+        if (window.deferredInstallPrompt) {
+          var promptEvent = window.deferredInstallPrompt;
+          promptEvent.prompt();
+          promptEvent.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') {
+              window.deferredInstallPrompt = null;
+              state.canNativeInstall = false;
+              toast('Installing Nexisity...');
+            } else {
+              state.installModalOpen = true;
+            }
+            render();
+          }).catch(function () {
+            state.installModalOpen = true;
+            render();
+          });
+        } else {
+          state.installModalOpen = true;
+          render();
+        }
+      }
+
+      // Exact Nexisity Brand Emblem:
+      // Rounded indigo-to-royal-blue squircle (#4338ca -> #6366f1), crisp geometric bold white 'N',
+      // and a solid cyan/sky-blue circular dot (#38bdf8) perched cleanly on the top-right corner of the 'N'.
+      function brandLogoSvg(size, uid) {
+        var gid = 'nxSqGrad_' + (uid || size);
+        var radius = Math.round(size * (15 / 56));
+        return '<span class="nx-emblem" style="width:' + size + 'px;height:' + size + 'px;border-radius:' + radius + 'px">' +
+          '<svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+              '<linearGradient id="' + gid + '" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">' +
+                '<stop offset="0%" stop-color="#4338ca"/>' +
+                '<stop offset="100%" stop-color="#6366f1"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="56" height="56" rx="15" fill="url(#' + gid + ')"/>' +
+            '<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="14.25" stroke="rgba(255,255,255,0.20)" stroke-width="1.5"/>' +
+            '<path d="M17.5 40V16H22.4L33.6 32.2V16H38.5V40H33.6L22.4 23.8V40H17.5Z" fill="#ffffff"/>' +
+            '<circle cx=' + '"39.8" cy="15.8" r="4.2" fill="#38bdf8"/>' +
+          '</svg>' +
+        '</span>';
+      }
+
+      function getAvatarRingBg(ringId) {
+        var found = AVATAR_RINGS.find(function (r) { return r.id === ringId; });
+        return found ? found.bg : AVATAR_RINGS[0].bg;
+      }
+
+      function renderUserAvatar(size, clickable) {
+        var prof = (state.data && state.data.profile) || {};
+        var name = (state.user && state.user.name) || 'S';
+        var initial = name.trim().charAt(0).toUpperCase() || 'S';
+        var bg = getAvatarRingBg(prof.avatarRing || 'indigo');
+        var fontSize = Math.round(size * 0.44);
+        var act = clickable ? ' data-action="open-profile" title="Edit Profile & Avatar"' : '';
+        if (prof.avatarPhoto) {
+          return '<span' + act + ' class="avatar-badge" style="width:' + size + 'px;height:' + size + 'px;background:' + bg + '">' +
+            '<img src="' + esc(prof.avatarPhoto) + '" alt="' + esc(name) + '" />' +
+          '</span>';
+        }
+        var glyph = (prof.avatarPreset && prof.avatarPreset !== 'Initial') ? prof.avatarPreset : initial;
+        return '<span' + act + ' class="avatar-badge" style="width:' + size + 'px;height:' + size + 'px;background:' + bg + ';font-size:' + fontSize + 'px">' +
+          esc(glyph) +
+        '</span>';
+      }
+
+      function compressAvatarFile(file, callback) {
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var size = 200;
+            var c = document.createElement('canvas');
+            c.width = size;
+            c.height = size;
+            var ctx = c.getContext('2d');
+            var minSide = Math.min(img.width, img.height);
+            var sx = (img.width - minSide) / 2;
+            var sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            callback(c.toDataURL('image/jpeg', 0.84));
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function todayKey() {
+        var d = new Date();
+        var m = d.getMonth() + 1;
+        var day = d.getDate();
+        return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+      }
+
+      function toast(msg) {
+        var root = document.getElementById('toast-root');
+        if (!root) return;
+        var el = document.createElement('div');
+        el.className = 'toast-box';
+        el.textContent = msg;
+        root.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 2800);
+      }
+
+      function applyTheme(t) {
+        state.theme = t;
+        localStorage.setItem(THEME_KEY, t);
+        document.documentElement.setAttribute('data-theme', t);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) {
+          meta.setAttribute('content', t === 'oled' ? '#08090f' : t === 'sepia' ? '#f5efe6' : '#f8fafc');
+        }
+      }
+
+      // 100% Blank-Slate User State
+      function createBlankUserData() {
+        return {
+          profile: {
+            bio: '',
+            level: '',
+            avatarPhoto: '',
+            avatarPreset: 'Initial',
+            avatarRing: 'indigo'
+          },
+          subjects: [],
+          notes: [],
+          cards: [],
+          mistakes: [],
+          schedules: [],
+          habits: [],
+          activityLog: {},
+          reviewsTodayDate: todayKey(),
+          reviewsTodayCount: 0,
+          dailyReviewGoal: 30,
+          streak: 0,
+          totalMinutes: 0
+        };
+      }
+
+      function getUsers() {
+        try {
+          return JSON.parse(localStorage.getItem(USERS_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveUsers(u) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(u));
+      }
+
+      function userStorageKey(email) {
+        return 'nexisity_data_v6_' + email.toLowerCase();
+      }
+
+      function loadUserData(email) {
+        try {
+          var raw = localStorage.getItem(userStorageKey(email));
+          if (!raw) return createBlankUserData();
+          var p = JSON.parse(raw);
+          var isToday = p.reviewsTodayDate === todayKey();
+          var prof = p.profile && typeof p.profile === 'object' ? p.profile : {};
+          return {
+            profile: {
+              bio: typeof prof.bio === 'string' ? prof.bio : '',
+              level: typeof prof.level === 'string' ? prof.level : '',
+              avatarPhoto: typeof prof.avatarPhoto === 'string' ? prof.avatarPhoto : '',
+              avatarPreset: typeof prof.avatarPreset === 'string' ? prof.avatarPreset : 'Initial',
+              avatarRing: typeof prof.avatarRing === 'string' ? prof.avatarRing : 'indigo'
+            },
+            subjects: Array.isArray(p.subjects) ? p.subjects : [],
+            notes: Array.isArray(p.notes) ? p.notes : [],
+            cards: Array.isArray(p.cards) ? p.cards : [],
+            mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
+            schedules: Array.isArray(p.schedules) ? p.schedules : [],
+            habits: Array.isArray(p.habits) ? p.habits : [],
+            activityLog: p.activityLog && typeof p.activityLog === 'object' ? p.activityLog : {},
+            reviewsTodayDate: todayKey(),
+            reviewsTodayCount: isToday && typeof p.reviewsTodayCount === 'number' ? p.reviewsTodayCount : 0,
+            dailyReviewGoal: typeof p.dailyReviewGoal === 'number' ? p.dailyReviewGoal : 30,
+            streak: typeof p.streak === 'number' ? p.streak : 0,
+            totalMinutes: typeof p.totalMinutes === 'number' ? p.totalMinutes : 0
+          };
+        } catch (e) {
+          return createBlankUserData();
+        }
+      }
+
+      function saveUserData() {
+        if (!state.user || !state.data) return;
+        localStorage.setItem(userStorageKey(state.user.email), JSON.stringify(state.data));
+      }
+
+      function logStudyActivity(mins) {
+        if (!state.data) return;
+        var k = todayKey();
+        var prev = state.data.activityLog[k] || 0;
+        state.data.activityLog[k] = prev + (mins || 1);
+        state.data.totalMinutes += (mins || 1);
+        var streak = 0;
+        var d = new Date();
+        while (true) {
+          var m = d.getMonth() + 1;
+          var day = d.getDate();
+          var key = d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+          if ((state.data.activityLog[key] || 0) > 0) {
+            streak++;
+            d.setDate(d.getDate() - 1);
+          } else {
+            break;
+          }
+        }
+        state.data.streak = streak;
+        saveUserData();
+      }
+
+      function loadExternalScript(url) {
+        if (loadedScripts[url]) return loadedScripts[url];
+        loadedScripts[url] = new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = function () {
+            delete loadedScripts[url];
+            reject(new Error('Failed to load ' + url));
+          };
+          document.head.appendChild(s);
+        });
+        return loadedScripts[url];
+      }
+
+      // Offline Ambient Web Audio Synthesizer
+      function ensureAudio() {
+        var Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) {
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = state.ambientVolume;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function stopAmbientSound() {
+        if (chordTimer) {
+          clearInterval(chordTimer);
+          chordTimer = null;
+        }
+        activeNodes.forEach(function (n) {
+          try {
+            if (n.stop) n.stop();
+            if (n.disconnect) n.disconnect();
+          } catch (e) {}
+        });
+        activeNodes = [];
+      }
+
+      function createNoiseBuffer(ctx, type) {
+        var len = ctx.sampleRate * 2;
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var out = buf.getChannelData(0);
+        var last = 0;
+        for (var i = 0; i < len; i++) {
+          var white = Math.random() * 2 - 1;
+          if (type === 'brown') {
+            out[i] = (last + 0.02 * white) / 1.02;
+            last = out[i];
+            out[i] *= 3.2;
+          } else {
+            out[i] = white * 0.45;
+          }
+        }
+        return buf;
+      }
+
+      function startAmbientTrack(track) {
+        stopAmbientSound();
+        state.ambientTrack = track;
+        if (track === 'none') {
+          render();
+          return;
+        }
+        var ctx = ensureAudio();
+        if (!ctx) {
+          toast('Web Audio is not supported in this browser');
+          state.ambientTrack = 'none';
+          render();
+          return;
+        }
+        masterGain.gain.value = state.ambientVolume;
+
+        if (track === 'rain' || track === 'brown' || track === 'cafe') {
+          var src = ctx.createBufferSource();
+          src.buffer = createNoiseBuffer(ctx, track === 'brown' ? 'brown' : 'white');
+          src.loop = true;
+          var filter = ctx.createBiquadFilter();
+          if (track === 'rain') {
+            filter.type = 'bandpass';
+            filter.frequency.value = 950;
+            filter.Q.value = 0.7;
+          } else if (track === 'brown') {
+            filter.type = 'lowpass';
+            filter.frequency.value = 240;
+          } else {
+            filter.type = 'bandpass';
+            filter.frequency.value = 520;
+            filter.Q.value = 1.2;
+          }
+          src.connect(filter);
+          filter.connect(masterGain);
+          src.start();
+          activeNodes.push(src, filter);
+        } else if (track === 'gamma') {
+          var oscL = ctx.createOscillator();
+          var oscR = ctx.createOscillator();
+          var g = ctx.createGain();
+          g.gain.value = 0.25;
+          oscL.frequency.value = 200;
+          oscR.frequency.value = 240;
+          oscL.connect(g);
+          oscR.connect(g);
+          g.connect(masterGain);
+          oscL.start();
+          oscR.start();
+          activeNodes.push(oscL, oscR, g);
+        } else if (track === 'lofi') {
+          var chords = [
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 349.23]
+          ];
+          var step = 0;
+          var playChord = function () {
+            if (!audioCtx || state.ambientTrack !== 'lofi') return;
+            var now = audioCtx.currentTime;
+            var freqs = chords[step % chords.length];
+            step++;
+            freqs.forEach(function (f) {
+              var osc = audioCtx.createOscillator();
+              var env = audioCtx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.value = f;
+              env.gain.setValueAtTime(0.001, now);
+              env.gain.linearRampToValueAtTime(0.08, now + 0.35);
+              env.gain.exponentialRampToValueAtTime(0.001, now + 3.4);
+              osc.connect(env);
+              env.connect(masterGain);
+              osc.start(now);
+              osc.stop(now + 3.5);
+            });
+          };
+          playChord();
+          chordTimer = setInterval(playChord, 3500);
+        }
+        toast('Playing: ' + track.toUpperCase());
+        render();
+      }
+
+      function playChime() {
+        var ctx = ensureAudio();
+        if (!ctx) return;
+        var now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach(function (f, idx) {
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.001, now + idx * 0.14);
+          g.gain.linearRampToValueAtTime(0.18, now + idx * 0.14 + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.65);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 0.7);
+        });
+      }
+
+      // Pomodoro Timer Engine
+      function formatSeconds(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+      }
+
+      function stopPomoTick() {
+        if (pomoInterval) {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+        }
+        state.pomoRunning = false;
+      }
+
+      function setPomoPreset(mode, mins) {
+        stopPomoTick();
+        state.pomoMode = mode;
+        state.pomoDurationSec = mins * 60;
+        state.pomoRemainingSec = mins * 60;
+        render();
+      }
+
+      function togglePomoTimer() {
+        if (state.pomoRunning) {
+          stopPomoTick();
+          render();
+          return;
+        }
+        state.pomoRunning = true;
+        pomoInterval = setInterval(function () {
+          if (state.pomoRemainingSec > 1) {
+            state.pomoRemainingSec -= 1;
+            var disp = document.getElementById('pomo-time-display');
+            var ring = document.getElementById('pomo-ring-circle');
+            if (disp) disp.textContent = formatSeconds(state.pomoRemainingSec);
+            if (ring) {
+              var circ = 2 * Math.PI * 84;
+              var ratio = state.pomoDurationSec > 0 ? state.pomoRemainingSec / state.pomoDurationSec : 0;
+              ring.setAttribute('stroke-dashoffset', String(circ * (1 - ratio)));
+            }
+          } else {
+            stopPomoTick();
+            state.pomoRemainingSec = state.pomoDurationSec;
+            playChime();
+            var completedMins = Math.max(1, Math.round(state.pomoDurationSec / 60));
+            if (state.pomoMode.indexOf('focus') === 0 || state.pomoMode === 'custom') {
+              logStudyActivity(completedMins);
+              toast('Focus session complete! +' + completedMins + 'm logged.');
+            } else {
+              toast('Break complete! Ready for next focus block.');
+            }
+            render();
+          }
+        }, 1000);
+        render();
+      }
+
+      // Built-In 100% Offline AI Study Tutor & Generator
+      function runOfflineAiStudy(promptText, mode) {
+        var clean = promptText.trim();
+        var lines = clean
+          .split(/\n+/)
+          .map(function (l) { return l.trim(); })
+          .filter(function (l) { return l.length > 0; });
+
+        var sentences = clean
+          .split(/[\.\!\?\n]+/)
+          .map(function (s) { return s.trim(); })
+          .filter(function (s) { return s.length > 8; });
+
+        var definitions = lines.filter(function (l) {
+          return l.indexOf(':') !== -1 || l.indexOf(' - ') !== -1 || l.indexOf('=') !== -1;
+        });
+
+        var bullets = sentences.slice(0, 5).map(function (s) { return '• ' + s; }).join('\n');
+        if (!bullets) bullets = '• ' + clean;
+
+        var words = clean
+          .replace(/[^a-zA-Z0-9\s]/g, '')
+          .split(/\s+/)
+          .filter(function (w) { return w.length >= 5; });
+        var uniqueWords = [];
+        words.forEach(function (w) {
+          var cap = w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+          if (uniqueWords.indexOf(cap) === -1) uniqueWords.push(cap);
+        });
+        var keyTerms = uniqueWords.slice(0, 6);
+        var acronym = keyTerms.map(function (w) { return w.charAt(0); }).join('-') || 'STUDY';
+        var qSample = sentences[0] || clean;
+
+        if (mode === 'mnemonic') {
+          return (
+            'MEMORY MNEMONIC (' + acronym + ')\n' +
+            (keyTerms.length
+              ? keyTerms.map(function (w) { return '• ' + w.charAt(0) + ' — ' + w; }).join('\n')
+              : '• Break the topic into 3 core steps and link each to a vivid visual anchor.') +
+            '\n\nCONCISE TAKEAWAY SUMMARY\n' + bullets
+          );
+        }
+
+        var breakdown = definitions.length > 0
+          ? definitions.slice(0, 5).map(function (d) { return '• ' + d; }).join('\n')
+          : bullets;
+
+        return (
+          '1. CONCEPT BREAKDOWN & KEY POINTS\n' + breakdown + '\n\n' +
+          '2. MEMORY MNEMONIC (' + acronym + ')\n' +
+          (keyTerms.length ? keyTerms.map(function (w) { return w.charAt(0) + ' — ' + w; }).join(' | ') : 'Focus on core definitions and cause-effect relationships.') + '\n\n' +
+          '3. ACTIVE RECALL SELF-CHECK\n' +
+          'Q: Explain in your own words without looking at your notes: "' + qSample.slice(0, 115) + (qSample.length > 115 ? '...' : '') + '"\n' +
+          'Tip: Tap "+ Generate FSRS Flashcards" or "+ Create Practice Quiz" above to turn this material into active recall practice!'
+        );
+      }
+
+      function generateCardsFromText(rawText, subjectId) {
+        var lines = rawText
+          .split(/\n+/)
+          .map(function (l) { return l.trim(); })
+          .filter(function (l) { return l.length >= 6; });
+        var created = 0;
+        lines.forEach(function (line, idx) {
+          var front = '';
+          var back = '';
+          var sep = line.indexOf(':') !== -1 ? ':' : (line.indexOf(' - ') !== -1 ? ' - ' : (line.indexOf(' = ') !== -1 ? ' = ' : ''));
+          if (sep) {
+            var parts = line.split(sep);
+            front = 'Define / Explain: ' + parts[0].replace(/^[\-\*\•\d\.\)]+\s*/, '').trim();
+            back = parts.slice(1).join(sep).trim();
+          } else if (idx < 10) {
+            var cleanLine = line.replace(/^[\-\*\•\d\.\)]+\s*/, '').trim();
+            front = 'Key Concept #' + (idx + 1) + ': Explain "' + cleanLine.slice(0, 56) + (cleanLine.length > 56 ? '...' : '') + '"';
+            back = cleanLine;
+          }
+          if (front && back) {
+            state.data.cards.push({
+              id: 'card_' + Date.now() + '_' + idx,
+              subjectId: subjectId || '',
+              front: front,
+              back: back,
+              due: todayKey(),
+              interval: 0,
+              reps: 0
+            });
+            created++;
+          }
+        });
+        if (created > 0) {
+          saveUserData();
+          logStudyActivity(2);
+        }
+        return created;
+      }
+
+      function buildQuizFromText(rawText) {
+        var lines = rawText
+          .split(/\n+/)
+          .map(function (l) { return l.replace(/^[\-\*\•\d\.\)]+\s*/, '').trim(); })
+          .filter(function (l) { return l.length >= 8; });
+        var pairs = [];
+        lines.forEach(function (line, idx) {
+          var sep = line.indexOf(':') !== -1 ? ':' : (line.indexOf(' - ') !== -1 ? ' - ' : '');
+          if (sep) {
+            var parts = line.split(sep);
+            var q = 'What best describes "' + parts[0].trim() + '"?';
+            var a = parts.slice(1).join(sep).trim();
+            if (q && a) pairs.push({ q: q, a: a });
+          } else if (pairs.length < 8) {
+            pairs.push({
+              q: 'Which statement accurately reflects point #' + (idx + 1) + ' from your study text?',
+              a: line
+            });
+          }
+        });
+        if (pairs.length === 0) return [];
+        return pairs.slice(0, 8).map(function (item, i) {
+          var distractors = pairs
+            .filter(function (_, j) { return j !== i; })
+            .map(function (other) { return other.a; })
+            .slice(0, 3);
+          while (distractors.length < 3) {
+            distractors.push('Unrelated concept not stated in your notes #' + (distractors.length + 1));
+          }
+          var opts = [item.a].concat(distractors).sort(function () { return Math.random() - 0.5; });
+          return {
+            id: 'aiq_' + Date.now() + '_' + i,
+            question: item.q,
+            options: opts,
+            answer: item.a
+          };
+        });
+      }
+
+      // Capture Hub: Camera OCR, Voice Dictation, Audio Memo/Import, PDF Extractor
+      function handleOcrImage(file) {
+        if (!file) return;
+        if (state.ocrPreviewUrl) URL.revokeObjectURL(state.ocrPreviewUrl);
+        state.ocrPreviewUrl = URL.createObjectURL(file);
+        state.ocrBusy = true;
+        state.ocrProgress = 10;
+        state.ocrStatus = 'Loading OCR Engine...';
+        render();
+
+        loadExternalScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js')
+          .then(function () {
+            state.ocrStatus = 'Scanning image text...';
+            render();
+            return window.Tesseract.recognize(file, 'eng', {
+              logger: function (m) {
+                if (m && typeof m.progress === 'number') {
+                  state.ocrProgress = Math.max(12, Math.round(m.progress * 100));
+                  var bar = document.getElementById('ocr-prog-fill');
+                  var lbl = document.getElementById('ocr-status-lbl');
+                  if (bar) bar.style.width = state.ocrProgress + '%';
+                  if (lbl) lbl.textContent = 'Scanning image: ' + state.ocrProgress + '%';
+                }
+              }
+            });
+          })
+          .then(function (res) {
+            var extracted = (res && res.data && res.data.text ? res.data.text : '').trim();
+            state.ocrBusy = false;
+            state.ocrProgress = 100;
+            if (extracted) {
+              state.captureText = (state.captureText ? state.captureText + '\n\n' : '') + extracted;
+              state.ocrStatus = 'OCR scan complete!';
+              toast('Text extracted from image!');
+            } else {
+              state.ocrStatus = 'No readable text detected in photo.';
+            }
+            render();
+          })
+          .catch(function (err) {
+            state.ocrBusy = false;
+            state.ocrStatus = 'OCR unavailable offline: ' + err.message;
+            render();
+          });
+      }
+
+      function handlePdfOrTextFile(file) {
+        if (!file) return;
+        var name = file.name.toLowerCase();
+        if (name.endsWith('.pdf')) {
+          state.pdfStatus = 'Loading PDF Extractor...';
+          render();
+          loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js')
+            .then(function () {
+              window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+                'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              return file.arrayBuffer();
+            })
+            .then(function (buf) {
+              return window.pdfjsLib.getDocument({ data: buf }).promise;
+            })
+            .then(function (pdf) {
+              var pages = [];
+              var chain = Promise.resolve();
+              for (var p = 1; p <= pdf.numPages; p++) {
+                (function (pageNum) {
+                  chain = chain.then(function () {
+                    state.pdfStatus = 'Extracting page ' + pageNum + ' of ' + pdf.numPages + '...';
+                    render();
+                    return pdf.getPage(pageNum).then(function (page) {
+                      return page.getTextContent();
+                    }).then(function (tc) {
+                      var str = tc.items.map(function (it) { return it.str; }).join(' ');
+                      pages.push('--- Page ' + pageNum + ' ---\n' + str);
+                    });
+                  });
+                })(p);
+              }
+              return chain.then(function () { return pages.join('\n\n'); });
+            })
+            .then(function (fullText) {
+              state.captureText = (state.captureText ? state.captureText + '\n\n' : '') + fullText;
+              state.pdfStatus = 'PDF extracted (' + file.name + ')';
+              toast('PDF text extracted!');
+              render();
+            })
+            .catch(function (err) {
+              state.pdfStatus = 'PDF error: ' + err.message;
+              render();
+            });
+        } else {
+          var reader = new FileReader();
+          reader.onload = function () {
+            state.captureText = (state.captureText ? state.captureText + '\n\n' : '') + String(reader.result || '');
+            state.pdfStatus = 'Imported ' + file.name;
+            toast('Document imported!');
+            render();
+          };
+          reader.readAsText(file);
+        }
+      }
+
+      function diagnoseMicEnvironment() {
+        var hasMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        var hasSpeech = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+        if (isSandboxedPreview()) {
+          state.dictationStatus = 'Sandboxed preview detected: embedded viewers block live mic permissions. Deploy this HTML to HTTPS and open in Chrome for live mic, or use Import Audio File below.';
+        } else if (!hasMedia && !hasSpeech) {
+          state.dictationStatus = 'This browser does not expose Web Speech or MediaDevices APIs. Use Import Audio File below.';
+        } else {
+          state.dictationStatus = 'Browser supports mic APIs (' + (hasSpeech ? 'SpeechRecognition + ' : '') + 'MediaDevices). Tap Start Mic Dictation or Record Voice Memo.';
+        }
+        render();
+      }
+
+      function toggleMicDictation() {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          diagnoseMicEnvironment();
+          return;
+        }
+        if (state.dictating && recognition) {
+          state.dictating = false;
+          try { recognition.stop(); } catch (e) {}
+          state.dictationStatus = 'Dictation stopped.';
+          render();
+          return;
+        }
+        var startSR = function () {
+          dictationBuffer = state.captureText;
+          recognition = new SR();
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.lang = 'en-US';
+          recognition.onstart = function () {
+            state.dictating = true;
+            state.dictationStatus = 'Listening... Speak clearly into your microphone.';
+            render();
+          };
+          recognition.onresult = function (event) {
+            var finalChunk = '';
+            var interim = '';
+            for (var i = event.resultIndex; i < event.results.length; i++) {
+              var transcript = event.results[i][0].transcript;
+              if (event.results[i].isFinal) finalChunk += transcript + ' ';
+              else interim += transcript;
+            }
+            if (finalChunk) {
+              dictationBuffer = (dictationBuffer ? dictationBuffer + ' ' : '') + finalChunk.trim();
+            }
+            state.captureText = dictationBuffer + (interim ? ' [' + interim + ']' : '');
+            var box = document.getElementById('capture-textarea');
+            if (box) box.value = state.captureText;
+          };
+          recognition.onerror = function (ev) {
+            state.dictating = false;
+            if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+              state.dictationStatus = 'Microphone permission blocked by browser or sandbox iframe. Open in Chrome over HTTPS or use Audio File Import.';
+            } else {
+              state.dictationStatus = 'Dictation notice: ' + ev.error;
+            }
+            render();
+          };
+          recognition.onend = function () {
+            if (state.dictating) {
+              try { recognition.start(); } catch (e) { state.dictating = false; render(); }
+            }
+          };
+          try {
+            recognition.start();
+          } catch (e) {
+            state.dictating = false;
+            state.dictationStatus = 'Could not start speech recognition: ' + e.message;
+            render();
+          }
+        };
+
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true })
+            .then(function (stream) {
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              startSR();
+            })
+            .catch(function () {
+              state.dictating = false;
+              state.dictationStatus = 'Microphone access denied or blocked by sandbox iframe. Open in Chrome over HTTPS or import an audio file below.';
+              render();
+            });
+        } else {
+          startSR();
+        }
+      }
+
+      function toggleAudioMemo() {
+        if (state.audioRecording && mediaRecorder) {
+          state.audioRecording = false;
+          try { mediaRecorder.stop(); } catch (e) {}
+          render();
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+          state.dictationStatus = 'Audio recording blocked in this preview/browser. Use Import Audio File below.';
+          render();
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({ audio: true })
+          .then(function (stream) {
+            audioChunks = [];
+            mediaRecorder = new MediaRecorder(stream);
+            mediaRecorder.ondataavailable = function (e) {
+              if (e.data && e.data.size > 0) audioChunks.push(e.data);
+            };
+            mediaRecorder.onstop = function () {
+              stream.getTracks().forEach(function (t) { t.stop(); });
+              var blob = new Blob(audioChunks, { type: 'audio/webm' });
+              if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+              state.audioUrl = URL.createObjectURL(blob);
+              state.audioFileName = 'Voice_Memo_' + todayKey() + '.webm';
+              state.dictationStatus = 'Voice memo recorded!';
+              toast('Voice memo ready!');
+              render();
+            };
+            mediaRecorder.start();
+            state.audioRecording = true;
+            state.dictationStatus = 'Recording voice memo... Tap Stop Memo when finished.';
+            render();
+          })
+          .catch(function () {
+            state.audioRecording = false;
+            state.dictationStatus = 'Microphone access blocked by browser or sandbox iframe. Use Import Audio File below.';
+            render();
+          });
+      }
+
+      // Exact Nexisity Brand Emblem Canvas Renderer (Indigo-to-Royal-Blue Squircle + Bold Geometric White 'N' + Solid Cyan Top-Right Dot)
+      function drawBrandIconCanvas(size) {
+        var c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        var ctx = c.getContext('2d');
+        var scale = size / 56;
+        var r = 15 * scale;
+
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+
+        var grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#4338ca');
+        grad.addColorStop(1, '#6366f1');
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.lineWidth = Math.max(1.5, 1.5 * scale);
+        ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.scale(scale, scale);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(17.5, 40);
+        ctx.lineTo(17.5, 16);
+        ctx.lineTo(22.4, 16);
+        ctx.lineTo(33.6, 32.2);
+        ctx.lineTo(33.6, 16);
+        ctx.lineTo(38.5, 16);
+        ctx.lineTo(38.5, 40);
+        ctx.lineTo(33.6, 40);
+        ctx.lineTo(22.4, 23.8);
+        ctx.lineTo(22.4, 40);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(39.8, 15.8, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fill();
+        ctx.restore();
+
+        return c;
+      }
+
+      function triggerDownload(filename, content, mime) {
+        var blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      }
+
+      function downloadPngIcon(size) {
+        var canvas = drawBrandIconCanvas(size);
+        canvas.toBlob(function (blob) {
+          if (blob) {
+            triggerDownload('icon-' + size + '.png', blob, 'image/png');
+            toast('Downloaded icon-' + size + '.png');
+          }
+        }, 'image/png');
+      }
+
+      function downloadManifest() {
+        var manifest = {
+          name: 'Nexisity — Your All-in-One Study Space.',
+          short_name: 'Nexisity',
+          description: 'Offline-first Study OS with FSRS flashcards, Pomodoro timer, synthesized ambient music, smart notes, built-in AI tutor, and Capture Hub.',
+          start_url: './index.html',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#08090f',
+          theme_color: '#6366f1',
+          icons: [
+            { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        triggerDownload('manifest.json', JSON.stringify(manifest, null, 2), 'application/json');
+        toast('Downloaded manifest.json');
+      }
+
+      function downloadServiceWorker() {
+        var sw = [
+          "const CACHE_NAME = 'nexisity-offline-v1';",
+          "const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];",
+          "",
+          "self.addEventListener('install', (event) => {",
+          "  event.waitUntil(",
+          "    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())",
+          "  );",
+          "});",
+          "",
+          "self.addEventListener('activate', (event) => {",
+          "  event.waitUntil(",
+          "    caches.keys().then((keys) => Promise.all(",
+          "      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))",
+          "    )).then(() => self.clients.claim())",
+          "  );",
+          "});",
+          "",
+          "self.addEventListener('fetch', (event) => {",
+          "  if (event.request.method !== 'GET') return;",
+          "  event.respondWith(",
+          "    caches.match(event.request).then((cached) => {",
+          "      if (cached) return cached;",
+          "      return fetch(event.request).then((response) => {",
+          "        if (response && response.status === 200 && response.type === 'basic') {",
+          "          const copy = response.clone();",
+          "          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));",
+          "        }",
+          "        return response;",
+          "      }).catch(() => caches.match('./index.html'));",
+          "    })",
+          "  );",
+          "});"
+        ].join('\n');
+        triggerDownload('sw.js', sw, 'application/javascript');
+        toast('Downloaded offline-first sw.js');
+      }
+
+      // Render Helpers
+      function themeSwitcherHtml() {
+        var opts = [
+          { id: 'oled', label: 'Midnight' },
+          { id: 'sepia', label: 'Sepia' },
+          { id: 'daylight', label: 'Daylight' }
+        ];
+        return '<div class="row" style="gap:5px">' + opts.map(function (o) {
+          var cls = state.theme === o.id ? 'btn btn-primary btn-sm' : 'btn btn-soft btn-sm';
+          return '<button data-action="set-theme" data-theme-id="' + o.id + '" class="' + cls + '">' + o.label + '</button>';
+        }).join('') + '</div>';
+      }
+
+      function installButtonHtml(compact) {
+        if (state.isInstalledStandalone) {
+          return '<span class="pill pill-good">✓ App Installed</span>';
+        }
+        var label = state.canNativeInstall
+          ? '📲 Install Nexisity App'
+          : (compact ? '📲 Install App' : '📲 Install App');
+        return '<button data-action="trigger-install" class="btn btn-install btn-sm">' + label + '</button>';
+      }
+
+      function renderWelcomeCover() {
+        var isSignUp = state.authMode === 'signup';
+        return '<div style="min-height:100vh;padding:20px 16px 40px;display:flex;flex-direction:column;justify-content:space-between;max-width:960px;margin:0 auto">' +
+          '<header class="between" style="margin-bottom:24px">' +
+            '<div class="row">' +
+              brandLogoSvg(44, 'hdr') +
+              '<div><strong style="font-size:16px;letter-spacing:-0.01em">Nexisity</strong><div class="muted" style="font-size:11px">Your All-in-One Study Space.</div></div>' +
+            '</div>' +
+            '<div class="row">' + installButtonHtml(true) + themeSwitcherHtml() + '</div>' +
+          '</header>' +
+
+          '<main style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:center">' +
+            '<div>' +
+              '<div class="row" style="margin-bottom:14px">' +
+                brandLogoSvg(56, 'hero') +
+                '<span class="pill">100% Local-First • Zero Sample Clutter</span>' +
+              '</div>' +
+              '<h1 style="font-size:clamp(28px,5vw,42px);line-height:1.12;margin:0 0 12px;font-weight:900;letter-spacing:-0.02em">Nexisity — Your All-in-One Study Space.</h1>' +
+              '<p class="muted" style="font-size:14px;line-height:1.6;margin:0 0 18px">Start with a clean slate tailored completely to your subjects. Combine Smart Notes, 3D FSRS flashcards, a Pomodoro timer with offline synthesized focus music, OCR/PDF capture, and a built-in offline AI tutor.</p>' +
+              '<div class="grid-3" style="margin-bottom:14px">' +
+                '<div class="card-sm"><strong style="font-size:12px;display:block;margin-bottom:4px">Smart Notes</strong><span class="muted" style="font-size:11px">Standard, Cornell cues, Feynman &amp; OCR/PDF capture.</span></div>' +
+                '<div class="card-sm"><strong style="font-size:12px;display:block;margin-bottom:4px">3D FSRS Flashcards</strong><span class="muted" style="font-size:11px">3D flip cards, type-in recall &amp; mistake log.</span></div>' +
+                '<div class="card-sm"><strong style="font-size:12px;display:block;margin-bottom:4px">Focus &amp; Offline AI</strong><span class="muted" style="font-size:11px">Pomodoro timer, offline synth &amp; built-in AI tutor.</span></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="card glass">' +
+              '<div class="row" style="margin-bottom:14px">' +
+                '<button data-action="auth-mode" data-mode="signin" class="btn ' + (!isSignUp ? 'btn-primary' : 'btn-soft') + '" style="flex:1">Sign In</button>' +
+                '<button data-action="auth-mode" data-mode="signup" class="btn ' + (isSignUp ? 'btn-primary' : 'btn-soft') + '" style="flex:1">Create Profile</button>' +
+              '</div>' +
+              '<form id="auth-form">' +
+                (isSignUp
+                  ? '<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Your Name</label><input id="auth-name" class="input" type="text" placeholder="e.g. Cyriz" required /></div>'
+                  : '') +
+                '<div style="margin-bottom:10px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Email or Handle</label><input id="auth-email" class="input" type="text" placeholder="student@nexisity.app" required /></div>' +
+                '<div style="margin-bottom:14px"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Passcode / Password</label><input id="auth-pass" class="input" type="password" placeholder="••••••••" required /></div>' +
+                '<button type="submit" class="btn btn-primary" style="width:100%;padding:12px">' + (isSignUp ? 'Create Blank-Slate Workspace' : 'Enter Study Space') + '</button>' +
+              '</form>' +
+              '<p class="muted" style="font-size:11px;line-height:1.5;margin:12px 0 0">Privacy &amp; Data Notice: All subjects, notes, flashcards, schedules, and audio preferences are stored locally on your device.</p>' +
+            '</div>' +
+          '</main>' +
+
+          '<footer class="between muted" style="margin-top:26px;font-size:11px">' +
+            '<span>Nexisity Study OS • Offline-First PWA</span>' +
+            '<span>Midnight OLED • Warm Sepia • Daylight</span>' +
+          '</footer>' +
+        '</div>' + renderModals();
+      }
+
+      function renderSubjectBanner(subj) {
+        var examText = '';
+        if (subj.examDate) {
+          var target = new Date(subj.examDate + 'T00:00:00');
+          var now = new Date();
+          now.setHours(0, 0, 0, 0);
+          var diff = Math.ceil((target.getTime() - now.getTime()) / 86400000);
+          examText = diff >= 0 ? (diff + 'd to exam') : 'Exam passed';
+        }
+        return '<div class="subj-banner ' + esc(subj.cover || 'indigo-grid') + '">' +
+          '<svg class="subj-svg-bg" viewBox="0 0 100 100" fill="none">' +
+            '<circle cx="70" cy="70" r="55" stroke="white" stroke-width="8"/>' +
+            '<circle cx="70" cy="70" r="32" stroke="white" stroke-width="6"/>' +
+          '</svg>' +
+          '<div class="between">' +
+            '<strong style="font-size:16px">' + esc(subj.name) + '</strong>' +
+            (examText ? '<span style="background:rgba(0,0,0,0.34);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700">' + esc(examText) + '</span>' : '') +
+          '</div>' +
+          '<div class="between" style="margin-top:14px">' +
+            '<span style="font-size:12px;opacity:0.9">' + esc(subj.code || 'Custom Subject') + '</span>' +
+            '<div class="row">' +
+              '<button data-action="open-subj-notes" data-id="' + esc(subj.id) + '" class="btn btn-sm" style="background:rgba(255,255,255,0.2);color:#fff">Notes</button>' +
+              '<button data-action="del-subj" data-id="' + esc(subj.id) + '" class="btn btn-sm" style="background:rgba(0,0,0,0.28);color:#fff">✕</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderHeatmap() {
+        var cells = [];
+        var d = new Date();
+        d.setDate(d.getDate() - 29);
+        for (var i = 0; i < 30; i++) {
+          var m = d.getMonth() + 1;
+          var day = d.getDate();
+          var k = d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+          var val = state.data.activityLog[k] || 0;
+          var cls = val >= 25 ? 'hm-cell hm-3' : val >= 10 ? 'hm-cell hm-2' : val > 0 ? 'hm-cell hm-1' : 'hm-cell';
+          cells.push('<div class="' + cls + '" title="' + k + ': ' + val + 'm"></div>');
+          d.setDate(d.getDate() + 1);
+        }
+        return '<div class="heatmap-grid">' + cells.join('') + '</div>';
+      }
+
+      function renderDashboard() {
+        var dueCards = state.data.cards.filter(function (c) { return !c.due || c.due <= todayKey(); }).length;
+        var goal = state.data.dailyReviewGoal || 30;
+        var doneRev = state.data.reviewsTodayCount || 0;
+        var goalPct = Math.min(100, Math.round((doneRev / goal) * 100));
+        var ringCirc = 2 * Math.PI * 32;
+        var ringOffset = ringCirc * (1 - goalPct / 100);
+
+        var subjHtml = state.data.subjects.length === 0
+          ? '<div class="card-sm" style="text-align:center;padding:24px">' +
+              '<strong style="display:block;margin-bottom:6px">Your Workspace Starts Clean</strong>' +
+              '<p class="muted" style="font-size:12px;margin:0 0 12px">No dummy subjects or fake exam dates. Add your own courses with custom banners and optional exam dates.</p>' +
+              '<button data-action="open-subj-modal" class="btn btn-primary">+ Create Your First Subject</button>' +
+            '</div>'
+          : '<div class="grid-2">' + state.data.subjects.map(renderSubjectBanner).join('') + '</div>';
+
+        return '<div class="card" style="margin-bottom:16px">' +
+          '<div class="row" style="gap:14px;margin-bottom:12px;flex-wrap:nowrap">' +
+            renderUserAvatar(56, true) +
+            '<div style="min-width:0">' +
+              '<h2 style="font-size:clamp(21px,4.5vw,28px);font-weight:900;margin:0 0 4px;letter-spacing:-0.02em">Ready to Study, ' + esc(state.user.name) + '</h2>' +
+              (state.data.profile.level || state.data.profile.bio
+                ? '<div class="muted" style="font-size:12px">' + esc([state.data.profile.level, state.data.profile.bio].filter(Boolean).join(' • ')) + '</div>'
+                : '<div class="muted" style="font-size:12px">' + dueCards + ' flashcards due today • ' + state.data.notes.length + ' notes • ' + state.data.mistakes.length + ' weak spots</div>') +
+            '</div>' +
+          '</div>' +
+          '<div class="row">' +
+            '<button data-action="go-tab" data-tab="cards" class="btn btn-primary">Open Flashcard Deck →</button>' +
+            '<button data-action="go-tab" data-tab="plan" class="btn btn-soft">⏱ Focus &amp; Planner</button>' +
+            '<button data-action="open-profile" class="btn btn-soft">👤 Edit Profile</button>' +
+            '<button data-action="toggle-quick-rain" class="btn btn-soft">' + (state.ambientTrack === 'rain' ? '⏹ Stop Focus Audio' : '🌧 Focus Music') + '</button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:12px"><strong style="font-size:15px">🔥 30-Day Study Consistency Heatmap</strong><span class="muted" style="font-size:11px">Last 30 days</span></div>' +
+          renderHeatmap() +
+        '</div>' +
+
+        '<div class="card" style="margin-bottom:16px">' +
+          '<strong style="font-size:15px;display:block;margin-bottom:12px">Daily Recall Goal</strong>' +
+          '<div class="row" style="gap:16px;flex-wrap:nowrap">' +
+            '<div class="goal-ring-wrap">' +
+              '<svg viewBox="0 0 78 78">' +
+                '<circle cx="39" cy="39" r="32" fill="none" stroke="var(--border)" stroke-width="6"/>' +
+                '<circle cx="39" cy="39" r="32" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + ringCirc + '" stroke-dashoffset="' + ringOffset + '"/>' +
+              '</svg>' +
+              '<strong style="font-size:14px">' + goalPct + '%</strong>' +
+            '</div>' +
+            '<div>' +
+              '<strong style="font-size:16px;display:block">' + doneRev + ' / ' + goal + ' reviews</strong>' +
+              '<span class="muted" style="font-size:12px;line-height:1.45;display:block;margin-top:3px">Streak: ' + state.data.streak + 'd • ' + state.data.totalMinutes + ' focus mins logged.</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:12px">' +
+            '<strong style="font-size:15px">🎯 Subjects &amp; Cover Banners (' + state.data.subjects.length + ')</strong>' +
+            '<button data-action="open-subj-modal" class="btn btn-primary btn-sm">+ Add Subject</button>' +
+          '</div>' +
+          subjHtml +
+        '</div>' +
+
+        '<div class="ad-slot between">' +
+          '<div><strong>Nexisity Study Tip</strong><div class="muted">Space your reviews with FSRS cards right after a 25-minute Pomodoro block for maximum retention.</div></div>' +
+          '<span class="pill">Sponsor / Transition Slot</span>' +
+        '</div>';
+      }
+
+      function renderPlanAndFocus() {
+        var subTabs = [
+          { id: 'timer', label: '⏱ Pomodoro Timer' },
+          { id: 'music', label: '🎵 Ambient Music' },
+          { id: 'schedule', label: '📅 Study Schedule' },
+          { id: 'tracker', label: '✅ Habit Tracker' }
+        ];
+
+        var navHtml = '<div class="row" style="margin-bottom:16px">' + subTabs.map(function (t) {
+          var cls = state.planSubTab === t.id ? 'btn btn-primary' : 'btn btn-soft';
+          return '<button data-action="plan-subtab" data-sub="' + t.id + '" class="' + cls + '">' + t.label + '</button>';
+        }).join('') + '</div>';
+
+        var bodyHtml = '';
+        if (state.planSubTab === 'timer') {
+          var circ = 2 * Math.PI * 84;
+          var ratio = state.pomoDurationSec > 0 ? state.pomoRemainingSec / state.pomoDurationSec : 0;
+          var offset = circ * (1 - ratio);
+          bodyHtml = '<div class="card" style="text-align:center">' +
+            '<div class="row" style="justify-content:center;margin-bottom:16px">' +
+              '<button data-action="pomo-preset" data-mode="focus25" data-mins="25" class="btn btn-sm ' + (state.pomoMode === 'focus25' ? 'btn-primary' : 'btn-soft') + '">25m Focus</button>' +
+              '<button data-action="pomo-preset" data-mode="focus50" data-mins="50" class="btn btn-sm ' + (state.pomoMode === 'focus50' ? 'btn-primary' : 'btn-soft') + '">50m Deep Work</button>' +
+              '<button data-action="pomo-preset" data-mode="break5" data-mins="5" class="btn btn-sm ' + (state.pomoMode === 'break5' ? 'btn-primary' : 'btn-soft') + '">5m Break</button>' +
+              '<button data-action="pomo-preset" data-mode="break15" data-mins="15" class="btn btn-sm ' + (state.pomoMode === 'break15' ? 'btn-primary' : 'btn-soft') + '">15m Long Break</button>' +
+            '</div>' +
+            '<div class="pomo-wrap">' +
+              '<svg class="pomo-svg" viewBox="0 0 196 196">' +
+                '<circle cx="98" cy="98" r="84" fill="none" stroke="var(--border)" stroke-width="10"/>' +
+                '<circle id="pomo-ring-circle" cx="98" cy="98" r="84" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="' + offset + '"/>' +
+              '</svg>' +
+              '<div class="pomo-center">' +
+                '<div id="pomo-time-display" style="font-size:34px;font-weight:900;letter-spacing:-0.02em">' + formatSeconds(state.pomoRemainingSec) + '</div>' +
+                '<div class="muted" style="font-size:11px;font-weight:700">' + (state.pomoRunning ? 'IN SESSION' : 'READY') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row" style="justify-content:center;margin-bottom:14px">' +
+              '<button data-action="pomo-toggle" class="btn btn-primary" style="min-width:130px">' + (state.pomoRunning ? '⏸ Pause' : '▶ Start Timer') + '</button>' +
+              '<button data-action="pomo-reset" class="btn btn-soft">↺ Reset</button>' +
+            '</div>' +
+            '<div class="row" style="justify-content:center">' +
+              '<input id="pomo-custom-input" class="input" type="number" min="1" max="180" value="' + state.pomoCustomMins + '" style="max-width:96px" />' +
+              '<button data-action="pomo-set-custom" class="btn btn-soft btn-sm">Set Custom Minutes</button>' +
+            '</div>' +
+          '</div>';
+        } else if (state.planSubTab === 'music') {
+          var tracks = [
+            { id: 'lofi', title: 'Lo-Fi Warm Chords', desc: 'Synthesized mellow Rhodes progression' },
+            { id: 'rain', title: 'Gentle Study Rain', desc: 'Filtered soothing rainfall ambience' },
+            { id: 'brown', title: 'Deep Brown Noise', desc: 'Low-frequency masking for deep concentration' },
+            { id: 'gamma', title: '40Hz Gamma Focus', desc: 'Pure binaural-style focus harmonic' },
+            { id: 'cafe', title: 'Quiet Library / Cafe', desc: 'Warm mid-band room murmur' }
+          ];
+          bodyHtml = '<div class="card">' +
+            '<div class="between" style="margin-bottom:12px">' +
+              '<div><strong style="font-size:15px">100% Offline Ambient Study Music</strong><div class="muted" style="font-size:11px">Generated live with Web Audio API — zero internet or MP3 files required.</div></div>' +
+              '<button data-action="play-ambient" data-track="none" class="btn btn-bad btn-sm">⏹ Stop All</button>' +
+            '</div>' +
+            '<div class="grid-2" style="margin-bottom:14px">' +
+              tracks.map(function (tr) {
+                var active = state.ambientTrack === tr.id;
+                return '<button data-action="play-ambient" data-track="' + tr.id + '" class="sound-tile ' + (active ? 'playing' : '') + '">' +
+                  '<div class="between"><strong>' + tr.title + '</strong><span class="pill">' + (active ? 'Playing' : 'Play') + '</span></div>' +
+                  '<div class="muted" style="font-size:11px;margin-top:4px">' + tr.desc + '</div>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+            '<div class="row">' +
+              '<span style="font-size:12px;font-weight:700">Volume</span>' +
+              '<input id="ambient-vol-slider" type="range" min="0" max="1" step="0.05" value="' + state.ambientVolume + '" style="flex:1" />' +
+            '</div>' +
+          '</div>';
+        } else if (state.planSubTab === 'schedule') {
+          var days = ['All', 'Daily', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+          var items = state.data.schedules.filter(function (it) {
+            return state.scheduleDayFilter === 'All' || it.day === state.scheduleDayFilter;
+          });
+          bodyHtml = '<div class="card">' +
+            '<strong style="font-size:15px;display:block;margin-bottom:10px">Study Schedule &amp; Daily Timetable</strong>' +
+            '<div class="grid-3" style="margin-bottom:10px">' +
+              '<select id="sched-day" class="select"><option>Daily</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select>' +
+              '<input id="sched-time" class="input" type="time" value="09:00" />' +
+              '<input id="sched-title" class="input" type="text" placeholder="Study block or class name..." />' +
+            '</div>' +
+            '<button data-action="add-schedule" class="btn btn-primary btn-sm" style="margin-bottom:14px">+ Add Timetable Block</button>' +
+            '<div class="row" style="margin-bottom:12px">' + days.map(function (d) {
+              return '<button data-action="filter-sched-day" data-day="' + d + '" class="btn btn-sm ' + (state.scheduleDayFilter === d ? 'btn-primary' : 'btn-soft') + '">' + d + '</button>';
+            }).join('') + '</div>' +
+            (items.length === 0
+              ? '<div class="card-sm muted" style="text-align:center">No timetable blocks yet. Add your own study blocks above.</div>'
+              : items.map(function (it) {
+                  return '<div class="card-sm between" style="margin-bottom:8px">' +
+                    '<div class="row">' +
+                      '<button data-action="toggle-sched" data-id="' + esc(it.id) + '" class="btn btn-sm ' + (it.done ? 'btn-good' : 'btn-soft') + '">' + (it.done ? '✓' : '○') + '</button>' +
+                      '<div><strong style="' + (it.done ? 'text-decoration:line-through;opacity:0.65' : '') + '">' + esc(it.title) + '</strong><div class="muted" style="font-size:11px">' + esc(it.day) + ' • ' + esc(it.time) + '</div></div>' +
+                    '</div>' +
+                    '<button data-action="del-sched" data-id="' + esc(it.id) + '" class="btn btn-bad btn-sm">✕</button>' +
+                  '</div>';
+                }).join('')) +
+          '</div>';
+        } else {
+          var totalH = state.data.habits.length;
+          var doneH = state.data.habits.filter(function (h) { return h.doneDate === todayKey(); }).length;
+          var pct = totalH > 0 ? Math.round((doneH / totalH) * 100) : 0;
+          bodyHtml = '<div class="card">' +
+            '<div class="between" style="margin-bottom:8px"><strong style="font-size:15px">Habit &amp; Study Goal Tracker</strong><span class="pill">' + doneH + '/' + totalH + ' (' + pct + '%)</span></div>' +
+            '<div class="prog-track" style="margin-bottom:14px"><div class="prog-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="row" style="margin-bottom:14px">' +
+              '<input id="habit-title-input" class="input" type="text" placeholder="e.g. Review 20 flashcards or 45m Deep Work..." style="flex:1" />' +
+              '<button data-action="add-habit" class="btn btn-primary">+ Add Goal</button>' +
+            '</div>' +
+            (state.data.habits.length === 0
+              ? '<div class="card-sm muted" style="text-align:center">No habits added yet. Create your daily study goals above.</div>'
+              : state.data.habits.map(function (h) {
+                  var isDone = h.doneDate === todayKey();
+                  return '<div class="card-sm between" style="margin-bottom:8px">' +
+                    '<div class="row">' +
+                      '<button data-action="toggle-habit" data-id="' + esc(h.id) + '" class="btn btn-sm ' + (isDone ? 'btn-good' : 'btn-soft') + '">' + (isDone ? '✓ Done' : 'Mark Done') + '</button>' +
+                      '<div><strong>' + esc(h.title) + '</strong><div class="muted" style="font-size:11px">Streak: ' + (h.streak || 0) + ' day(s)</div></div>' +
+                    '</div>' +
+                    '<button data-action="del-habit" data-id="' + esc(h.id) + '" class="btn btn-bad btn-sm">✕</button>' +
+                  '</div>';
+                }).join('')) +
+          '</div>';
+        }
+
+        return navHtml + bodyHtml;
+      }
+
+      function renderNotes() {
+        var subjOpts = '<option value="">All / General Notes</option>' + state.data.subjects.map(function (s) {
+          var sel = state.selectedSubjectId === s.id ? ' selected' : '';
+          return '<option value="' + esc(s.id) + '"' + sel + '>' + esc(s.name) + '</option>';
+        }).join('');
+
+        var editingNote = state.data.notes.find(function (n) { return n.id === state.editingNoteId; });
+        var filteredNotes = state.data.notes.filter(function (n) {
+          return !state.selectedSubjectId || n.subjectId === state.selectedSubjectId;
+        });
+
+        return '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:10px">' +
+            '<strong style="font-size:16px">' + (editingNote ? 'Edit Smart Note' : 'Create Smart Note') + '</strong>' +
+            '<div class="row">' +
+              '<button data-action="note-mode" data-mode="standard" class="btn btn-sm ' + (state.noteMode === 'standard' ? 'btn-primary' : 'btn-soft') + '">Standard</button>' +
+              '<button data-action="note-mode" data-mode="cornell" class="btn btn-sm ' + (state.noteMode === 'cornell' ? 'btn-primary' : 'btn-soft') + '">Cornell</button>' +
+              '<button data-action="note-mode" data-mode="feynman" class="btn btn-sm ' + (state.noteMode === 'feynman' ? 'btn-primary' : 'btn-soft') + '">Feynman</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid-2" style="margin-bottom:10px">' +
+            '<input id="note-title" class="input" type="text" placeholder="Note title..." value="' + esc(editingNote ? editingNote.title : '') + '" />' +
+            '<select id="note-subj" class="select">' + subjOpts + '</select>' +
+          '</div>' +
+          (state.noteMode === 'cornell'
+            ? '<div class="grid-2" style="margin-bottom:10px"><textarea id="note-cues" class="textarea" placeholder="Cornell Cues / Key Questions...">' + esc(editingNote ? editingNote.cues : '') + '</textarea><textarea id="note-body" class="textarea" placeholder="Main Lecture Notes...">' + esc(editingNote ? editingNote.body : '') + '</textarea></div>'
+            : '<textarea id="note-body" class="textarea" style="margin-bottom:10px" placeholder="' + (state.noteMode === 'feynman' ? 'Teach this concept in simple everyday language...' : 'Write your lecture notes, formulas, or definitions (Term: Definition)...') + '">' + esc(editingNote ? editingNote.body : '') + '</textarea>') +
+          '<div class="row">' +
+            '<button data-action="save-note" class="btn btn-primary">' + (editingNote ? 'Update Note' : 'Save Smart Note') + '</button>' +
+            '<button data-action="note-to-ai" class="btn btn-soft">Ask Built-In AI Tutor</button>' +
+            '<button data-action="note-to-cards" class="btn btn-good">+ Generate Flashcards</button>' +
+            '<button data-action="read-note-tts" class="btn btn-soft">🔊 Read Aloud</button>' +
+            (editingNote ? '<button data-action="cancel-edit-note" class="btn btn-bad">Cancel</button>' : '') +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="between" style="margin-bottom:12px"><strong style="font-size:15px">Saved Notes (' + filteredNotes.length + ')</strong><button data-action="open-capture" class="btn btn-soft btn-sm">+ Scan / Voice / PDF</button></div>' +
+          (filteredNotes.length === 0
+            ? '<div class="card-sm muted" style="text-align:center">No notes yet. Write one above or import via the Capture Hub.</div>'
+            : filteredNotes.map(function (n) {
+                return '<div class="card-sm" style="margin-bottom:10px">' +
+                  '<div class="between" style="margin-bottom:6px">' +
+                    '<strong>' + esc(n.title || 'Untitled Note') + '</strong>' +
+                    '<div class="row">' +
+                      '<button data-action="edit-note" data-id="' + esc(n.id) + '" class="btn btn-soft btn-sm">Edit</button>' +
+                      '<button data-action="del-note" data-id="' + esc(n.id) + '" class="btn btn-bad btn-sm">✕</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<p class="muted" style="font-size:12px;margin:0;white-space:pre-wrap">' + esc(n.body.slice(0, 240)) + (n.body.length > 240 ? '...' : '') + '</p>' +
+                '</div>';
+              }).join('')) +
+        '</div>';
+      }
+
+      function renderFlashcards() {
+        var cards = state.data.cards;
+        var subjOpts = '<option value="">General Deck</option>' + state.data.subjects.map(function (s) {
+          return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>';
+        }).join('');
+
+        var reviewHtml = '';
+        if (cards.length === 0) {
+          reviewHtml = '<div class="card-sm muted" style="text-align:center;padding:24px">No flashcards yet. Add one below or auto-generate cards from your notes or AI Tutor.</div>';
+        } else {
+          var idx = state.cardIndex % cards.length;
+          var card = cards[idx];
+          reviewHtml = '<div style="margin-bottom:14px">' +
+            '<div class="between" style="margin-bottom:8px"><span class="pill">Card ' + (idx + 1) + ' of ' + cards.length + '</span><span class="muted" style="font-size:11px">Tap card to flip</span></div>' +
+            '<div data-action="flip-card" class="flip-scene ' + (state.cardFlipped ? 'flipped' : '') + '">' +
+              '<div class="flip-inner">' +
+                '<div class="flip-face"><span class="pill" style="margin-bottom:10px">PROMPT</span><strong style="font-size:18px;line-height:1.45">' + esc(card.front) + '</strong></div>' +
+                '<div class="flip-face flip-back"><span class="pill" style="margin-bottom:10px">ANSWER</span><div style="font-size:16px;line-height:1.5">' + esc(card.back) + '</div></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row" style="margin-top:12px">' +
+              '<input id="type-recall-input" class="input" type="text" placeholder="Type-in active recall check..." value="' + esc(state.typeAnswer) + '" style="flex:1" />' +
+              '<button data-action="check-type-recall" class="btn btn-soft">Check</button>' +
+            '</div>' +
+            (state.typeFeedback ? '<div class="muted" style="font-size:12px;margin-top:6px;font-weight:700">' + esc(state.typeFeedback) + '</div>' : '') +
+            '<div class="row" style="justify-content:center;margin-top:12px">' +
+              '<button data-action="rate-card" data-rating="again" class="btn btn-bad btn-sm">Again (1d)</button>' +
+              '<button data-action="rate-card" data-rating="hard" class="btn btn-warn btn-sm">Hard (2d)</button>' +
+              '<button data-action="rate-card" data-rating="good" class="btn btn-good btn-sm">Good (4d)</button>' +
+              '<button data-action="rate-card" data-rating="easy" class="btn btn-primary btn-sm">Easy (7d)</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        return '<div class="card" style="margin-bottom:16px">' +
+          '<strong style="font-size:16px;display:block;margin-bottom:12px">FSRS Active Recall Deck</strong>' +
+          reviewHtml +
+        '</div>' +
+        '<div class="card">' +
+          '<strong style="font-size:15px;display:block;margin-bottom:10px">+ Add Custom Flashcard</strong>' +
+          '<select id="new-card-subj" class="select" style="margin-bottom:8px">' + subjOpts + '</select>' +
+          '<input id="new-card-front" class="input" type="text" placeholder="Front (Question / Term)..." style="margin-bottom:8px" />' +
+          '<textarea id="new-card-back" class="textarea" placeholder="Back (Answer / Explanation)..." style="margin-bottom:10px"></textarea>' +
+          '<button data-action="add-card" class="btn btn-primary">Save Flashcard</button>' +
+        '</div>';
+      }
+
+      function renderAiTutor() {
+        var subjOpts = '<option value="">General Deck (No Subject)</option>' + state.data.subjects.map(function (s) {
+          var sel = state.selectedSubjectId === s.id ? ' selected' : '';
+          return '<option value="' + esc(s.id) + '"' + sel + '>' + esc(s.name) + '</option>';
+        }).join('');
+
+        return '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:10px">' +
+            '<div>' +
+              '<strong style="font-size:16px">Built-In Offline AI Study Tutor &amp; Generator</strong>' +
+              '<div class="muted" style="font-size:11px">100% built-in, zero-setup, offline-first Smart Study Engine — no API keys or external accounts needed.</div>' +
+            '</div>' +
+            '<span class="pill">Ready Offline</span>' +
+          '</div>' +
+          '<textarea id="ai-prompt-input" class="textarea" placeholder="Paste lecture notes, definitions (Term: Definition), formulas, or a topic to explain, summarize, build mnemonics, or convert into flashcards and quizzes...">' + esc(state.aiInput) + '</textarea>' +
+          '<div class="row" style="margin-top:10px">' +
+            '<select id="ai-target-subj" class="select" style="max-width:220px">' + subjOpts + '</select>' +
+            '<button data-action="run-ai-tutor" class="btn btn-primary">Explain &amp; Break Down</button>' +
+            '<button data-action="ai-mnemonic" class="btn btn-soft">Mnemonics &amp; Summary</button>' +
+            '<button data-action="ai-make-cards" class="btn btn-good">+ Generate FSRS Flashcards</button>' +
+            '<button data-action="ai-make-quiz" class="btn btn-warn">+ Create Practice Quiz</button>' +
+            '<button data-action="ai-clear" class="btn btn-soft">Clear</button>' +
+          '</div>' +
+        '</div>' +
+
+        (state.aiOutput
+          ? '<div class="card" style="margin-bottom:16px">' +
+              '<div class="between" style="margin-bottom:8px"><strong style="font-size:14px">Smart Study Breakdown</strong><span class="pill">Generated Locally</span></div>' +
+              '<pre style="font-family:inherit;white-space:pre-wrap;font-size:13px;line-height:1.6;margin:0">' + esc(state.aiOutput) + '</pre>' +
+            '</div>'
+          : '');
+      }
+
+      function renderPractice() {
+        var qs = state.examQuestions;
+        var scoreHtml = '';
+        if (state.examSubmitted && qs.length > 0) {
+          var correct = 0;
+          qs.forEach(function (q) { if (state.examAnswers[q.id] === q.answer) correct++; });
+          scoreHtml = '<div class="card-sm" style="margin-bottom:14px;border-color:var(--good)">' +
+            '<strong>Exam Score: ' + correct + ' / ' + qs.length + ' (' + Math.round((correct / qs.length) * 100) + '%)</strong>' +
+            '<div class="muted" style="font-size:11px;margin-top:3px">Any missed questions were automatically added to your Mistake Notebook below.</div>' +
+          '</div>';
+        }
+
+        return '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:12px">' +
+            '<div><strong style="font-size:16px">Mock Exam Simulator</strong><div class="muted" style="font-size:11px">Generates multiple-choice questions directly from your flashcards &amp; notes.</div></div>' +
+            '<button data-action="start-mock-exam" class="btn btn-primary btn-sm">Generate Exam</button>' +
+          '</div>' +
+          scoreHtml +
+          (qs.length === 0
+            ? '<div class="card-sm muted" style="text-align:center">Add at least 2 flashcards or generate a quiz from the AI Tutor to take a practice exam.</div>'
+            : qs.map(function (q, i) {
+                return '<div class="card-sm" style="margin-bottom:10px">' +
+                  '<strong style="font-size:13px;display:block;margin-bottom:8px">' + (i + 1) + '. ' + esc(q.question) + '</strong>' +
+                  q.options.map(function (opt) {
+                    var picked = state.examAnswers[q.id] === opt;
+                    var cls = 'btn btn-sm ' + (picked ? 'btn-primary' : 'btn-soft');
+                    if (state.examSubmitted) {
+                      if (opt === q.answer) cls = 'btn btn-sm btn-good';
+                      else if (picked) cls = 'btn btn-sm btn-bad';
+                    }
+                    return '<button data-action="pick-exam-ans" data-qid="' + esc(q.id) + '" data-opt="' + esc(opt) + '" class="' + cls + '" style="width:100%;justify-content:flex-start;margin-bottom:5px;text-align:left">' + esc(opt) + '</button>';
+                  }).join('') +
+                '</div>';
+              }).join('') +
+              (!state.examSubmitted ? '<button data-action="submit-exam" class="btn btn-good">Submit &amp; Grade Exam</button>' : '')) +
+        '</div>' +
+
+        '<div class="card">' +
+          '<div class="between" style="margin-bottom:10px"><strong style="font-size:15px">Mistake Notebook (' + state.data.mistakes.length + ')</strong>' +
+            (state.data.mistakes.length ? '<button data-action="clear-mistakes" class="btn btn-bad btn-sm">Clear All</button>' : '') +
+          '</div>' +
+          (state.data.mistakes.length === 0
+            ? '<div class="card-sm muted" style="text-align:center">No missed questions logged yet.</div>'
+            : state.data.mistakes.map(function (m) {
+                return '<div class="card-sm" style="margin-bottom:8px"><strong>' + esc(m.question) + '</strong><div style="color:var(--good);font-size:12px;margin-top:4px">Correct: ' + esc(m.answer) + '</div></div>';
+              }).join('')) +
+        '</div>';
+      }
+
+      function renderToolsAndPwa() {
+        var prof = state.data.profile || {};
+        return '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:12px">' +
+            '<div class="row" style="gap:12px">' +
+              renderUserAvatar(56, true) +
+              '<div>' +
+                '<strong style="font-size:16px;display:block">' + esc(state.user.name) + '</strong>' +
+                '<span class="muted" style="font-size:12px">' + esc(state.user.email) + (prof.level ? ' • ' + esc(prof.level) : '') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<button data-action="open-profile" class="btn btn-primary btn-sm">Edit Profile &amp; Avatar</button>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            '<div class="card-sm"><strong>' + state.data.streak + 'd</strong><div class="muted" style="font-size:11px">Study Streak</div></div>' +
+            '<div class="card-sm"><strong>' + state.data.totalMinutes + 'm</strong><div class="muted" style="font-size:11px">Focus Minutes</div></div>' +
+            '<div class="card-sm"><strong>' + state.data.cards.length + ' / ' + state.data.notes.length + '</strong><div class="muted" style="font-size:11px">Cards / Notes</div></div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="card" style="margin-bottom:16px">' +
+          '<div class="between" style="margin-bottom:12px">' +
+            '<div class="row">' +
+              brandLogoSvg(48, 'pwa') +
+              '<div><strong style="font-size:16px;display:block">Install App &amp; PWA Bundle</strong>' +
+              '<span class="muted" style="font-size:12px">Install Nexisity to your home screen or export the complete offline PWA deployment bundle.</span></div>' +
+            '</div>' +
+            installButtonHtml(false) +
+          '</div>' +
+          '<div class="row" style="margin-bottom:14px">' +
+            '<button data-action="dl-icon-192" class="btn btn-primary btn-sm">Download icon-192.png</button>' +
+            '<button data-action="dl-icon-512" class="btn btn-primary btn-sm">Download icon-512.png</button>' +
+            '<button data-action="dl-manifest" class="btn btn-soft btn-sm">manifest.json</button>' +
+            '<button data-action="dl-sw" class="btn btn-soft btn-sm">sw.js</button>' +
+          '</div>' +
+          '<div class="row">' +
+            '<button data-action="export-backup" class="btn btn-good btn-sm">Export Workspace JSON</button>' +
+            '<label class="btn btn-soft btn-sm" style="cursor:pointer">Import Backup JSON<input id="import-json-input" type="file" accept=".json" class="hidden" /></label>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderInstallModal() {
+        var inSandbox = isSandboxedPreview();
+        var statusBanner = '';
+        if (state.isInstalledStandalone) {
+          statusBanner = '<div class="card-sm" style="margin-bottom:12px;border-color:var(--good);background:rgba(16,185,129,0.12)">' +
+            '<strong style="color:var(--good);display:block;margin-bottom:3px">✓ Already Installed as App</strong>' +
+            '<span class="muted" style="font-size:12px">Nexisity is currently running in standalone full-screen app mode on your device.</span>' +
+          '</div>';
+        } else if (state.canNativeInstall) {
+          statusBanner = '<div class="card-sm" style="margin-bottom:12px;border-color:var(--accent)">' +
+            '<strong style="display:block;margin-bottom:6px">Native Browser Install Ready</strong>' +
+            '<p class="muted" style="font-size:12px;margin:0 0 10px">Your browser supports 1-tap installation of Nexisity with its custom squircle icon and offline support.</p>' +
+            '<button data-action="trigger-install" class="btn btn-install" style="width:100%">📲 Install Nexisity Now</button>' +
+          '</div>';
+        } else if (inSandbox) {
+          statusBanner = '<div class="card-sm" style="margin-bottom:12px;border-color:var(--warn)">' +
+            '<strong style="color:var(--warn);display:block;margin-bottom:4px">Embedded Preview Sandbox Detected</strong>' +
+            '<p class="muted" style="font-size:12px;line-height:1.5;margin:0 0 10px">In-app preview frames block native OS install prompts. To install Nexisity as a real standalone app on Android, iOS, or Desktop, export the 4 PWA files below into one folder and host over HTTPS (e.g., Netlify Drop, Cloudflare Pages, or Vercel).</p>' +
+            '<div class="row">' +
+              '<button data-action="dl-icon-192" class="btn btn-primary btn-sm">1. icon-192.png</button>' +
+              '<button data-action="dl-icon-512" class="btn btn-primary btn-sm">2. icon-512.png</button>' +
+              '<button data-action="dl-manifest" class="btn btn-soft btn-sm">3. manifest.json</button>' +
+              '<button data-action="dl-sw" class="btn btn-soft btn-sm">4. sw.js</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        return '<div class="modal-backdrop">' +
+          '<div class="modal-box">' +
+            '<div class="between" style="margin-bottom:14px">' +
+              '<div class="row">' +
+                brandLogoSvg(40, 'inst') +
+                '<div><strong>Install Nexisity on Your Device</strong><div class="muted" style="font-size:11px">Standalone full-screen app with offline caching</div></div>' +
+              '</div>' +
+              '<button data-action="close-install" class="btn btn-soft btn-sm">✕</button>' +
+            '</div>' +
+
+            statusBanner +
+
+            '<div class="card-sm" style="margin-bottom:10px">' +
+              '<strong style="font-size:13px;display:block;margin-bottom:4px">🤖 Android (Chrome / Samsung Internet)</strong>' +
+              '<span class="muted" style="font-size:12px;line-height:1.5;display:block">Open your hosted HTTPS link in <strong>Google Chrome</strong> → tap <strong>⋮ (Menu)</strong> at the top-right → tap <strong>Install app</strong> (or <strong>Add to Home screen → Install</strong>).</span>' +
+            '</div>' +
+
+            '<div class="card-sm" style="margin-bottom:10px">' +
+              '<strong style="font-size:13px;display:block;margin-bottom:4px">🍎 iPhone &amp; iPad (Safari)</strong>' +
+              '<span class="muted" style="font-size:12px;line-height:1.5;display:block">Open your hosted HTTPS link in <strong>Safari</strong> → tap the <strong>Share</strong> icon (square with upward arrow) → scroll down and tap <strong>Add to Home Screen</strong>.</span>' +
+            '</div>' +
+
+            '<div class="card-sm" style="margin-bottom:14px">' +
+              '<strong style="font-size:13px;display:block;margin-bottom:4px">💻 Windows / Mac Desktop (Chrome / Edge)</strong>' +
+              '<span class="muted" style="font-size:12px;line-height:1.5;display:block">Open your hosted HTTPS link → click the <strong>Install Nexisity</strong> icon on the right side of the browser address bar.</span>' +
+            '</div>' +
+
+            '<div class="between">' +
+              '<span class="muted" style="font-size:11px">Keep index.html, manifest.json, sw.js &amp; PNG icons in the same folder.</span>' +
+              '<button data-action="close-install" class="btn btn-primary btn-sm">Done</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderModals() {
+        var html = '';
+        if (state.installModalOpen) {
+          html += renderInstallModal();
+        }
+
+        if (state.profileModalOpen && state.data) {
+          var prof = state.data.profile || {};
+          var masteredCount = state.data.cards.filter(function (c) { return (c.reps || 0) >= 2; }).length;
+          html += '<div class="modal-backdrop">' +
+            '<div class="modal-box">' +
+              '<div class="between" style="margin-bottom:14px"><strong>Student Profile &amp; Avatar Studio</strong><button data-action="close-profile" class="btn btn-soft btn-sm">✕</button></div>' +
+
+              '<div class="card-sm" style="margin-bottom:12px;text-align:center">' +
+                '<div style="display:flex;justify-content:center;margin-bottom:10px">' + renderUserAvatar(84, false) + '</div>' +
+                '<div class="row" style="justify-content:center;margin-bottom:8px">' +
+                  '<label class="btn btn-primary btn-sm" style="cursor:pointer">📷 Upload Photo<input id="avatar-photo-input" type="file" accept="image/*" class="hidden" /></label>' +
+                  (prof.avatarPhoto ? '<button data-action="remove-avatar-photo" class="btn btn-bad btn-sm">Remove Photo</button>' : '') +
+                '</div>' +
+                '<div class="muted" style="font-size:11px;margin-bottom:8px">Or choose a preset avatar glyph &amp; ring color:</div>' +
+                '<div class="row" style="justify-content:center;margin-bottom:10px">' +
+                  AVATAR_PRESETS.map(function (pr) {
+                    var active = !prof.avatarPhoto && (prof.avatarPreset || 'Initial') === pr;
+                    return '<button data-action="pick-avatar-preset" data-preset="' + esc(pr) + '" class="btn btn-sm ' + (active ? 'btn-primary' : 'btn-soft') + '">' + (pr === 'Initial' ? 'ABC' : pr) + '</button>';
+                  }).join('') +
+                '</div>' +
+                '<div class="row" style="justify-content:center">' +
+                  AVATAR_RINGS.map(function (rg) {
+                    var activeR = (prof.avatarRing || 'indigo') === rg.id;
+                    return '<button data-action="pick-avatar-ring" data-ring="' + rg.id + '" title="' + rg.label + '" style="width:26px;height:26px;border-radius:999px;border:' + (activeR ? '3px solid var(--text)' : '2px solid transparent') + ';background:' + rg.bg + ';cursor:pointer"></button>';
+                  }).join('') +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid-3" style="margin-bottom:12px;text-align:center">' +
+                '<div class="card-sm"><strong>' + state.data.streak + 'd</strong><div class="muted" style="font-size:10px">Streak</div></div>' +
+                '<div class="card-sm"><strong>' + state.data.totalMinutes + 'm</strong><div class="muted" style="font-size:10px">Focus Mins</div></div>' +
+                '<div class="card-sm"><strong>' + masteredCount + ' / ' + state.data.subjects.length + '</strong><div class="muted" style="font-size:10px">Mastered / Subj</div></div>' +
+              '</div>' +
+
+              '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Display Name</label>' +
+              '<input id="prof-name-inp" class="input" type="text" value="' + esc(state.user.name) + '" style="margin-bottom:10px" />' +
+
+              '<div class="grid-2" style="margin-bottom:10px">' +
+                '<div>' +
+                  '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Year Level / Target Goal</label>' +
+                  '<input id="prof-level-inp" class="input" type="text" placeholder="e.g. Grade 12 STEM, Pre-Med, Board Reviewee" value="' + esc(prof.level || '') + '" />' +
+                '</div>' +
+                '<div>' +
+                  '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Daily Recall Goal (Cards/Day)</label>' +
+                  '<input id="prof-goal-inp" class="input" type="number" min="5" max="500" value="' + esc(state.data.dailyReviewGoal || 30) + '" />' +
+                '</div>' +
+              '</div>' +
+
+              '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Study Bio / Motto</label>' +
+              '<input id="prof-bio-inp" class="input" type="text" placeholder="Your personal study tagline or goal..." value="' + esc(prof.bio || '') + '" style="margin-bottom:14px" />' +
+
+              '<button data-action="save-profile" class="btn btn-primary" style="width:100%">Save Profile Changes</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        if (state.subjectModalOpen && state.data) {
+          html += '<div class="modal-backdrop">' +
+            '<div class="modal-box">' +
+              '<div class="between" style="margin-bottom:12px"><strong>Create New Subject</strong><button data-action="close-subj-modal" class="btn btn-soft btn-sm">✕</button></div>' +
+              '<input id="subj-name-inp" class="input" type="text" placeholder="Subject name (e.g. Anatomy, Calculus)..." style="margin-bottom:10px" />' +
+              '<input id="subj-code-inp" class="input" type="text" placeholder="Course code or subtitle (optional)..." style="margin-bottom:10px" />' +
+              '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Exam Date (Optional — leave blank for no countdown)</label>' +
+              '<input id="subj-date-inp" class="input" type="date" style="margin-bottom:10px" />' +
+              '<label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Cover Banner Style</label>' +
+              '<select id="subj-cover-inp" class="select" style="margin-bottom:14px">' +
+                COVER_THEMES.map(function (c) { return '<option value="' + c.id + '">' + c.label + '</option>'; }).join('') +
+              '</select>' +
+              '<button data-action="create-subject" class="btn btn-primary" style="width:100%">Create Subject</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        if (state.captureOpen && state.data) {
+          var subjOpts = '<option value="">General Smart Note</option>' + state.data.subjects.map(function (s) {
+            return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>';
+          }).join('');
+
+          html += '<div class="modal-backdrop">' +
+            '<div class="modal-box">' +
+              '<div class="between" style="margin-bottom:12px"><strong>Capture Hub (Scan • Voice • PDF)</strong><button data-action="close-capture" class="btn btn-soft btn-sm">✕</button></div>' +
+
+              '<div class="card-sm" style="margin-bottom:10px">' +
+                '<strong style="font-size:13px;display:block;margin-bottom:6px">1. Camera &amp; Photo OCR Scanner</strong>' +
+                '<div class="row">' +
+                  '<label class="btn btn-primary btn-sm" style="cursor:pointer">📷 Take Photo<input id="ocr-camera-input" type="file" accept="image/*" capture="environment" class="hidden" /></label>' +
+                  '<label class="btn btn-soft btn-sm" style="cursor:pointer">🖼 Upload Image<input id="ocr-gallery-input" type="file" accept="image/*" class="hidden" /></label>' +
+                '</div>' +
+                (state.ocrPreviewUrl ? '<img src="' + esc(state.ocrPreviewUrl) + '" style="max-height:110px;border-radius:10px;margin-top:8px;display:block" />' : '') +
+                (state.ocrBusy ? '<div class="prog-track" style="margin-top:8px"><div id="ocr-prog-fill" class="prog-fill" style="width:' + state.ocrProgress + '%"></div></div>' : '') +
+                (state.ocrStatus ? '<div id="ocr-status-lbl" class="muted" style="font-size:11px;margin-top:6px">' + esc(state.ocrStatus) + '</div>' : '') +
+              '</div>' +
+
+              '<div class="card-sm" style="margin-bottom:10px">' +
+                '<strong style="font-size:13px;display:block;margin-bottom:6px">2. Live Voice Dictation &amp; Audio Memo</strong>' +
+                '<div class="row">' +
+                  '<button data-action="toggle-dictation" class="btn btn-sm ' + (state.dictating ? 'btn-bad' : 'btn-primary') + '">' + (state.dictating ? '<span class="mic-dot"></span> Stop Dictation' : '🎤 Start Mic Dictation') + '</button>' +
+                  '<button data-action="toggle-audio-memo" class="btn btn-sm ' + (state.audioRecording ? 'btn-bad' : 'btn-soft') + '">' + (state.audioRecording ? '⏹ Stop Memo' : '⏺ Record Audio Memo') + '</button>' +
+                  '<button data-action="diagnose-mic" class="btn btn-soft btn-sm">Test Mic Support</button>' +
+                '</div>' +
+                '<div style="margin-top:8px"><label class="btn btn-soft btn-sm" style="cursor:pointer">🎧 Import Audio File (.mp3/.m4a/.wav)<input id="audio-file-input" type="file" accept="audio/*" class="hidden" /></label></div>' +
+                (state.audioUrl ? '<div style="margin-top:8px"><audio controls src="' + esc(state.audioUrl) + '" style="width:100%;height:34px"></audio></div>' : '') +
+                (state.dictationStatus ? '<div class="muted" style="font-size:11px;margin-top:6px">' + esc(state.dictationStatus) + '</div>' : '') +
+              '</div>' +
+
+              '<div class="card-sm" style="margin-bottom:10px">' +
+                '<strong style="font-size:13px;display:block;margin-bottom:6px">3. PDF &amp; Text / Markdown Extractor</strong>' +
+                '<label class="btn btn-soft btn-sm" style="cursor:pointer">📄 Choose PDF / TXT / MD File<input id="pdf-file-input" type="file" accept=".pdf,.txt,.md,.csv" class="hidden" /></label>' +
+                (state.pdfStatus ? '<div class="muted" style="font-size:11px;margin-top:6px">' + esc(state.pdfStatus) + '</div>' : '') +
+              '</div>' +
+
+              '<textarea id="capture-textarea" class="textarea" placeholder="Captured OCR, voice transcript, or PDF text appears here...">' + esc(state.captureText) + '</textarea>' +
+              '<div class="row" style="margin-top:10px">' +
+                '<select id="capture-subj-select" class="select" style="flex:1">' + subjOpts + '</select>' +
+                '<button data-action="save-capture-note" class="btn btn-good">Save as Smart Note</button>' +
+                '<button data-action="capture-to-ai" class="btn btn-primary">Send to AI Tutor</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }
+        return html;
+      }
+
+      function renderApp() {
+        var tabs = [
+          { id: 'home', label: 'Dashboard' },
+          { id: 'plan', label: 'Focus & Planner' },
+          { id: 'notes', label: 'Smart Notes' },
+          { id: 'cards', label: 'FSRS Cards' },
+          { id: 'ai', label: 'AI Tutor' },
+          { id: 'practice', label: 'Mock Exam' },
+          { id: 'tools', label: 'Settings & PWA' }
+        ];
+
+        var content = '';
+        if (state.tab === 'home') content = renderDashboard();
+        else if (state.tab === 'plan') content = renderPlanAndFocus();
+        else if (state.tab === 'notes') content = renderNotes();
+        else if (state.tab === 'cards') content = renderFlashcards();
+        else if (state.tab === 'ai') content = renderAiTutor();
+        else if (state.tab === 'practice') content = renderPractice();
+        else content = renderToolsAndPwa();
+
+        return '<div class="app-shell">' +
+          '<aside class="sidebar">' +
+            '<div>' +
+              '<div class="between" style="margin-bottom:14px">' +
+                '<div class="row">' +
+                  brandLogoSvg(40, 'side') +
+                  '<div><strong style="font-size:15px">Nexisity</strong><div class="muted" style="font-size:11px">Study OS</div></div>' +
+                '</div>' +
+              '</div>' +
+              '<div data-action="open-profile" class="card-sm row" style="margin-bottom:14px;cursor:pointer;flex-wrap:nowrap">' +
+                renderUserAvatar(38, false) +
+                '<div style="min-width:0"><strong style="font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(state.user.name) + '</strong><div class="muted" style="font-size:11px">Edit Profile &amp; Avatar</div></div>' +
+              '</div>' +
+              tabs.map(function (t) {
+                return '<button data-action="go-tab" data-tab="' + t.id + '" class="btn nav-item ' + (state.tab === t.id ? 'active' : '') + '">' + t.label + '</button>';
+              }).join('') +
+              '<button data-action="open-capture" class="btn btn-primary" style="width:100%;margin-top:8px">+ Capture Hub</button>' +
+              (!state.isInstalledStandalone
+                ? '<button data-action="trigger-install" class="btn btn-install" style="width:100%;margin-top:8px">📲 Install Nexisity App</button>'
+                : '') +
+            '</div>' +
+            '<div style="margin-top:16px">' +
+              '<div style="margin-bottom:10px">' + themeSwitcherHtml() + '</div>' +
+              '<button data-action="logout" class="btn btn-soft btn-sm" style="width:100%">Sign Out</button>' +
+            '</div>' +
+          '</aside>' +
+
+          '<main class="main-area">' +
+            '<div class="between" style="margin-bottom:16px">' +
+              '<div class="row">' +
+                brandLogoSvg(38, 'top') +
+                '<div><strong style="font-size:17px">Nexisity</strong><div class="muted" style="font-size:11px">Your All-in-One Study Space.</div></div>' +
+              '</div>' +
+              '<div class="row">' +
+                installButtonHtml(true) +
+                themeSwitcherHtml() +
+                renderUserAvatar(36, true) +
+                '<button data-action="go-tab" data-tab="tools" class="btn btn-soft btn-sm" title="Settings & PWA">⚙</button>' +
+                '<button data-action="logout" class="btn btn-soft btn-sm">Exit</button>' +
+              '</div>' +
+            '</div>' +
+            content +
+          '</main>' +
+
+          '<nav class="bottom-nav glass">' +
+            '<button data-action="go-tab" data-tab="home" class="bnav-btn ' + (state.tab === 'home' ? 'active' : '') + '">Home</button>' +
+            '<button data-action="go-tab" data-tab="plan" class="bnav-btn ' + (state.tab === 'plan' ? 'active' : '') + '">Focus</button>' +
+            '<button data-action="go-tab" data-tab="notes" class="bnav-btn ' + (state.tab === 'notes' ? 'active' : '') + '">Notes</button>' +
+            '<button data-action="open-capture" class="bnav-cap">+</button>' +
+            '<button data-action="go-tab" data-tab="cards" class="bnav-btn ' + (state.tab === 'cards' ? 'active' : '') + '">Cards</button>' +
+            '<button data-action="go-tab" data-tab="ai" class="bnav-btn ' + (state.tab === 'ai' ? 'active' : '') + '">AI</button>' +
+            '<button data-action="go-tab" data-tab="practice" class="bnav-btn ' + (state.tab === 'practice' ? 'active' : '') + '">Practice</button>' +
+          '</nav>' +
+        '</div>' + renderModals();
+      }
+
+      function render() {
+        var root = document.getElementById('root');
+        if (!root) return;
+        root.innerHTML = state.user ? renderApp() : renderWelcomeCover();
+      }
+
+      // Event Delegation
+      document.addEventListener('submit', function (e) {
+        if (e.target && e.target.id === 'auth-form') {
+          e.preventDefault();
+          var email = (document.getElementById('auth-email').value || '').trim().toLowerCase();
+          var pass = document.getElementById('auth-pass').value || '';
+          var nameEl = document.getElementById('auth-name');
+          var users = getUsers();
+          if (!email || !pass) return;
+
+          if (state.authMode === 'signup') {
+            var name = (nameEl && nameEl.value.trim()) || email.split('@')[0];
+            users[email] = { name: name, email: email, pass: pass };
+            saveUsers(users);
+            state.user = { name: name, email: email };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
+            state.data = loadUserData(email);
+            toast('Welcome to your clean Nexisity workspace!');
+            render();
+          } else {
+            if (!users[email]) {
+              users[email] = { name: email.split('@')[0], email: email, pass: pass };
+              saveUsers(users);
+            } else if (users[email].pass !== pass) {
+              toast('Incorrect passcode for this profile');
+              return;
+            }
+            state.user = { name: users[email].name, email: email };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
+            state.data = loadUserData(email);
+            render();
+          }
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t) return;
+        if (t.id === 'ocr-camera-input' || t.id === 'ocr-gallery-input') {
+          if (t.files && t.files[0]) handleOcrImage(t.files[0]);
+        } else if (t.id === 'avatar-photo-input') {
+          if (t.files && t.files[0]) {
+            compressAvatarFile(t.files[0], function (dataUrl) {
+              state.data.profile.avatarPhoto = dataUrl;
+              saveUserData();
+              toast('Avatar photo updated!');
+              render();
+            });
+          }
+        } else if (t.id === 'pdf-file-input') {
+          if (t.files && t.files[0]) handlePdfOrTextFile(t.files[0]);
+        } else if (t.id === 'audio-file-input') {
+          if (t.files && t.files[0]) {
+            var f = t.files[0];
+            if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
+            state.audioUrl = URL.createObjectURL(f);
+            state.audioFileName = f.name;
+            state.dictationStatus = 'Loaded audio file: ' + f.name;
+            render();
+          }
+        } else if (t.id === 'import-json-input') {
+          if (t.files && t.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function () {
+              try {
+                var parsed = JSON.parse(String(reader.result || '{}'));
+                state.data = Object.assign(createBlankUserData(), parsed);
+                saveUserData();
+                toast('Workspace backup restored!');
+                render();
+              } catch (err) {
+                toast('Invalid JSON backup file');
+              }
+            };
+            reader.readAsText(t.files[0]);
+          }
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        var t = e.target;
+        if (!t) return;
+        if (t.id === 'ambient-vol-slider') {
+          state.ambientVolume = parseFloat(t.value) || 0;
+          if (masterGain) masterGain.gain.value = state.ambientVolume;
+        } else if (t.id === 'capture-textarea') {
+          state.captureText = t.value;
+        } else if (t.id === 'ai-prompt-input') {
+          state.aiInput = t.value;
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+
+        if (action === 'set-theme') {
+          applyTheme(btn.getAttribute('data-theme-id'));
+          render();
+        } else if (action === 'trigger-install') {
+          triggerInstallFlow();
+        } else if (action === 'close-install') {
+          state.installModalOpen = false;
+          render();
+        } else if (action === 'auth-mode') {
+          state.authMode = btn.getAttribute('data-mode');
+          render();
+        } else if (action === 'logout') {
+          stopPomoTick();
+          stopAmbientSound();
+          state.user = null;
+          state.data = null;
+          localStorage.removeItem(SESSION_KEY);
+          render();
+        } else if (action === 'go-tab') {
+          state.tab = btn.getAttribute('data-tab');
+          render();
+        } else if (action === 'open-profile') {
+          state.profileModalOpen = true;
+          render();
+        } else if (action === 'close-profile') {
+          state.profileModalOpen = false;
+          render();
+        } else if (action === 'pick-avatar-preset') {
+          state.data.profile.avatarPhoto = '';
+          state.data.profile.avatarPreset = btn.getAttribute('data-preset');
+          saveUserData();
+          render();
+        } else if (action === 'pick-avatar-ring') {
+          state.data.profile.avatarRing = btn.getAttribute('data-ring');
+          saveUserData();
+          render();
+        } else if (action === 'remove-avatar-photo') {
+          state.data.profile.avatarPhoto = '';
+          saveUserData();
+          toast('Reverted to custom avatar badge');
+          render();
+        } else if (action === 'save-profile') {
+          var newName = (document.getElementById('prof-name-inp').value || '').trim();
+          var newLevel = (document.getElementById('prof-level-inp').value || '').trim();
+          var newBio = (document.getElementById('prof-bio-inp').value || '').trim();
+          var newGoal = parseInt(document.getElementById('prof-goal-inp').value, 10) || 30;
+          if (newName) {
+            state.user.name = newName;
+            localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
+            var allUsers = getUsers();
+            if (allUsers[state.user.email]) {
+              allUsers[state.user.email].name = newName;
+              saveUsers(allUsers);
+            }
+          }
+          state.data.profile.level = newLevel;
+          state.data.profile.bio = newBio;
+          state.data.dailyReviewGoal = Math.min(500, Math.max(5, newGoal));
+          saveUserData();
+          state.profileModalOpen = false;
+          toast('Profile updated!');
+          render();
+        } else if (action === 'open-subj-modal') {
+          state.subjectModalOpen = true;
+          render();
+        } else if (action === 'close-subj-modal') {
+          state.subjectModalOpen = false;
+          render();
+        } else if (action === 'create-subject') {
+          var sName = (document.getElementById('subj-name-inp').value || '').trim();
+          if (!sName) { toast('Enter a subject name'); return; }
+          var sCode = (document.getElementById('subj-code-inp').value || '').trim();
+          var sDate = document.getElementById('subj-date-inp').value || '';
+          var sCover = document.getElementById('subj-cover-inp').value || 'indigo-grid';
+          state.data.subjects.push({
+            id: 'subj_' + Date.now(),
+            name: sName,
+            code: sCode,
+            examDate: sDate,
+            cover: sCover
+          });
+          saveUserData();
+          state.subjectModalOpen = false;
+          toast('Subject created!');
+          render();
+        } else if (action === 'del-subj') {
+          var sid = btn.getAttribute('data-id');
+          state.data.subjects = state.data.subjects.filter(function (s) { return s.id !== sid; });
+          saveUserData();
+          render();
+        } else if (action === 'open-subj-notes') {
+          state.selectedSubjectId = btn.getAttribute('data-id');
+          state.tab = 'notes';
+          render();
+        } else if (action === 'plan-subtab') {
+          state.planSubTab = btn.getAttribute('data-sub');
+          render();
+        } else if (action === 'pomo-preset') {
+          setPomoPreset(btn.getAttribute('data-mode'), parseInt(btn.getAttribute('data-mins'), 10));
+        } else if (action === 'pomo-toggle' || action === 'quick-pomo') {
+          togglePomoTimer();
+        } else if (action === 'pomo-reset') {
+          stopPomoTick();
+          state.pomoRemainingSec = state.pomoDurationSec;
+          render();
+        } else if (action === 'pomo-set-custom') {
+          var cm = parseInt(document.getElementById('pomo-custom-input').value, 10) || 25;
+          state.pomoCustomMins = Math.min(180, Math.max(1, cm));
+          setPomoPreset('custom', state.pomoCustomMins);
+        } else if (action === 'play-ambient') {
+          startAmbientTrack(btn.getAttribute('data-track'));
+        } else if (action === 'toggle-quick-rain') {
+          startAmbientTrack(state.ambientTrack === 'rain' ? 'none' : 'rain');
+        } else if (action === 'add-schedule') {
+          var st = (document.getElementById('sched-title').value || '').trim();
+          if (!st) { toast('Enter a study block title'); return; }
+          state.data.schedules.push({
+            id: 'sch_' + Date.now(),
+            day: document.getElementById('sched-day').value,
+            time: document.getElementById('sched-time').value || '09:00',
+            title: st,
+            done: false
+          });
+          saveUserData();
+          render();
+        } else if (action === 'filter-sched-day') {
+          state.scheduleDayFilter = btn.getAttribute('data-day');
+          render();
+        } else if (action === 'toggle-sched') {
+          var scId = btn.getAttribute('data-id');
+          state.data.schedules.forEach(function (it) { if (it.id === scId) it.done = !it.done; });
+          saveUserData();
+          render();
+        } else if (action === 'del-sched') {
+          var dscId = btn.getAttribute('data-id');
+          state.data.schedules = state.data.schedules.filter(function (it) { return it.id !== dscId; });
+          saveUserData();
+          render();
+        } else if (action === 'add-habit') {
+          var ht = (document.getElementById('habit-title-input').value || '').trim();
+          if (!ht) { toast('Enter a study goal'); return; }
+          state.data.habits.push({ id: 'hab_' + Date.now(), title: ht, doneDate: '', streak: 0 });
+          saveUserData();
+          render();
+        } else if (action === 'toggle-habit') {
+          var hid = btn.getAttribute('data-id');
+          state.data.habits.forEach(function (h) {
+            if (h.id === hid) {
+              if (h.doneDate === todayKey()) {
+                h.doneDate = '';
+                h.streak = Math.max(0, (h.streak || 1) - 1);
+              } else {
+                h.doneDate = todayKey();
+                h.streak = (h.streak || 0) + 1;
+                logStudyActivity(2);
+              }
+            }
+          });
+          saveUserData();
+          render();
+        } else if (action === 'del-habit') {
+          var dhid = btn.getAttribute('data-id');
+          state.data.habits = state.data.habits.filter(function (h) { return h.id !== dhid; });
+          saveUserData();
+          render();
+        } else if (action === 'note-mode') {
+          state.noteMode = btn.getAttribute('data-mode');
+          render();
+        } else if (action === 'save-note') {
+          var nt = (document.getElementById('note-title').value || '').trim();
+          var nb = (document.getElementById('note-body').value || '').trim();
+          var nc = document.getElementById('note-cues') ? document.getElementById('note-cues').value.trim() : '';
+          var ns = document.getElementById('note-subj').value;
+          if (!nt && !nb) { toast('Write a title or note body first'); return; }
+          if (state.editingNoteId) {
+            state.data.notes.forEach(function (n) {
+              if (n.id === state.editingNoteId) {
+                n.title = nt || 'Untitled Note';
+                n.body = nb;
+                n.cues = nc;
+                n.subjectId = ns;
+              }
+            });
+            state.editingNoteId = '';
+            toast('Note updated!');
+          } else {
+            state.data.notes.unshift({
+              id: 'note_' + Date.now(),
+              title: nt || 'Untitled Note',
+              body: nb,
+              cues: nc,
+              subjectId: ns
+            });
+            logStudyActivity(2);
+            toast('Smart Note saved!');
+          }
+          saveUserData();
+          render();
+        } else if (action === 'edit-note') {
+          state.editingNoteId = btn.getAttribute('data-id');
+          render();
+        } else if (action === 'cancel-edit-note') {
+          state.editingNoteId = '';
+          render();
+        } else if (action === 'del-note') {
+          var dnid = btn.getAttribute('data-id');
+          state.data.notes = state.data.notes.filter(function (n) { return n.id !== dnid; });
+          saveUserData();
+          render();
+        } else if (action === 'note-to-ai') {
+          var nbVal = (document.getElementById('note-body').value || '').trim();
+          if (!nbVal) { toast('Write note text first'); return; }
+          state.aiInput = nbVal;
+          state.aiOutput = runOfflineAiStudy(nbVal, 'explain');
+          state.tab = 'ai';
+          render();
+        } else if (action === 'note-to-cards') {
+          var nbVal2 = (document.getElementById('note-body').value || '').trim();
+          var nsVal2 = document.getElementById('note-subj').value;
+          if (!nbVal2) { toast('Write note text first'); return; }
+          var cCount = generateCardsFromText(nbVal2, nsVal2);
+          toast('Generated ' + cCount + ' flashcard(s)!');
+        } else if (action === 'read-note-tts') {
+          var nbRead = (document.getElementById('note-body').value || '').trim();
+          if (!nbRead) { toast('Nothing to read aloud'); return; }
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(new SpeechSynthesisUtterance(nbRead));
+            toast('Reading note aloud...');
+          } else {
+            toast('Text-to-speech unavailable');
+          }
+        } else if (action === 'flip-card') {
+          state.cardFlipped = !state.cardFlipped;
+          render();
+        } else if (action === 'check-type-recall') {
+          var inp = document.getElementById('type-recall-input');
+          state.typeAnswer = inp ? inp.value : '';
+          var curCard = state.data.cards[state.cardIndex % state.data.cards.length];
+          if (curCard) {
+            var match = curCard.back.toLowerCase().indexOf(state.typeAnswer.trim().toLowerCase()) !== -1 && state.typeAnswer.trim().length > 1;
+            state.typeFeedback = match ? '✓ Great match! Flip card to confirm full answer.' : 'Keep practicing — flip card to compare.';
+            state.cardFlipped = true;
+            render();
+          }
+        } else if (action === 'rate-card') {
+          var rating = btn.getAttribute('data-rating');
+          var card = state.data.cards[state.cardIndex % state.data.cards.length];
+          if (card) {
+            var addDays = rating === 'again' ? 1 : rating === 'hard' ? 2 : rating === 'good' ? 4 : 7;
+            var dt = new Date();
+            dt.setDate(dt.getDate() + addDays);
+            var m = dt.getMonth() + 1;
+            var day = dt.getDate();
+            card.due = dt.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+            card.reps = (card.reps || 0) + 1;
+            state.data.reviewsTodayDate = todayKey();
+            state.data.reviewsTodayCount = (state.data.reviewsTodayCount || 0) + 1;
+            saveUserData();
+            logStudyActivity(1);
+          }
+          state.cardIndex++;
+          state.cardFlipped = false;
+          state.typeAnswer = '';
+          state.typeFeedback = '';
+          render();
+        } else if (action === 'add-card') {
+          var cf = (document.getElementById('new-card-front').value || '').trim();
+          var cb = (document.getElementById('new-card-back').value || '').trim();
+          var cs = document.getElementById('new-card-subj').value;
+          if (!cf || !cb) { toast('Enter both front and back'); return; }
+          state.data.cards.push({ id: 'card_' + Date.now(), subjectId: cs, front: cf, back: cb, due: todayKey(), reps: 0 });
+          saveUserData();
+          toast('Flashcard added!');
+          render();
+        } else if (action === 'run-ai-tutor') {
+          var pInp = document.getElementById('ai-prompt-input');
+          state.aiInput = pInp ? pInp.value : state.aiInput;
+          if (!state.aiInput.trim()) { toast('Paste notes or a topic first'); return; }
+          state.aiOutput = runOfflineAiStudy(state.aiInput, 'explain');
+          logStudyActivity(1);
+          render();
+        } else if (action === 'ai-mnemonic') {
+          var pInpM = document.getElementById('ai-prompt-input');
+          state.aiInput = pInpM ? pInpM.value : state.aiInput;
+          if (!state.aiInput.trim()) { toast('Paste notes or a topic first'); return; }
+          state.aiOutput = runOfflineAiStudy(state.aiInput, 'mnemonic');
+          logStudyActivity(1);
+          render();
+        } else if (action === 'ai-make-cards') {
+          var pInp2 = document.getElementById('ai-prompt-input');
+          var sSelAi = document.getElementById('ai-target-subj');
+          state.aiInput = pInp2 ? pInp2.value : state.aiInput;
+          if (!state.aiInput.trim()) { toast('Enter study text first'); return; }
+          var made = generateCardsFromText(state.aiInput, sSelAi ? sSelAi.value : '');
+          toast('Created ' + made + ' flashcard(s)!');
+        } else if (action === 'ai-make-quiz') {
+          var pInpQ = document.getElementById('ai-prompt-input');
+          state.aiInput = pInpQ ? pInpQ.value : state.aiInput;
+          if (!state.aiInput.trim()) { toast('Enter study text first'); return; }
+          var quiz = buildQuizFromText(state.aiInput);
+          if (quiz.length === 0) { toast('Add more lines or definitions to build a quiz'); return; }
+          state.examQuestions = quiz;
+          state.examAnswers = {};
+          state.examSubmitted = false;
+          state.tab = 'practice';
+          toast('Created ' + quiz.length + '-question practice quiz!');
+          render();
+        } else if (action === 'ai-clear') {
+          state.aiInput = '';
+          state.aiOutput = '';
+          render();
+        } else if (action === 'start-mock-exam') {
+          if (state.data.cards.length < 2) { toast('Add at least 2 flashcards first'); return; }
+          var sample = state.data.cards.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 8);
+          state.examQuestions = sample.map(function (c, i) {
+            var others = state.data.cards.filter(function (o) { return o.id !== c.id; }).map(function (o) { return o.back; }).slice(0, 3);
+            while (others.length < 3) others.push('Alternative distractor #' + (others.length + 1));
+            var opts = [c.back].concat(others).sort(function () { return Math.random() - 0.5; });
+            return { id: 'ex_' + i, question: c.front, options: opts, answer: c.back };
+          });
+          state.examAnswers = {};
+          state.examSubmitted = false;
+          render();
+        } else if (action === 'pick-exam-ans') {
+          if (state.examSubmitted) return;
+          state.examAnswers[btn.getAttribute('data-qid')] = btn.getAttribute('data-opt');
+          render();
+        } else if (action === 'submit-exam') {
+          state.examSubmitted = true;
+          state.examQuestions.forEach(function (q) {
+            if (state.examAnswers[q.id] !== q.answer) {
+              state.data.mistakes.unshift({ id: 'm_' + Date.now() + Math.random(), question: q.question, answer: q.answer });
+            }
+          });
+          saveUserData();
+          logStudyActivity(3);
+          render();
+        } else if (action === 'clear-mistakes') {
+          state.data.mistakes = [];
+          saveUserData();
+          render();
+        } else if (action === 'open-capture') {
+          state.captureOpen = true;
+          render();
+        } else if (action === 'close-capture') {
+          state.captureOpen = false;
+          if (state.dictating && recognition) {
+            state.dictating = false;
+            try { recognition.stop(); } catch (e) {}
+          }
+          render();
+        } else if (action === 'toggle-dictation') {
+          toggleMicDictation();
+        } else if (action === 'toggle-audio-memo') {
+          toggleAudioMemo();
+        } else if (action === 'diagnose-mic') {
+          diagnoseMicEnvironment();
+        } else if (action === 'save-capture-note') {
+          var capTxt = (document.getElementById('capture-textarea').value || '').trim();
+          var capSubj = document.getElementById('capture-subj-select').value;
+          if (!capTxt) { toast('Capture or type some text first'); return; }
+          state.data.notes.unshift({
+            id: 'note_' + Date.now(),
+            title: 'Captured Note (' + todayKey() + ')',
+            body: capTxt,
+            cues: '',
+            subjectId: capSubj
+          });
+          saveUserData();
+          logStudyActivity(2);
+          state.captureText = '';
+          state.captureOpen = false;
+          state.tab = 'notes';
+          toast('Saved to Smart Notes!');
+          render();
+        } else if (action === 'capture-to-ai') {
+          var capTxtAi = (document.getElementById('capture-textarea').value || '').trim();
+          if (!capTxtAi) { toast('Capture some text first'); return; }
+          state.aiInput = capTxtAi;
+          state.aiOutput = runOfflineAiStudy(capTxtAi, 'explain');
+          state.captureOpen = false;
+          state.tab = 'ai';
+          render();
+        } else if (action === 'dl-icon-192') {
+          downloadPngIcon(192);
+        } else if (action === 'dl-icon-512') {
+          downloadPngIcon(512);
+        } else if (action === 'dl-manifest') {
+          downloadManifest();
+        } else if (action === 'dl-sw') {
+          downloadServiceWorker();
+        } else if (action === 'export-backup') {
+          triggerDownload('nexisity-backup-' + todayKey() + '.json', JSON.stringify(state.data, null, 2), 'application/json');
+          toast('Backup exported!');
+        }
+      });
+
+      // Boot
+      applyTheme(state.theme);
+      checkStandaloneMode();
+      try {
+        var savedSession = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+        if (savedSession && savedSession.email) {
+          state.user = savedSession;
+          state.data = loadUserData(savedSession.email);
+        }
+      } catch (e) {}
+      render();
+    })();
+  </script>
+</body>
+</html>
