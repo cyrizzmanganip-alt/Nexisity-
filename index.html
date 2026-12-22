@@ -1,0 +1,3653 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Nexisity" />
+  <meta name="description" content="Your All-in-One Study Space. FSRS flashcards, smart notes, camera OCR, and mock exams stored privately on your device." />
+
+  <!-- Open Graph & Social Share Cover Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nexisity — Your All-in-One Study Space." />
+  <meta property="og:description" content="Your All-in-One Study Space. FSRS spaced-repetition flashcards, KaTeX smart notes, camera OCR scanning, and mock exams—ready anytime." />
+  <meta id="nx-og-image" property="og:image" content="./icon-512.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nexisity — Your All-in-One Study Space." />
+  <meta name="twitter:description" content="Your All-in-One Study Space. Active Recall, FSRS Flashcards, Smart Notes & Mock Exams." />
+
+  <title>Nexisity — Your All-in-One Study Space.</title>
+
+  <!-- Dynamic Manifest & Full-Color PNG Icons Injected on Boot -->
+  <link id="nx-manifest" rel="manifest" href="./manifest.json" />
+  <link id="nx-favicon" rel="icon" type="image/png" href="./icon-192.png" />
+  <link id="nx-apple-icon" rel="apple-touch-icon" href="./icon-192.png" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX CSS & UMD for Mathematical Formula Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- React 18.3.1 UMD Production Builds + Babel Standalone -->
+  <script
+    crossorigin
+    src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js';"
+  ></script>
+  <script
+    crossorigin
+    src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js';"
+  ></script>
+  <script
+    crossorigin
+    src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.6/babel.min.js';"
+  ></script>
+
+  <!-- PDF.js 3.11.174 UMD for Multi-Page PDF Text Extraction -->
+  <script
+    crossorigin
+    src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+    onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';"
+  ></script>
+
+  <!-- Tesseract.js 5 UMD for Client-Side Camera Photo-to-Text OCR -->
+  <script
+    crossorigin
+    src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+    onerror="this.onerror=null;this.src='https://unpkg.com/tesseract.js@5/dist/tesseract.min.js';"
+  ></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 3 Eye-Comfort Theme Variables */
+    body[data-theme="midnight"] {
+      --nx-bg: #090d16;
+      --nx-surface: #0f172a;
+      --nx-surface-alt: #060a12;
+      --nx-border: #1e293b;
+      --nx-text: #f8fafc;
+      --nx-muted: #94a3b8;
+      --nx-accent: #6366f1;
+    }
+    body[data-theme="sepia"] {
+      --nx-bg: #f7f3eb;
+      --nx-surface: #efe8d8;
+      --nx-surface-alt: #e7decb;
+      --nx-border: #d6cbb5;
+      --nx-text: #292524;
+      --nx-muted: #57534e;
+      --nx-accent: #b45309;
+    }
+    body[data-theme="daylight"] {
+      --nx-bg: #f8fafc;
+      --nx-surface: #ffffff;
+      --nx-surface-alt: #f1f5f9;
+      --nx-border: #e2e8f0;
+      --nx-text: #0f172a;
+      --nx-muted: #475569;
+      --nx-accent: #4f46e5;
+    }
+
+    body {
+      background-color: var(--nx-bg, #090d16);
+      color: var(--nx-text, #f8fafc);
+    }
+    .nx-bg { background-color: var(--nx-bg); color: var(--nx-text); }
+    .nx-surface { background-color: var(--nx-surface); border-color: var(--nx-border); color: var(--nx-text); }
+    .nx-surface-alt { background-color: var(--nx-surface-alt); border-color: var(--nx-border); color: var(--nx-text); }
+    .nx-border { border-color: var(--nx-border); }
+    .nx-muted { color: var(--nx-muted); }
+
+    /* 3D Flashcard Flip Physics */
+    .nx-flip-scene { perspective: 1200px; }
+    .nx-flip-card {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .nx-flip-card.is-flipped { transform: rotateY(180deg); }
+    .nx-flip-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .nx-flip-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+    }
+
+    /* Subject Cover Patterns */
+    .cover-indigo { background: radial-gradient(circle at 85% 20%, rgba(129,140,248,0.45), transparent 55%), linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #312e81 100%); }
+    .cover-emerald { background: radial-gradient(circle at 85% 20%, rgba(52,211,153,0.4), transparent 55%), linear-gradient(135deg, #064e3b 0%, #059669 55%, #065f46 100%); }
+    .cover-amber { background: radial-gradient(circle at 85% 20%, rgba(251,191,36,0.4), transparent 55%), linear-gradient(135deg, #451a03 0%, #b45309 55%, #78350f 100%); }
+    .cover-rose { background: radial-gradient(circle at 85% 20%, rgba(251,113,133,0.4), transparent 55%), linear-gradient(135deg, #4c0519 0%, #be123c 55%, #881337 100%); }
+    .cover-cyan { background: radial-gradient(circle at 85% 20%, rgba(34,211,238,0.4), transparent 55%), linear-gradient(135deg, #083344 0%, #0e7490 55%, #155e75 100%); }
+    .cover-violet { background: radial-gradient(circle at 85% 20%, rgba(192,132,252,0.45), transparent 55%), linear-gradient(135deg, #2e1065 0%, #6d28d9 55%, #4c1d95 100%); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.4); border-radius: 999px; }
+  </style>
+</head>
+<body data-theme="midnight" class="antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- Seamless Dark Brand Splash Screen -->
+  <div id="root">
+    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#090d16;color:#f8fafc;padding:24px;text-align:center;">
+      <div style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,#0f172a,#4f46e5);border:1px solid rgba(129,140,248,0.4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;color:#fff;margin-bottom:16px;box-shadow:0 16px 40px rgba(79,70,229,0.45);">N</div>
+      <div style="font-weight:800;font-size:18px;letter-spacing:-0.02em;margin-bottom:4px;">Nexisity</div>
+      <div style="font-size:12px;color:#94a3b8;">Your All-in-One Study Space.</div>
+    </div>
+  </div>
+
+  <!-- Global Crash Recovery Shield -->
+  <script>
+    (function () {
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+      function showFatalBanner(msg, detail) {
+        var root = document.getElementById('root');
+        if (!root) return;
+        root.innerHTML =
+          '<div style="min-height:100vh;background:#090d16;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,sans-serif;">' +
+          '<div style="max-width:440px;width:100%;background:#0f172a;border:1px solid #1e293b;border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);">' +
+          '<div style="font-weight:800;font-size:18px;color:#fb7185;margin-bottom:8px;">Nexisity Workspace Recovery</div>' +
+          '<p style="font-size:12px;color:#cbd5e1;margin-bottom:10px;word-break:break-word;">' + escapeHtml(msg || 'Unexpected runtime issue') + '</p>' +
+          (detail ? '<pre style="text-align:left;font-size:10px;color:#94a3b8;background:#060a12;padding:10px;border-radius:12px;overflow-x:auto;max-height:140px;margin-bottom:14px;">' + escapeHtml(detail) + '</pre>' : '') +
+          '<button onclick="try{localStorage.removeItem(\'nexisity_session_v11\')}catch(e){};location.reload();" style="background:#4f46e5;color:#fff;border:none;border-radius:12px;padding:10px 18px;font-weight:700;font-size:12px;cursor:pointer;">Reload Workspace</button>' +
+          '</div></div>';
+      }
+      window.addEventListener('error', function (e) {
+        if (e && e.message && e.message.indexOf('ResizeObserver') === -1) {
+          var stack = e.error && e.error.stack ? e.error.stack : (e.filename ? e.filename + ':' + e.lineno : '');
+          showFatalBanner(e.message, stack);
+        }
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var reason = e && e.reason ? (e.reason.message || String(e.reason)) : 'Async error';
+        var stack = e && e.reason && e.reason.stack ? e.reason.stack : '';
+        showFatalBanner(reason, stack);
+      });
+    })();
+  </script>
+
+  <!-- Main React 18 + JSX Application -->
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect, useMemo, useRef } = React;
+
+    // =========================================================================
+    // 1. FULL-COLOR PNG ICON GENERATOR & PWA MANIFEST INJECTOR
+    // =========================================================================
+    function generateFullColorPngIcon(size) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+        bgGrad.addColorStop(0, '#0f172a');
+        bgGrad.addColorStop(0.5, '#3730a3');
+        bgGrad.addColorStop(1, '#4f46e5');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, size, size);
+
+        const glow = ctx.createRadialGradient(
+          size * 0.32,
+          size * 0.28,
+          size * 0.05,
+          size * 0.45,
+          size * 0.45,
+          size * 0.65
+        );
+        glow.addColorStop(0, 'rgba(129, 140, 248, 0.35)');
+        glow.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, size, size);
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = Math.max(8, Math.round(size * 0.088));
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.30, size * 0.68);
+        ctx.lineTo(size * 0.30, size * 0.32);
+        ctx.lineTo(size * 0.70, size * 0.68);
+        ctx.lineTo(size * 0.70, size * 0.36);
+        ctx.stroke();
+
+        const dotX = size * 0.70;
+        const dotY = size * 0.24;
+        const dotGlow = ctx.createRadialGradient(dotX, dotY, 1, dotX, dotY, size * 0.11);
+        dotGlow.addColorStop(0, 'rgba(56, 189, 248, 0.95)');
+        dotGlow.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        ctx.fillStyle = dotGlow;
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, size * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, size * 0.048, 0, Math.PI * 2);
+        ctx.fill();
+
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    const ICON_192_PNG = generateFullColorPngIcon(192);
+    const ICON_512_PNG = generateFullColorPngIcon(512);
+
+    const EXPORT_MANIFEST_JSON = JSON.stringify(
+      {
+        name: 'Nexisity — Your All-in-One Study Space.',
+        short_name: 'Nexisity',
+        description: 'Your All-in-One Study Space. FSRS spaced-repetition flashcards, KaTeX smart notes, camera OCR, and mock exams.',
+        start_url: '/',
+        scope: '/',
+        display: 'standalone',
+        orientation: 'portrait-primary',
+        background_color: '#090d16',
+        theme_color: '#4f46e5',
+        icons: [
+          { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      },
+      null,
+      2
+    );
+
+    const EXPORT_SW_JS = [
+      "const CACHE_NAME = 'nexisity-study-os-v1';",
+      "const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/icon-512.png'];",
+      "self.addEventListener('install', (e) => {",
+      "  e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {}));",
+      "  self.skipWaiting();",
+      "});",
+      "self.addEventListener('activate', (e) => {",
+      "  e.waitUntil(self.clients.claim());",
+      "});",
+      "self.addEventListener('fetch', (e) => {",
+      "  if (e.request.method !== 'GET') return;",
+      "  e.respondWith(",
+      "    caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {",
+      "      const copy = res.clone();",
+      "      caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});",
+      "      return res;",
+      "    }).catch(() => caches.match('/index.html')))",
+      "  );",
+      "});"
+    ].join('\n');
+
+    (function injectDynamicPwaAssets() {
+      try {
+        if (ICON_192_PNG) {
+          const fav = document.getElementById('nx-favicon');
+          const apple = document.getElementById('nx-apple-icon');
+          if (fav) fav.href = ICON_192_PNG;
+          if (apple) apple.href = ICON_192_PNG;
+        }
+        if (ICON_512_PNG) {
+          const ogImg = document.getElementById('nx-og-image');
+          if (ogImg) ogImg.content = ICON_512_PNG;
+        }
+        if (ICON_192_PNG && ICON_512_PNG) {
+          const manifestObj = {
+            name: 'Nexisity — Your All-in-One Study Space.',
+            short_name: 'Nexisity',
+            description: 'Your All-in-One Study Space. FSRS spaced-repetition flashcards, KaTeX smart notes, camera OCR, and mock exams.',
+            start_url: window.location.origin + window.location.pathname,
+            scope: window.location.origin + '/',
+            display: 'standalone',
+            background_color: '#090d16',
+            theme_color: '#4f46e5',
+            icons: [
+              { src: ICON_192_PNG, sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: ICON_512_PNG, sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: ICON_512_PNG, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestEl = document.getElementById('nx-manifest');
+          if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+        }
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+      } catch (e) {}
+    })();
+
+    // =========================================================================
+    // 2. INDEXEDDB + LOCALSTORAGE PERSISTENCE & STUDY HELPERS
+    // =========================================================================
+    const safeStorage = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      },
+      remove(key) {
+        try {
+          localStorage.removeItem(key);
+        } catch (e) {}
+      }
+    };
+
+    const idbStorage = {
+      dbPromise: null,
+      open() {
+        if (this.dbPromise) return this.dbPromise;
+        this.dbPromise = new Promise(function (resolve) {
+          if (typeof indexedDB === 'undefined') {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open('nexisity_idb_v1', 1);
+            req.onupgradeneeded = function (ev) {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains('workspaces')) {
+                db.createObjectStore('workspaces');
+              }
+            };
+            req.onsuccess = function (ev) {
+              resolve(ev.target.result);
+            };
+            req.onerror = function () {
+              resolve(null);
+            };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return this.dbPromise;
+      },
+      async get(key) {
+        const db = await this.open();
+        if (!db) return null;
+        return new Promise(function (resolve) {
+          try {
+            const tx = db.transaction('workspaces', 'readonly');
+            const store = tx.objectStore('workspaces');
+            const req = store.get(key);
+            req.onsuccess = function () {
+              resolve(req.result || null);
+            };
+            req.onerror = function () {
+              resolve(null);
+            };
+          } catch (e) {
+            resolve(null);
+          }
+        });
+      },
+      async set(key, val) {
+        const db = await this.open();
+        if (!db) return false;
+        return new Promise(function (resolve) {
+          try {
+            const tx = db.transaction('workspaces', 'readwrite');
+            const store = tx.objectStore('workspaces');
+            const req = store.put(val, key);
+            req.onsuccess = function () {
+              resolve(true);
+            };
+            req.onerror = function () {
+              resolve(false);
+            };
+          } catch (e) {
+            resolve(false);
+          }
+        });
+      }
+    };
+
+    function makeId(prefix) {
+      return (prefix || 'id') + '_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36);
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    const SUBJECT_COVERS = [
+      { id: 'indigo', label: 'Indigo Mesh', cls: 'cover-indigo', dot: 'bg-indigo-400' },
+      { id: 'emerald', label: 'Emerald Wave', cls: 'cover-emerald', dot: 'bg-emerald-400' },
+      { id: 'amber', label: 'Amber Grid', cls: 'cover-amber', dot: 'bg-amber-400' },
+      { id: 'rose', label: 'Rose Aurora', cls: 'cover-rose', dot: 'bg-rose-400' },
+      { id: 'cyan', label: 'Cyan Circuit', cls: 'cover-cyan', dot: 'bg-cyan-400' },
+      { id: 'violet', label: 'Violet Dusk', cls: 'cover-violet', dot: 'bg-violet-400' }
+    ];
+
+    function createEmptyWorkspace(profile) {
+      return {
+        profile: {
+          name: (profile && profile.name) || 'Student',
+          email: (profile && profile.email) || ''
+        },
+        subjects: [],
+        notes: [],
+        cards: [],
+        mistakes: [],
+        files: [],
+        activityLog: {},
+        fsrsSettings: {
+          dailyCap: 30,
+          reviewedTodayDate: getTodayKey(),
+          reviewedTodayCount: 0
+        }
+      };
+    }
+
+    function scheduleFSRS(card, rating) {
+      const prevStab = Math.max(0.25, Number(card.stability) || 0.5);
+      const prevDiff = Math.min(10, Math.max(1, Number(card.difficulty) || 5));
+      let nextStab = prevStab;
+      let nextDiff = prevDiff;
+      let intervalDays = 1;
+
+      if (rating === 1) {
+        nextStab = Math.max(0.2, prevStab * 0.35);
+        nextDiff = Math.min(10, prevDiff + 0.8);
+        intervalDays = 0.01;
+      } else if (rating === 2) {
+        nextStab = prevStab * 1.35;
+        nextDiff = Math.min(10, prevDiff + 0.25);
+        intervalDays = Math.max(1, Math.round(nextStab));
+      } else if (rating === 3) {
+        nextStab = prevStab * (2.2 - prevDiff * 0.08);
+        nextDiff = Math.max(1, prevDiff - 0.15);
+        intervalDays = Math.max(1, Math.round(nextStab));
+      } else {
+        nextStab = prevStab * (3.1 - prevDiff * 0.1);
+        nextDiff = Math.max(1, prevDiff - 0.4);
+        intervalDays = Math.max(2, Math.round(nextStab));
+      }
+
+      return Object.assign({}, card, {
+        stability: Number(nextStab.toFixed(2)),
+        difficulty: Number(nextDiff.toFixed(2)),
+        dueDate: Date.now() + intervalDays * 86400000
+      });
+    }
+
+    function parseStudyText(text) {
+      const lines = String(text || '').split('\n');
+      const definitions = [];
+      const clozes = [];
+
+      lines.forEach(function (line) {
+        const idx = line.indexOf('::');
+        if (idx > 0) {
+          const term = line.slice(0, idx).trim();
+          const def = line.slice(idx + 2).trim();
+          if (term && def) definitions.push({ term: term, def: def });
+        }
+        const regex = /\{\{([^}]+)\}\}/g;
+        let match;
+        while ((match = regex.exec(line)) !== null) {
+          const ans = match[1].trim();
+          if (ans) {
+            clozes.push({
+              prompt: line.replace(match[0], '______').trim(),
+              answer: ans
+            });
+          }
+        }
+      });
+
+      return { definitions: definitions, clozes: clozes };
+    }
+
+    function evaluateTypedRecall(typed, expected) {
+      const a = String(typed || '').trim().toLowerCase().replace(/[^a-z0-9\s]/g, '');
+      const b = String(expected || '').trim().toLowerCase().replace(/[^a-z0-9\s]/g, '');
+      if (!a || !b) return { accuracy: 0, rating: 1 };
+      if (a === b) return { accuracy: 100, rating: 4 };
+      const wordsB = b.split(/\s+/).filter(Boolean);
+      const wordsA = new Set(a.split(/\s+/).filter(Boolean));
+      const matched = wordsB.filter(function (w) {
+        return wordsA.has(w);
+      }).length;
+      const pct = Math.round((matched / Math.max(1, wordsB.length)) * 100);
+      const rating = pct >= 90 ? 4 : pct >= 70 ? 3 : pct >= 45 ? 2 : 1;
+      return { accuracy: pct, rating: rating };
+    }
+
+    function evaluateFeynmanTeachBack(sourceContent, explanation) {
+      const stopWords = new Set(['the', 'and', 'for', 'that', 'with', 'this', 'from', 'are', 'was', 'were', 'have', 'into', 'your', 'which', 'their', 'about']);
+      const keywords = Array.from(
+        new Set(
+          String(sourceContent || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9\s]/g, ' ')
+            .split(/\s+/)
+            .filter(function (w) {
+              return w.length >= 4 && !stopWords.has(w);
+            })
+        )
+      ).slice(0, 18);
+
+      if (keywords.length === 0) return { coveragePercent: 100, missed: [] };
+      const userText = String(explanation || '').toLowerCase();
+      const missed = keywords.filter(function (kw) {
+        return userText.indexOf(kw) === -1;
+      });
+      const hit = keywords.length - missed.length;
+      return {
+        coveragePercent: Math.round((hit / keywords.length) * 100),
+        missed: missed.slice(0, 6)
+      };
+    }
+
+    function renderLatexBlocks(text) {
+      const str = String(text || '');
+      if (!window.katex || !window.katex.renderToString) return str;
+      const parts = str.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g);
+      return parts.map(function (part, idx) {
+        if (part.startsWith('$$') && part.endsWith('$$')) {
+          try {
+            const html = window.katex.renderToString(part.slice(2, -2), { displayMode: true, throwOnError: false });
+            return <span key={idx} dangerouslySetInnerHTML={{ __html: html }} />;
+          } catch (e) {
+            return part;
+          }
+        }
+        if (part.startsWith('$') && part.endsWith('$')) {
+          try {
+            const html = window.katex.renderToString(part.slice(1, -1), { displayMode: false, throwOnError: false });
+            return <span key={idx} dangerouslySetInnerHTML={{ __html: html }} />;
+          } catch (e) {
+            return part;
+          }
+        }
+        return part;
+      });
+    }
+
+    // =========================================================================
+    // 3. CLEAN INLINE VECTOR ICONS & BRAND LOGO
+    // =========================================================================
+    function Icon({ name, className = 'w-4 h-4' }) {
+      const paths = {
+        home: <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />,
+        fileText: (
+          <React.Fragment>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </React.Fragment>
+        ),
+        layers: (
+          <React.Fragment>
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </React.Fragment>
+        ),
+        alertTriangle: (
+          <React.Fragment>
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </React.Fragment>
+        ),
+        folderOpen: <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />,
+        scanText: (
+          <React.Fragment>
+            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+            <line x1="7" y1="12" x2="17" y2="12" />
+          </React.Fragment>
+        ),
+        mic: (
+          <React.Fragment>
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="23" />
+          </React.Fragment>
+        ),
+        checkSquare: (
+          <React.Fragment>
+            <polyline points="9 11 12 14 22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </React.Fragment>
+        ),
+        search: (
+          <React.Fragment>
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </React.Fragment>
+        ),
+        moon: <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />,
+        sun: (
+          <React.Fragment>
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+          </React.Fragment>
+        ),
+        bookOpen: (
+          <React.Fragment>
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </React.Fragment>
+        ),
+        smartphone: (
+          <React.Fragment>
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </React.Fragment>
+        ),
+        cloud: <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />,
+        database: (
+          <React.Fragment>
+            <ellipse cx="12" cy="5" rx="9" ry="3" />
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+          </React.Fragment>
+        ),
+        logOut: (
+          <React.Fragment>
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </React.Fragment>
+        ),
+        logIn: (
+          <React.Fragment>
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <polyline points="10 17 15 12 10 7" />
+            <line x1="15" y1="12" x2="3" y2="12" />
+          </React.Fragment>
+        ),
+        userPlus: (
+          <React.Fragment>
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <line x1="20" y1="8" x2="20" y2="14" />
+            <line x1="23" y1="11" x2="17" y2="11" />
+          </React.Fragment>
+        ),
+        eye: (
+          <React.Fragment>
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+          </React.Fragment>
+        ),
+        eyeOff: (
+          <React.Fragment>
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          </React.Fragment>
+        ),
+        alertCircle: (
+          <React.Fragment>
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </React.Fragment>
+        ),
+        checkCircle: (
+          <React.Fragment>
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
+          </React.Fragment>
+        ),
+        sparkles: <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />,
+        plus: (
+          <React.Fragment>
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </React.Fragment>
+        ),
+        x: (
+          <React.Fragment>
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </React.Fragment>
+        ),
+        maximize: (
+          <React.Fragment>
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </React.Fragment>
+        ),
+        minimize: (
+          <React.Fragment>
+            <polyline points="4 14 10 14 10 20" />
+            <polyline points="20 10 14 10 14 4" />
+            <line x1="14" y1="10" x2="21" y2="3" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </React.Fragment>
+        ),
+        flame: <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />,
+        target: (
+          <React.Fragment>
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="6" />
+            <circle cx="12" cy="12" r="2" />
+          </React.Fragment>
+        ),
+        trash: (
+          <React.Fragment>
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </React.Fragment>
+        ),
+        history: (
+          <React.Fragment>
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </React.Fragment>
+        ),
+        camera: (
+          <React.Fragment>
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </React.Fragment>
+        ),
+        upload: (
+          <React.Fragment>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </React.Fragment>
+        ),
+        pause: (
+          <React.Fragment>
+            <rect x="6" y="4" width="4" height="16" />
+            <rect x="14" y="4" width="4" height="16" />
+          </React.Fragment>
+        ),
+        download: (
+          <React.Fragment>
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </React.Fragment>
+        )
+      };
+
+      return (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+        >
+          {paths[name] || <circle cx="12" cy="12" r="4" />}
+        </svg>
+      );
+    }
+
+    function NexisityLogoIcon({ size = 'md' }) {
+      const dims =
+        size === 'lg'
+          ? 'w-14 h-14 rounded-2xl text-2xl'
+          : size === 'sm'
+          ? 'w-9 h-9 rounded-xl text-base'
+          : size === 'xs'
+          ? 'w-8 h-8 rounded-xl text-sm'
+          : 'w-11 h-11 rounded-2xl text-lg';
+      return (
+        <div
+          className={`${dims} bg-gradient-to-br from-slate-900 via-indigo-800 to-indigo-600 border border-indigo-400/40 text-white font-black flex items-center justify-center shadow-lg shadow-indigo-600/30 relative shrink-0 select-none`}
+        >
+          <span>N</span>
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-400 absolute top-2 right-2 shadow shadow-sky-400" />
+        </div>
+      );
+    }
+
+    class NexisityErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { error: null };
+      }
+      static getDerivedStateFromError(error) {
+        return { error };
+      }
+      render() {
+        if (this.state.error) {
+          return (
+            <div className="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6">
+              <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center space-y-3">
+                <h2 className="text-lg font-extrabold text-rose-400">Workspace Recovery</h2>
+                <p className="text-xs text-slate-300">{String(this.state.error.message || this.state.error)}</p>
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+                >
+                  Reload Workspace
+                </button>
+              </div>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    // =========================================================================
+    // 4. MAIN WORKSPACE CONTROLLER
+    // =========================================================================
+    function NexisityWorkspace() {
+      const [accounts, setAccounts] = useState(() => safeStorage.get('nexisity_accounts_v11', {}));
+      const [currentUserKey, setCurrentUserKey] = useState(() => safeStorage.get('nexisity_session_v11', ''));
+      const [userData, setUserData] = useState(() =>
+        currentUserKey ? safeStorage.get('nexisity_ws_v11_' + currentUserKey, createEmptyWorkspace({ email: currentUserKey })) : null
+      );
+
+      // Auth states
+      const [authMode, setAuthMode] = useState('login');
+      const [loginEmail, setLoginEmail] = useState('');
+      const [loginPassword, setLoginPassword] = useState('');
+      const [showLoginPassword, setShowLoginPassword] = useState(false);
+      const [signupName, setSignupName] = useState('');
+      const [signupEmail, setSignupEmail] = useState('');
+      const [signupPassword, setSignupPassword] = useState('');
+      const [signupConfirmPassword, setSignupConfirmPassword] = useState('');
+      const [showSignupPassword, setShowSignupPassword] = useState(false);
+      const [authError, setAuthError] = useState('');
+      const [authSuccess, setAuthSuccess] = useState('');
+
+      // Workspace UI states
+      const [theme, setTheme] = useState(() => safeStorage.get('nexisity_theme_v1', 'midnight'));
+      const [activeTab, setActiveTab] = useState('dashboard');
+      const [selectedSubjectId, setSelectedSubjectId] = useState('');
+      const [zenMode, setZenMode] = useState(false);
+      const [captureSheetOpen, setCaptureSheetOpen] = useState(false);
+      const [toast, setToast] = useState('');
+
+      // Modals
+      const [searchModalOpen, setSearchModalOpen] = useState(false);
+      const [installModalOpen, setInstallModalOpen] = useState(false);
+      const [cloudModalOpen, setCloudModalOpen] = useState(false);
+      const [storageModalOpen, setStorageModalOpen] = useState(false);
+      const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+
+      // PWA Install Prompt
+      const [deferredInstallPrompt, setDeferredInstallPrompt] = useState(null);
+      const [isStandaloneInstalled, setIsStandaloneInstalled] = useState(() =>
+        Boolean((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone)
+      );
+
+      // Optional Supabase Sync
+      const [cloudConfig, setCloudConfig] = useState(() =>
+        safeStorage.get('nexisity_cloud_v11', { url: '', anonKey: '' })
+      );
+
+      useEffect(() => {
+        document.body.setAttribute('data-theme', theme);
+        safeStorage.set('nexisity_theme_v1', theme);
+      }, [theme]);
+
+      useEffect(() => {
+        safeStorage.set('nexisity_accounts_v11', accounts);
+      }, [accounts]);
+
+      useEffect(() => {
+        safeStorage.set('nexisity_cloud_v11', cloudConfig);
+      }, [cloudConfig]);
+
+      // Hydrate from IndexedDB on login
+      useEffect(() => {
+        if (!currentUserKey) return;
+        let cancelled = false;
+        idbStorage.get('nexisity_ws_v11_' + currentUserKey).then((stored) => {
+          if (!cancelled && stored && typeof stored === 'object') {
+            setUserData(stored);
+          }
+        });
+        return () => {
+          cancelled = true;
+        };
+      }, [currentUserKey]);
+
+      // Persist workspace to both IndexedDB and localStorage
+      useEffect(() => {
+        if (!currentUserKey || !userData) return;
+        idbStorage.set('nexisity_ws_v11_' + currentUserKey, userData);
+        safeStorage.set('nexisity_ws_v11_' + currentUserKey, userData);
+
+        if (navigator.setAppBadge) {
+          const due = (userData.cards || []).filter((c) => (c.dueDate || 0) <= Date.now()).length;
+          if (due > 0) navigator.setAppBadge(due).catch(() => {});
+          else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
+        }
+      }, [currentUserKey, userData]);
+
+      // Capture beforeinstallprompt & Ctrl/Cmd+K shortcut
+      useEffect(() => {
+        function onBeforeInstall(e) {
+          e.preventDefault();
+          setDeferredInstallPrompt(e);
+        }
+        function onAppInstalled() {
+          setIsStandaloneInstalled(true);
+          setDeferredInstallPrompt(null);
+          showToast('Nexisity installed on your device!');
+        }
+        function onGlobalKey(e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            setSearchModalOpen((o) => !o);
+          }
+        }
+        window.addEventListener('beforeinstallprompt', onBeforeInstall);
+        window.addEventListener('appinstalled', onAppInstalled);
+        window.addEventListener('keydown', onGlobalKey);
+        return () => {
+          window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+          window.removeEventListener('appinstalled', onAppInstalled);
+          window.removeEventListener('keydown', onGlobalKey);
+        };
+      }, []);
+
+      function showToast(msg) {
+        setToast(msg);
+        setTimeout(() => {
+          setToast((cur) => (cur === msg ? '' : cur));
+        }, 3200);
+      }
+
+      function cycleTheme() {
+        setTheme((prev) => (prev === 'midnight' ? 'sepia' : prev === 'sepia' ? 'daylight' : 'midnight'));
+      }
+
+      async function triggerNativeAppInstall() {
+        if (deferredInstallPrompt && deferredInstallPrompt.prompt) {
+          try {
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              setDeferredInstallPrompt(null);
+            }
+            return;
+          } catch (e) {}
+        }
+        setInstallModalOpen(true);
+      }
+
+      function updateUserData(updater) {
+        setUserData((prev) => {
+          if (!prev) return prev;
+          return typeof updater === 'function' ? updater(prev) : updater;
+        });
+      }
+
+      function recordStudyActivity(count = 1) {
+        const key = getTodayKey();
+        updateUserData((prev) => {
+          const log = Object.assign({}, prev.activityLog || {});
+          log[key] = (log[key] || 0) + count;
+          return Object.assign({}, prev, { activityLog: log });
+        });
+      }
+
+      function logMistakeItem(prompt, answer, userAnswer, sourceType, sourceId) {
+        updateUserData((prev) => {
+          const list = prev.mistakes || [];
+          const existing = list.find((m) => m.prompt === prompt);
+          if (existing) {
+            return Object.assign({}, prev, {
+              mistakes: list.map((m) =>
+                m.id === existing.id
+                  ? Object.assign({}, m, { consecutiveCorrect: 0, wrongCount: (m.wrongCount || 1) + 1, lastUserAnswer: userAnswer })
+                  : m
+              )
+            });
+          }
+          return Object.assign({}, prev, {
+            mistakes: [
+              {
+                id: makeId('err'),
+                prompt,
+                answer,
+                lastUserAnswer: userAnswer,
+                sourceType,
+                sourceId,
+                consecutiveCorrect: 0,
+                wrongCount: 1,
+                createdAt: Date.now()
+              }
+            ].concat(list)
+          });
+        });
+      }
+
+      async function handleLoginSubmit(e) {
+        e.preventDefault();
+        setAuthError('');
+        setAuthSuccess('');
+        const email = loginEmail.trim().toLowerCase();
+        if (!email || !loginPassword) {
+          setAuthError('Please enter both your email address and password.');
+          return;
+        }
+        const acct = accounts[email];
+        if (!acct) {
+          setAuthError('No account found for that email. Switch to Create Account to register.');
+          return;
+        }
+        if (acct.password !== loginPassword) {
+          setAuthError('Incorrect password. Please check and try again.');
+          return;
+        }
+        const idbWs = await idbStorage.get('nexisity_ws_v11_' + email);
+        const ws = idbWs || safeStorage.get('nexisity_ws_v11_' + email, createEmptyWorkspace({ name: acct.name, email }));
+        setCurrentUserKey(email);
+        safeStorage.set('nexisity_session_v11', email);
+        setUserData(ws);
+      }
+
+      async function handleSignupSubmit(e) {
+        e.preventDefault();
+        setAuthError('');
+        setAuthSuccess('');
+        const name = signupName.trim();
+        const email = signupEmail.trim().toLowerCase();
+        if (!name || !email) {
+          setAuthError('Please enter your name and email address.');
+          return;
+        }
+        if (signupPassword.length < 4) {
+          setAuthError('Password must be at least 4 characters long.');
+          return;
+        }
+        if (signupPassword !== signupConfirmPassword) {
+          setAuthError('Passwords do not match.');
+          return;
+        }
+        if (accounts[email]) {
+          setAuthError('An account with this email already exists. Please sign in.');
+          return;
+        }
+        const nextAccounts = Object.assign({}, accounts, { [email]: { name, email, password: signupPassword } });
+        const ws = createEmptyWorkspace({ name, email });
+        setAccounts(nextAccounts);
+        safeStorage.set('nexisity_accounts_v11', nextAccounts);
+        await idbStorage.set('nexisity_ws_v11_' + email, ws);
+        safeStorage.set('nexisity_ws_v11_' + email, ws);
+        setCurrentUserKey(email);
+        safeStorage.set('nexisity_session_v11', email);
+        setUserData(ws);
+      }
+
+      function handleLogout() {
+        setCurrentUserKey('');
+        safeStorage.remove('nexisity_session_v11');
+        setUserData(null);
+        setZenMode(false);
+      }
+
+      async function pushToSupabase() {
+        if (!cloudConfig.url || !cloudConfig.anonKey || !currentUserKey || !userData) {
+          showToast('Enter Supabase URL and Anon Key first.');
+          return;
+        }
+        try {
+          const endpoint = cloudConfig.url.replace(/\/+$/, '') + '/rest/v1/nexisity_workspaces';
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              apikey: cloudConfig.anonKey,
+              Authorization: 'Bearer ' + cloudConfig.anonKey,
+              'Content-Type': 'application/json',
+              Prefer: 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({ email: currentUserKey, payload: userData, updated_at: new Date().toISOString() })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          showToast('Workspace pushed to Supabase!');
+        } catch (err) {
+          showToast('Sync error: ' + (err.message || 'Failed'));
+        }
+      }
+
+      async function pullFromSupabase() {
+        if (!cloudConfig.url || !cloudConfig.anonKey || !currentUserKey) {
+          showToast('Enter Supabase URL and Anon Key first.');
+          return;
+        }
+        try {
+          const endpoint =
+            cloudConfig.url.replace(/\/+$/, '') +
+            '/rest/v1/nexisity_workspaces?email=eq.' +
+            encodeURIComponent(currentUserKey) +
+            '&select=payload';
+          const res = await fetch(endpoint, {
+            headers: {
+              apikey: cloudConfig.anonKey,
+              Authorization: 'Bearer ' + cloudConfig.anonKey
+            }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const rows = await res.json();
+          if (rows && rows[0] && rows[0].payload) {
+            setUserData(rows[0].payload);
+            showToast('Workspace restored from Supabase!');
+          } else {
+            showToast('No cloud backup found for this email.');
+          }
+        } catch (err) {
+          showToast('Sync error: ' + (err.message || 'Failed'));
+        }
+      }
+
+      // =========================================================================
+      // HERO WELCOME / SIGN-IN COVER SCREEN
+      // =========================================================================
+      if (!currentUserKey || !userData) {
+        return (
+          <div className="min-h-screen bg-[#090d16] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-hidden">
+            {/* Ambient Hero Glows */}
+            <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[340px] rounded-full bg-indigo-600/20 blur-3xl" />
+            <div className="pointer-events-none absolute bottom-0 right-0 w-80 h-80 rounded-full bg-purple-600/15 blur-3xl" />
+
+            {/* Brand Cover Header */}
+            <div className="w-full max-w-md text-center space-y-3 mb-6 relative z-10">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-indigo-500/30 shadow-lg">
+                <NexisityLogoIcon size="xs" />
+                <span className="font-black text-sm tracking-tight text-white">Nexisity</span>
+              </div>
+              <div className="space-y-1.5">
+                <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                  Your All-in-One Study Space.
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto leading-relaxed">
+                  FSRS flashcards, smart notes, camera OCR, and mock exams—stored privately on your device.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+                {['Works Offline', 'Spaced Repetition', 'Scan & Voice'].map((pill) => (
+                  <span
+                    key={pill}
+                    className="px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-[11px] font-bold text-slate-300 shadow-sm"
+                  >
+                    {pill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Glassmorphic Auth Card */}
+            <div className="w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl relative z-10 space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-800 flex-1">
+                  {[
+                    { id: 'login', label: 'Sign In' },
+                    { id: 'signup', label: 'Create Account' }
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => {
+                        setAuthMode(t.id);
+                        setAuthError('');
+                        setAuthSuccess('');
+                      }}
+                      className={`flex-1 py-2 text-xs font-bold rounded-lg transition ${
+                        authMode === t.id ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                {!isStandaloneInstalled && (
+                  <button
+                    type="button"
+                    onClick={triggerNativeAppInstall}
+                    className="px-3 py-2.5 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/30 text-[11px] font-extrabold flex items-center gap-1.5 transition shrink-0"
+                  >
+                    <Icon name="smartphone" className="w-3.5 h-3.5" />
+                    Install App
+                  </button>
+                )}
+              </div>
+
+              {authMode === 'login' ? (
+                <form onSubmit={handleLoginSubmit} className="space-y-3.5" noValidate>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Email Address</label>
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      value={loginEmail}
+                      onChange={(e) => setLoginEmail(e.target.value)}
+                      placeholder="Enter your email"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Password</label>
+                    <div className="relative">
+                      <input
+                        type={showLoginPassword ? 'text' : 'password'}
+                        autoComplete="current-password"
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        placeholder="Enter your password"
+                        className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowLoginPassword((prev) => !prev)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+                      >
+                        <Icon name={showLoginPassword ? 'eyeOff' : 'eye'} className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                  {authError && (
+                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
+                      <Icon name="alertCircle" className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{authError}</span>
+                    </div>
+                  )}
+                  {authSuccess && (
+                    <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+                      <Icon name="checkCircle" className="w-4 h-4 shrink-0" />
+                      <span>{authSuccess}</span>
+                    </div>
+                  )}
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"
+                  >
+                    <Icon name="logIn" className="w-4 h-4" />
+                    Sign In
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleSignupSubmit} className="space-y-3" noValidate>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      autoComplete="name"
+                      value={signupName}
+                      onChange={(e) => setSignupName(e.target.value)}
+                      placeholder="Enter your name"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Email Address</label>
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      value={signupEmail}
+                      onChange={(e) => setSignupEmail(e.target.value)}
+                      placeholder="Enter your email"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Password</label>
+                    <div className="relative">
+                      <input
+                        type={showSignupPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
+                        value={signupPassword}
+                        onChange={(e) => setSignupPassword(e.target.value)}
+                        placeholder="Minimum 4 characters"
+                        className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowSignupPassword((prev) => !prev)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1"
+                      >
+                        <Icon name={showSignupPassword ? 'eyeOff' : 'eye'} className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1">Confirm Password</label>
+                    <input
+                      type={showSignupPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      value={signupConfirmPassword}
+                      onChange={(e) => setSignupConfirmPassword(e.target.value)}
+                      placeholder="Re-enter your password"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm focus:border-indigo-500 focus:outline-none"
+                    />
+                  </div>
+                  {authError && (
+                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
+                      <Icon name="alertCircle" className="w-4 h-4 mt-0.5 shrink-0" />
+                      <span>{authError}</span>
+                    </div>
+                  )}
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2"
+                  >
+                    <Icon name="userPlus" className="w-4 h-4" />
+                    Create Account
+                  </button>
+                </form>
+              )}
+
+              {/* Privacy & Data Notice */}
+              <div className="pt-3.5 border-t border-slate-800/80 text-[11px] leading-relaxed text-slate-400 text-center space-y-1">
+                <p className="font-bold text-slate-300">Privacy & Data Notice</p>
+                <p>
+                  Your notes, flashcards, PDFs, camera scans, and voice recordings are stored locally on your own device via IndexedDB and LocalStorage, and are never uploaded unless you connect your own optional Supabase Cloud Sync.
+                </p>
+                <p className="text-slate-500">
+                  Camera and microphone permissions are used solely on-device for OCR scanning and Lecture Voice Memos.
+                </p>
+              </div>
+            </div>
+
+            {installModalOpen && (
+              <OfflinePwaModal
+                deferredInstallPrompt={deferredInstallPrompt}
+                onTriggerNativeInstall={triggerNativeAppInstall}
+                onClose={() => setInstallModalOpen(false)}
+                showToast={showToast}
+              />
+            )}
+          </div>
+        );
+      }
+
+      // =========================================================================
+      // WORKSPACE NAVIGATION & THEME HELPERS
+      // =========================================================================
+      const dueCardsCount = (userData.cards || []).filter((c) => (c.dueDate || 0) <= Date.now()).length;
+      const mistakesCount = (userData.mistakes || []).length;
+
+      const themeMeta =
+        theme === 'midnight'
+          ? { label: 'Midnight', icon: 'moon' }
+          : theme === 'sepia'
+          ? { label: 'Paper', icon: 'bookOpen' }
+          : { label: 'Daylight', icon: 'sun' };
+
+      const desktopNavItems = [
+        { id: 'dashboard', label: 'Home & Bento', icon: 'home' },
+        { id: 'notes', label: 'Smart Notes & Feynman', icon: 'fileText' },
+        { id: 'flashcards', label: 'FSRS Flashcards', icon: 'layers', badge: dueCardsCount },
+        { id: 'mistakes', label: 'Mistake Notebook', icon: 'alertTriangle', badge: mistakesCount },
+        { id: 'files', label: 'PDF Handout Extractor', icon: 'folderOpen' },
+        { id: 'ocr', label: 'Camera OCR Scanner', icon: 'scanText' },
+        { id: 'voice', label: 'Lecture Recorder', icon: 'mic' },
+        { id: 'exam', label: 'Mock Exam Simulator', icon: 'checkSquare' }
+      ];
+
+      return (
+        <div className={`min-h-screen nx-bg flex flex-col lg:flex-row ${zenMode ? 'pb-4' : 'pb-24 lg:pb-0'}`}>
+          {toast && (
+            <div className="fixed top-4 right-4 z-50 max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white border border-indigo-500/40 shadow-2xl flex items-center gap-2 text-xs font-bold">
+              <Icon name="sparkles" className="w-4 h-4 text-indigo-400" />
+              <span>{toast}</span>
+            </div>
+          )}
+
+          {/* Desktop Collapsible Rail Sidebar (Hidden in Zen Mode) */}
+          {!zenMode && (
+            <aside className="hidden lg:flex lg:flex-col lg:w-72 shrink-0 nx-surface border-r p-4 justify-between">
+              <div className="space-y-4 overflow-y-auto">
+                <div className="flex items-center justify-between px-1">
+                  <div className="flex items-center gap-2.5">
+                    <NexisityLogoIcon size="sm" />
+                    <div>
+                      <span className="font-extrabold text-lg tracking-tight block leading-tight">Nexisity</span>
+                      <span className="block text-[11px] nx-muted truncate max-w-[130px]">
+                        {(userData.profile && userData.profile.name) || 'Student'}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={cycleTheme}
+                      title="Switch Theme (Midnight / Warm Paper / Daylight)"
+                      className="p-2 rounded-xl nx-surface-alt border nx-muted hover:text-indigo-400"
+                    >
+                      <Icon name={themeMeta.icon} className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSearchModalOpen(true)}
+                      title="Search (Ctrl+K)"
+                      className="p-2 rounded-xl nx-surface-alt border nx-muted hover:text-indigo-400"
+                    >
+                      <Icon name="search" className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  {desktopNavItems.map((item) => {
+                    const active = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setActiveTab(item.id)}
+                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${
+                          active ? 'bg-indigo-600 text-white shadow' : 'nx-muted hover:bg-indigo-500/10'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5 truncate">
+                          <Icon name={item.icon} className="w-4 h-4" />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        {item.badge > 0 && (
+                          <span
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
+                              item.id === 'mistakes' ? 'bg-rose-500/20 text-rose-400' : 'bg-indigo-500/25 text-indigo-300'
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {(userData.subjects || []).length > 0 && (
+                  <div className="pt-3 border-t nx-border space-y-1.5">
+                    <span className="px-2 text-[10px] font-extrabold uppercase tracking-wider nx-muted block">Subjects</span>
+                    {userData.subjects.map((subj) => {
+                      const preset = SUBJECT_COVERS.find((p) => p.id === subj.cover) || SUBJECT_COVERS[0];
+                      return (
+                        <button
+                          key={subj.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedSubjectId(subj.id);
+                            setActiveTab('dashboard');
+                          }}
+                          className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold truncate ${
+                            selectedSubjectId === subj.id ? 'bg-indigo-500/15 text-indigo-400' : 'nx-muted hover:bg-indigo-500/10'
+                          }`}
+                        >
+                          <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${preset.dot}`} />
+                          <span className="truncate">{subj.name}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="pt-3 border-t nx-border space-y-2">
+                {!isStandaloneInstalled && (
+                  <button
+                    type="button"
+                    onClick={triggerNativeAppInstall}
+                    className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow transition"
+                  >
+                    <Icon name="smartphone" className="w-4 h-4" />
+                    {deferredInstallPrompt ? 'Install Nexisity App' : 'Offline PWA & Icons'}
+                  </button>
+                )}
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setCloudModalOpen(true)}
+                    className="py-2 px-2 rounded-xl nx-surface-alt border text-[11px] font-bold text-emerald-500 flex items-center justify-center gap-1"
+                  >
+                    <Icon name="cloud" className="w-3.5 h-3.5" />
+                    Cloud Sync
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStorageModalOpen(true)}
+                    className="py-2 px-2 rounded-xl nx-surface-alt border text-[11px] font-bold text-indigo-400 flex items-center justify-center gap-1"
+                  >
+                    <Icon name="database" className="w-3.5 h-3.5" />
+                    IndexedDB
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="w-full py-2 rounded-xl text-xs font-bold nx-muted hover:text-rose-400 hover:bg-rose-500/10 flex items-center justify-center gap-1.5 transition"
+                >
+                  <Icon name="logOut" className="w-3.5 h-3.5" />
+                  Log Out
+                </button>
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => setPrivacyModalOpen(true)}
+                    className="text-[10px] font-semibold nx-muted hover:text-indigo-400 underline"
+                  >
+                    Privacy & Data Policy
+                  </button>
+                </div>
+              </div>
+            </aside>
+          )}
+
+          {/* Mobile Top Header with 1-Tap Theme Switcher & Install Button (Hidden in Zen Mode) */}
+          {!zenMode && (
+            <header className="lg:hidden flex items-center justify-between px-4 py-3 nx-surface border-b sticky top-0 z-30 backdrop-blur-md">
+              <div className="flex items-center gap-2.5">
+                <NexisityLogoIcon size="xs" />
+                <div>
+                  <span className="font-extrabold text-sm block leading-none">Nexisity</span>
+                  <span className="text-[10px] nx-muted font-semibold">Your All-in-One Study Space.</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={cycleTheme}
+                  title={`Theme: ${themeMeta.label}`}
+                  className="px-2.5 py-1.5 rounded-xl nx-surface-alt border text-[11px] font-bold flex items-center gap-1"
+                >
+                  <Icon name={themeMeta.icon} className="w-3.5 h-3.5 text-indigo-400" />
+                  {themeMeta.label}
+                </button>
+                {!isStandaloneInstalled && (
+                  <button
+                    type="button"
+                    onClick={triggerNativeAppInstall}
+                    className="px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-extrabold flex items-center gap-1 shadow"
+                  >
+                    <Icon name="smartphone" className="w-3.5 h-3.5" />
+                    Install
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSearchModalOpen(true)}
+                  className="p-2 rounded-xl nx-surface-alt border"
+                >
+                  <Icon name="search" className="w-4 h-4" />
+                </button>
+              </div>
+            </header>
+          )}
+
+          {/* Floating Exit Zen Mode Button */}
+          {zenMode && (
+            <button
+              type="button"
+              onClick={() => setZenMode(false)}
+              className="fixed top-4 right-4 z-40 px-3.5 py-2 rounded-full bg-indigo-600 text-white text-xs font-extrabold shadow-xl flex items-center gap-1.5"
+            >
+              <Icon name="minimize" className="w-3.5 h-3.5" />
+              Exit Zen
+            </button>
+          )}
+
+          {/* Main Workspace Viewport */}
+          <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6 overflow-x-hidden">
+            {activeTab === 'dashboard' && (
+              <DashboardView
+                userData={userData}
+                updateUserData={updateUserData}
+                selectedSubjectId={selectedSubjectId}
+                setSelectedSubjectId={setSelectedSubjectId}
+                setActiveTab={setActiveTab}
+                triggerNativeAppInstall={triggerNativeAppInstall}
+                isStandaloneInstalled={isStandaloneInstalled}
+                onOpenStorage={() => setStorageModalOpen(true)}
+                onOpenCloud={() => setCloudModalOpen(true)}
+                onOpenPrivacy={() => setPrivacyModalOpen(true)}
+                onLogout={handleLogout}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'notes' && (
+              <SmartNotesView
+                userData={userData}
+                updateUserData={updateUserData}
+                zenMode={zenMode}
+                setZenMode={setZenMode}
+                recordStudyActivity={recordStudyActivity}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'flashcards' && (
+              <FlashcardsView
+                userData={userData}
+                updateUserData={updateUserData}
+                zenMode={zenMode}
+                setZenMode={setZenMode}
+                recordStudyActivity={recordStudyActivity}
+                logMistakeItem={logMistakeItem}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'mistakes' && (
+              <MistakeNotebookView
+                userData={userData}
+                updateUserData={updateUserData}
+                setActiveTab={setActiveTab}
+                recordStudyActivity={recordStudyActivity}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'files' && (
+              <PdfExtractorView
+                userData={userData}
+                updateUserData={updateUserData}
+                setActiveTab={setActiveTab}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'ocr' && (
+              <OcrScannerView
+                userData={userData}
+                updateUserData={updateUserData}
+                setActiveTab={setActiveTab}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'voice' && (
+              <VoiceLectureView
+                userData={userData}
+                updateUserData={updateUserData}
+                setActiveTab={setActiveTab}
+                showToast={showToast}
+              />
+            )}
+            {activeTab === 'exam' && (
+              <MockExamView
+                userData={userData}
+                zenMode={zenMode}
+                setZenMode={setZenMode}
+                setActiveTab={setActiveTab}
+                recordStudyActivity={recordStudyActivity}
+                logMistakeItem={logMistakeItem}
+                showToast={showToast}
+              />
+            )}
+          </main>
+
+          {/* Mobile Highlighted Center '+' Capture Action Sheet */}
+          {captureSheetOpen && (
+            <div
+              onClick={() => setCaptureSheetOpen(false)}
+              className="lg:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-end justify-center p-4 pb-24"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-md nx-surface border rounded-3xl p-5 shadow-2xl space-y-3"
+              >
+                <div className="flex justify-between items-center">
+                  <span className="text-sm font-extrabold">Quick Study Capture</span>
+                  <button
+                    type="button"
+                    onClick={() => setCaptureSheetOpen(false)}
+                    className="p-1.5 rounded-xl nx-surface-alt"
+                  >
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {[
+                    { id: 'ocr', label: 'Camera OCR', icon: 'camera', color: 'text-indigo-400' },
+                    { id: 'voice', label: 'Voice Memo', icon: 'mic', color: 'text-rose-400' },
+                    { id: 'files', label: 'PDF Upload', icon: 'folderOpen', color: 'text-emerald-400' }
+                  ].map((act) => (
+                    <button
+                      key={act.id}
+                      type="button"
+                      onClick={() => {
+                        setCaptureSheetOpen(false);
+                        setActiveTab(act.id);
+                      }}
+                      className="p-3.5 rounded-2xl nx-surface-alt border flex flex-col items-center justify-center gap-1.5 text-center"
+                    >
+                      <Icon name={act.icon} className={`w-6 h-6 ${act.color}`} />
+                      <span className="text-[11px] font-extrabold">{act.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Frosted-Glass 5-Tab Mobile Bottom Bar (Hidden in Zen Mode) */}
+          {!zenMode && (
+            <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-slate-950/90 text-slate-200 backdrop-blur-xl border-t border-slate-800/80 px-2 py-1.5 flex items-center justify-around">
+              {[
+                { id: 'dashboard', label: 'Home', icon: 'home' },
+                { id: 'notes', label: 'Notes', icon: 'fileText' },
+                { id: 'capture', label: 'Capture', icon: 'plus', center: true },
+                { id: 'flashcards', label: 'Cards', icon: 'layers', badge: dueCardsCount },
+                { id: 'exam', label: 'Practice', icon: 'checkSquare' }
+              ].map((tab) => {
+                if (tab.center) {
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setCaptureSheetOpen((o) => !o)}
+                      className="w-12 h-12 -mt-5 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-600/40 flex items-center justify-center border border-indigo-400/40 active:scale-95 transition"
+                    >
+                      <Icon name="plus" className="w-6 h-6" />
+                    </button>
+                  );
+                }
+                const isCurrent = activeTab === tab.id || (tab.id === 'exam' && activeTab === 'mistakes');
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => {
+                      setCaptureSheetOpen(false);
+                      setActiveTab(tab.id);
+                    }}
+                    className={`relative flex flex-col items-center justify-center py-1 px-2 rounded-xl min-w-[54px] transition ${
+                      isCurrent ? 'text-indigo-400' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    <Icon name={tab.icon} className="w-5 h-5 mb-0.5" />
+                    {tab.badge > 0 && (
+                      <span className="absolute top-0.5 right-2 px-1.5 rounded-full bg-indigo-600 text-white text-[9px] font-black">
+                        {tab.badge}
+                      </span>
+                    )}
+                    <span className="text-[10px] font-extrabold leading-tight">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          )}
+
+          {/* Workspace Modals */}
+          {searchModalOpen && (
+            <GlobalSearchModal
+              userData={userData}
+              onSelectTab={(tabId) => {
+                setActiveTab(tabId);
+                setSearchModalOpen(false);
+              }}
+              onClose={() => setSearchModalOpen(false)}
+            />
+          )}
+
+          {installModalOpen && (
+            <OfflinePwaModal
+              deferredInstallPrompt={deferredInstallPrompt}
+              onTriggerNativeInstall={triggerNativeAppInstall}
+              onClose={() => setInstallModalOpen(false)}
+              showToast={showToast}
+            />
+          )}
+
+          {cloudModalOpen && (
+            <CloudSyncModal
+              cloudConfig={cloudConfig}
+              setCloudConfig={setCloudConfig}
+              currentUserKey={currentUserKey}
+              onPush={pushToSupabase}
+              onPull={pullFromSupabase}
+              onClose={() => setCloudModalOpen(false)}
+            />
+          )}
+
+          {storageModalOpen && (
+            <IndexedDbStorageModal
+              userData={userData}
+              currentUserKey={currentUserKey}
+              onImportWorkspace={async (imported) => {
+                const merged = Object.assign({}, createEmptyWorkspace({ email: currentUserKey }), imported, {
+                  profile: Object.assign({}, imported.profile || {}, { email: currentUserKey })
+                });
+                setUserData(merged);
+                await idbStorage.set('nexisity_ws_v11_' + currentUserKey, merged);
+                safeStorage.set('nexisity_ws_v11_' + currentUserKey, merged);
+                setStorageModalOpen(false);
+                showToast('Workspace restored into IndexedDB!');
+              }}
+              onClose={() => setStorageModalOpen(false)}
+              showToast={showToast}
+            />
+          )}
+
+          {privacyModalOpen && <PrivacyPolicyModal onClose={() => setPrivacyModalOpen(false)} />}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 5. BENTO DASHBOARD VIEW
+    // =========================================================================
+    function DashboardView(props) {
+      const {
+        userData,
+        updateUserData,
+        selectedSubjectId,
+        setSelectedSubjectId,
+        setActiveTab,
+        triggerNativeAppInstall,
+        isStandaloneInstalled,
+        onOpenStorage,
+        onOpenCloud,
+        onOpenPrivacy,
+        onLogout,
+        showToast
+      } = props;
+
+      const [newSubject, setNewSubject] = useState('');
+      const [newExamDate, setNewExamDate] = useState('');
+      const [newCover, setNewCover] = useState('indigo');
+
+      const fsrs = userData.fsrsSettings || { dailyCap: 30, reviewedTodayDate: getTodayKey(), reviewedTodayCount: 0 };
+      const reviewedToday = fsrs.reviewedTodayDate === getTodayKey() ? fsrs.reviewedTodayCount || 0 : 0;
+      const dailyCap = fsrs.dailyCap || 30;
+      const dueCount = (userData.cards || []).filter((c) => (c.dueDate || 0) <= Date.now()).length;
+
+      const nearestExam = useMemo(() => {
+        const upcoming = (userData.subjects || [])
+          .filter((s) => s.examDate)
+          .map((s) => ({
+            name: s.name,
+            days: Math.ceil((new Date(s.examDate + 'T23:59:59').getTime() - Date.now()) / 86400000)
+          }))
+          .filter((x) => x.days >= 0)
+          .sort((a, b) => a.days - b.days);
+        return upcoming[0] || null;
+      }, [userData.subjects]);
+
+      const heatmapDays = useMemo(() => {
+        const log = userData.activityLog || {};
+        const arr = [];
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date(Date.now() - i * 86400000);
+          const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+          arr.push({ key, count: log[key] || 0 });
+        }
+        return arr;
+      }, [userData.activityLog]);
+
+      const activeSubject =
+        (userData.subjects || []).find((s) => s.id === selectedSubjectId) ||
+        (userData.subjects && userData.subjects[0]) ||
+        null;
+
+      function handleAddSubject(e) {
+        e.preventDefault();
+        if (!newSubject.trim()) return;
+        const created = { id: makeId('subj'), name: newSubject.trim(), examDate: newExamDate || '', cover: newCover };
+        updateUserData((prev) => Object.assign({}, prev, { subjects: (prev.subjects || []).concat([created]) }));
+        setSelectedSubjectId(created.id);
+        setNewSubject('');
+        setNewExamDate('');
+        showToast('Subject created with custom cover!');
+      }
+
+      function cycleSubjectCover(subj) {
+        const curIdx = SUBJECT_COVERS.findIndex((c) => c.id === subj.cover);
+        const nextPreset = SUBJECT_COVERS[(curIdx + 1) % SUBJECT_COVERS.length];
+        updateUserData((prev) =>
+          Object.assign({}, prev, {
+            subjects: (prev.subjects || []).map((s) => (s.id === subj.id ? Object.assign({}, s, { cover: nextPreset.id }) : s))
+          })
+        );
+        showToast('Cover switched to ' + nextPreset.label);
+      }
+
+      const ringPct = Math.min(100, Math.round((reviewedToday / Math.max(1, dailyCap)) * 100));
+      const activePreset = activeSubject
+        ? SUBJECT_COVERS.find((c) => c.id === activeSubject.cover) || SUBJECT_COVERS[0]
+        : null;
+      const activeDaysLeft =
+        activeSubject && activeSubject.examDate
+          ? Math.max(0, Math.ceil((new Date(activeSubject.examDate + 'T23:59:59').getTime() - Date.now()) / 86400000))
+          : null;
+
+      return (
+        <div className="space-y-6">
+          {/* Active Subject Cover Banner */}
+          {activeSubject && activePreset && (
+            <div className={`rounded-3xl p-5 sm:p-6 text-white shadow-xl relative overflow-hidden ${activePreset.cls}`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 relative z-10">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white/75 block">
+                    Active Subject Cover
+                  </span>
+                  <h2 className="text-xl sm:text-2xl font-black tracking-tight mt-0.5">{activeSubject.name}</h2>
+                </div>
+                <div className="flex items-center gap-2">
+                  {activeDaysLeft !== null && (
+                    <span className="px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-md text-xs font-extrabold">
+                      {activeDaysLeft}d to Exam
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => cycleSubjectCover(activeSubject)}
+                    className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs font-bold transition"
+                  >
+                    Switch Cover
+                  </button>
+                </div>
+              </div>
+              <div className="mt-4 space-y-1 relative z-10">
+                <div className="flex justify-between text-[11px] font-bold text-white/85">
+                  <span>Daily Recall Mastery</span>
+                  <span>{ringPct}%</span>
+                </div>
+                <div className="w-full h-2 rounded-full bg-black/30 overflow-hidden">
+                  <div style={{ width: `${ringPct}%` }} className="h-full bg-white rounded-full transition-all" />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Hero Focus Bento Card */}
+          <div className="p-6 rounded-3xl nx-surface border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <h1 className="text-2xl font-black tracking-tight">Ready to Study, {userData.profile.name}</h1>
+              <p className="text-xs nx-muted">
+                {dueCount} flashcards due today • {userData.notes.length} notes • {(userData.mistakes || []).length} weak spots
+                {nearestExam ? ` • Next exam: ${nearestExam.name} (${nearestExam.days}d)` : ''}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('flashcards')}
+                className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-lg shadow-indigo-600/25 transition"
+              >
+                {dueCount > 0 ? `Start Daily Review (${dueCount}) →` : 'Open Flashcard Deck →'}
+              </button>
+              {!isStandaloneInstalled && (
+                <button
+                  type="button"
+                  onClick={triggerNativeAppInstall}
+                  className="px-4 py-3 rounded-2xl nx-surface-alt border text-xs font-bold flex items-center gap-1.5"
+                >
+                  <Icon name="smartphone" className="w-4 h-4 text-indigo-400" />
+                  Install App
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 30-Day Study Consistency Heatmap & Daily Goal Ring Bento Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="md:col-span-2 p-5 rounded-3xl nx-surface border space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-extrabold flex items-center gap-1.5">
+                  <Icon name="flame" className="w-4 h-4 text-amber-400" />
+                  30-Day Study Consistency Heatmap
+                </span>
+                <span className="text-[11px] nx-muted font-semibold">Last 30 days</span>
+              </div>
+              <div className="grid grid-cols-10 sm:grid-cols-15 gap-1.5 pt-1">
+                {heatmapDays.map((d) => {
+                  const intensity =
+                    d.count >= 15
+                      ? 'bg-emerald-400'
+                      : d.count >= 5
+                      ? 'bg-emerald-500/75'
+                      : d.count > 0
+                      ? 'bg-emerald-600/45'
+                      : 'nx-surface-alt border';
+                  return (
+                    <div
+                      key={d.key}
+                      title={`${d.key}: ${d.count} study actions`}
+                      className={`h-5 rounded-md ${intensity}`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="p-5 rounded-3xl nx-surface border flex flex-col justify-between space-y-3">
+              <span className="text-xs font-extrabold">Daily Recall Goal</span>
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-full border-4 border-indigo-500 flex items-center justify-center font-black text-xs shrink-0">
+                  {ringPct}%
+                </div>
+                <div className="text-xs">
+                  <p className="font-extrabold">
+                    {reviewedToday} / {dailyCap} reviews
+                  </p>
+                  <p className="nx-muted text-[11px] mt-0.5">Updates your home-screen app badge automatically.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Subjects & Cover Presets Manager */}
+          <div className="p-5 rounded-3xl nx-surface border space-y-4">
+            <h2 className="font-extrabold text-base flex items-center gap-2">
+              <Icon name="target" className="w-4 h-4 text-amber-400" />
+              Subjects & Cover Banners
+            </h2>
+            <form onSubmit={handleAddSubject} className="flex flex-wrap gap-2">
+              <input
+                type="text"
+                value={newSubject}
+                onChange={(e) => setNewSubject(e.target.value)}
+                placeholder="New subject (e.g., Anatomy, Calculus)..."
+                className="flex-1 min-w-[160px] px-4 py-2.5 rounded-xl nx-surface-alt border text-xs"
+              />
+              <input
+                type="date"
+                value={newExamDate}
+                onChange={(e) => setNewExamDate(e.target.value)}
+                className="px-3 py-2.5 rounded-xl nx-surface-alt border text-xs"
+              />
+              <select
+                value={newCover}
+                onChange={(e) => setNewCover(e.target.value)}
+                className="px-3 py-2.5 rounded-xl nx-surface-alt border text-xs font-bold"
+              >
+                {SUBJECT_COVERS.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              <button type="submit" className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+                + Add
+              </button>
+            </form>
+
+            {(userData.subjects || []).length === 0 ? (
+              <p className="text-xs nx-muted text-center py-4">
+                Add a subject above to display a custom gradient cover banner.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {userData.subjects.map((s) => {
+                  const preset = SUBJECT_COVERS.find((c) => c.id === s.cover) || SUBJECT_COVERS[0];
+                  const daysLeft = s.examDate
+                    ? Math.max(0, Math.ceil((new Date(s.examDate + 'T23:59:59').getTime() - Date.now()) / 86400000))
+                    : null;
+                  return (
+                    <div
+                      key={s.id}
+                      onClick={() => setSelectedSubjectId(s.id)}
+                      className={`rounded-2xl p-4 text-white cursor-pointer flex justify-between items-center shadow-md ${preset.cls}`}
+                    >
+                      <div>
+                        <p className="font-extrabold text-sm">{s.name}</p>
+                        {daysLeft !== null && <p className="text-[11px] text-white/80 mt-0.5">{daysLeft} days until exam</p>}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          updateUserData((prev) =>
+                            Object.assign({}, prev, { subjects: prev.subjects.filter((x) => x.id !== s.id) })
+                          );
+                        }}
+                        className="p-1.5 rounded-lg bg-black/25 hover:bg-black/40 text-white"
+                      >
+                        <Icon name="trash" className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Mobile Utility Links */}
+          <div className="lg:hidden grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab('mistakes')}
+              className="p-3 rounded-2xl nx-surface border text-xs font-bold text-rose-400 text-center"
+            >
+              Mistakes ({(userData.mistakes || []).length})
+            </button>
+            <button
+              type="button"
+              onClick={onOpenStorage}
+              className="p-3 rounded-2xl nx-surface border text-xs font-bold text-indigo-400 text-center"
+            >
+              IndexedDB Backup
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCloud}
+              className="p-3 rounded-2xl nx-surface border text-xs font-bold text-emerald-500 text-center"
+            >
+              Cloud Sync
+            </button>
+            <button
+              type="button"
+              onClick={onLogout}
+              className="p-3 rounded-2xl nx-surface border text-xs font-bold nx-muted text-center"
+            >
+              Log Out
+            </button>
+          </div>
+
+          <div className="lg:hidden text-center">
+            <button type="button" onClick={onOpenPrivacy} className="text-[11px] nx-muted underline">
+              Privacy & Data Policy
+            </button>
+          </div>
+
+          {/* Policy-Safe Non-Intrusive Bottom Transition Advertisement Slot */}
+          <div
+            id="nexisity-dashboard-ad-slot"
+            className="mt-6 p-4 rounded-2xl nx-surface border border-dashed text-center text-[11px] nx-muted"
+          >
+            <span className="uppercase tracking-widest font-extrabold text-[9px] block opacity-70 mb-0.5">
+              Advertisement
+            </span>
+            <span>Insert your Adsterra, Monetag, or AdSense banner script inside #nexisity-dashboard-ad-slot.</span>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 6. SMART NOTES (KATEX + CORNELL + FEYNMAN + ZEN MODE + VERSION HISTORY)
+    // =========================================================================
+    function SmartNotesView({ userData, updateUserData, zenMode, setZenMode, recordStudyActivity, showToast }) {
+      const [selectedId, setSelectedId] = useState((userData.notes[0] && userData.notes[0].id) || '');
+      const [mode, setMode] = useState('edit');
+      const [historyOpen, setHistoryOpen] = useState(false);
+      const [feynmanText, setFeynmanText] = useState('');
+      const [feynmanGrade, setFeynmanGrade] = useState(null);
+
+      const note = userData.notes.find((n) => n.id === selectedId) || userData.notes[0] || null;
+
+      useEffect(() => {
+        setFeynmanText('');
+        setFeynmanGrade(null);
+      }, [note && note.id]);
+
+      function patchNote(patch) {
+        if (!note) return;
+        updateUserData((prev) =>
+          Object.assign({}, prev, {
+            notes: prev.notes.map((x) => {
+              if (x.id !== note.id) return x;
+              const versions = Array.isArray(x.versions) ? x.versions : [];
+              const last = versions[0];
+              const shouldSnap =
+                patch.content !== undefined &&
+                x.content &&
+                x.content.trim().length > 10 &&
+                (!last || (Date.now() - last.savedAt > 12000 && Math.abs(x.content.length - last.content.length) >= 15));
+              const nextVersions = shouldSnap
+                ? [{ id: makeId('ver'), savedAt: Date.now(), title: x.title, content: x.content }].concat(versions).slice(0, 5)
+                : versions;
+              return Object.assign({}, x, patch, { versions: nextVersions, updatedAt: Date.now() });
+            })
+          })
+        );
+      }
+
+      return (
+        <div className={`grid grid-cols-1 ${zenMode ? '' : 'lg:grid-cols-4'} gap-6`}>
+          {!zenMode && (
+            <div className="p-4 rounded-3xl nx-surface border space-y-3">
+              <button
+                type="button"
+                onClick={() => {
+                  const n = { id: makeId('note'), title: 'Untitled Note', content: '', cues: '', summary: '', versions: [], updatedAt: Date.now() };
+                  updateUserData((prev) => Object.assign({}, prev, { notes: [n].concat(prev.notes) }));
+                  setSelectedId(n.id);
+                  setMode('edit');
+                }}
+                className="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold flex items-center justify-center gap-1.5"
+              >
+                <Icon name="plus" className="w-4 h-4" />
+                New Note
+              </button>
+              {userData.notes.length === 0 ? (
+                <p className="text-[11px] nx-muted text-center py-6">Create your first note to begin.</p>
+              ) : (
+                <div className="space-y-2">
+                  {userData.notes.map((n) => (
+                    <div
+                      key={n.id}
+                      onClick={() => setSelectedId(n.id)}
+                      className={`p-3 rounded-2xl border cursor-pointer ${
+                        note && note.id === n.id ? 'bg-indigo-600/15 border-indigo-500' : 'nx-surface-alt'
+                      }`}
+                    >
+                      <p className="font-bold text-xs truncate">{n.title || 'Untitled Note'}</p>
+                      <p className="text-[11px] nx-muted truncate mt-0.5">{n.content || 'Empty note'}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className={`${zenMode ? 'max-w-4xl mx-auto w-full ' : 'lg:col-span-3 '}p-5 rounded-3xl nx-surface border space-y-4`}>
+            {!note ? (
+              <p className="text-xs nx-muted py-16 text-center">Create or select a note on the left.</p>
+            ) : (
+              <React.Fragment>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b nx-border">
+                  <input
+                    type="text"
+                    value={note.title}
+                    onChange={(e) => patchNote({ title: e.target.value })}
+                    placeholder="Note title..."
+                    className="text-lg font-extrabold bg-transparent focus:outline-none flex-1 min-w-[150px]"
+                  />
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { id: 'edit', label: 'Write' },
+                      { id: 'preview', label: 'KaTeX' },
+                      { id: 'cornell', label: 'Cornell' },
+                      { id: 'feynman', label: 'Feynman' }
+                    ].map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setMode(m.id)}
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-bold ${
+                          mode === m.id ? 'bg-indigo-600 border-indigo-500 text-white' : 'nx-border nx-muted'
+                        }`}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => setHistoryOpen((o) => !o)}
+                      className="px-2.5 py-1.5 rounded-xl border nx-border nx-muted text-xs font-bold flex items-center gap-1"
+                    >
+                      <Icon name="history" className="w-3.5 h-3.5" />
+                      {(note.versions && note.versions.length) || 0}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setZenMode((z) => !z)}
+                      title="Zen Study Mode"
+                      className="p-1.5 rounded-xl border nx-border nx-muted hover:text-indigo-400"
+                    >
+                      <Icon name={zenMode ? 'minimize' : 'maximize'} className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const parsed = parseStudyText(note.content);
+                        const cards = parsed.definitions
+                          .map((d) => ({ id: makeId('c'), front: d.term, back: d.def, stability: 0.5, difficulty: 5, dueDate: Date.now() }))
+                          .concat(
+                            parsed.clozes.map((cl) => ({
+                              id: makeId('c'),
+                              front: cl.prompt,
+                              back: cl.answer,
+                              stability: 0.5,
+                              difficulty: 5,
+                              dueDate: Date.now()
+                            }))
+                          );
+                        if (cards.length === 0) {
+                          showToast('Use "Term :: Definition" or "{{blank}}" in your note first.');
+                          return;
+                        }
+                        updateUserData((prev) => Object.assign({}, prev, { cards: prev.cards.concat(cards) }));
+                        recordStudyActivity(cards.length);
+                        showToast(`Synced ${cards.length} flashcards!`);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+                    >
+                      Sync Cards
+                    </button>
+                  </div>
+                </div>
+
+                {historyOpen && (
+                  <div className="p-3.5 rounded-2xl nx-surface-alt border border-purple-500/40 space-y-2 text-xs">
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-purple-400">Version History (Last 5 Snapshots)</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          patchNote({
+                            versions: [{ id: makeId('ver'), savedAt: Date.now(), title: note.title, content: note.content }]
+                              .concat(note.versions || [])
+                              .slice(0, 5)
+                          });
+                          showToast('Snapshot saved.');
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-purple-600 text-white font-bold"
+                      >
+                        + Snapshot
+                      </button>
+                    </div>
+                    {(note.versions || []).map((v) => (
+                      <div key={v.id} className="p-2.5 rounded-xl nx-surface border flex justify-between items-center gap-2">
+                        <span className="truncate nx-muted">{`${new Date(v.savedAt).toLocaleTimeString()} — ${v.content}`}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            patchNote({ title: v.title, content: v.content });
+                            setHistoryOpen(false);
+                            showToast('Snapshot restored!');
+                          }}
+                          className="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold shrink-0"
+                        >
+                          Restore
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {mode === 'feynman' ? (
+                  <div className="space-y-3">
+                    <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-500 font-semibold">
+                      Your note is hidden. Explain "{note.title || 'this topic'}" in plain words from memory:
+                    </div>
+                    <textarea
+                      rows={7}
+                      value={feynmanText}
+                      onChange={(e) => setFeynmanText(e.target.value)}
+                      placeholder="Write your explanation without looking at your notes..."
+                      className="w-full p-4 rounded-2xl nx-surface-alt border text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFeynmanGrade(evaluateFeynmanTeachBack(note.content, feynmanText));
+                        recordStudyActivity(2);
+                      }}
+                      className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold"
+                    >
+                      Grade My Explanation
+                    </button>
+                    {feynmanGrade && (
+                      <div className="p-4 rounded-2xl nx-surface-alt border space-y-1.5 text-xs">
+                        <p className="font-extrabold text-sm text-emerald-500">
+                          Concept Coverage: {feynmanGrade.coveragePercent}%
+                        </p>
+                        {feynmanGrade.missed.length > 0 && (
+                          <p className="text-rose-400">Missed terms: {feynmanGrade.missed.join(', ')}</p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ) : mode === 'cornell' ? (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <textarea
+                        rows={10}
+                        value={note.cues || ''}
+                        onChange={(e) => patchNote({ cues: e.target.value })}
+                        placeholder="Cues & Key Questions..."
+                        className="p-3.5 rounded-2xl nx-surface-alt border text-xs"
+                      />
+                      <textarea
+                        rows={10}
+                        value={note.content}
+                        onChange={(e) => patchNote({ content: e.target.value })}
+                        placeholder="Main Lecture Notes..."
+                        className="md:col-span-2 p-3.5 rounded-2xl nx-surface-alt border text-xs sm:text-sm"
+                      />
+                    </div>
+                    <textarea
+                      rows={3}
+                      value={note.summary || ''}
+                      onChange={(e) => patchNote({ summary: e.target.value })}
+                      placeholder="Bottom 2-sentence takeaway summary..."
+                      className="w-full p-3.5 rounded-2xl nx-surface-alt border text-xs"
+                    />
+                  </div>
+                ) : mode === 'preview' ? (
+                  <div className="p-5 rounded-2xl nx-surface-alt border text-sm leading-relaxed whitespace-pre-wrap min-h-[260px]">
+                    {renderLatexBlocks(note.content || 'Write math with $E = mc^2$ or $$\\int_a^b f(x)dx$$ in Write mode.')}
+                  </div>
+                ) : (
+                  <textarea
+                    rows={13}
+                    value={note.content}
+                    onChange={(e) => patchNote({ content: e.target.value })}
+                    placeholder='Write notes, "Term :: Definition", "{{cloze}}", or LaTeX math ($x^2 + y^2 = z^2$)...'
+                    className="w-full p-4 rounded-2xl nx-surface-alt border text-sm leading-relaxed focus:outline-none"
+                  />
+                )}
+              </React.Fragment>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 7. FSRS FLASHCARDS (3D FLIP PHYSICS + SWIPE EDGE GLOW + TYPE-IN RECALL)
+    // =========================================================================
+    function FlashcardsView({ userData, updateUserData, zenMode, setZenMode, recordStudyActivity, logMistakeItem, showToast }) {
+      const [subMode, setSubMode] = useState('review');
+      const [idx, setIdx] = useState(0);
+      const [flipped, setFlipped] = useState(false);
+      const [swipeGlow, setSwipeGlow] = useState('');
+      const [typedAnswer, setTypedAnswer] = useState('');
+      const [typeEval, setTypeEval] = useState(null);
+      const [front, setFront] = useState('');
+      const [back, setBack] = useState('');
+      const touchStartX = useRef(null);
+
+      const sortedCards = useMemo(() => {
+        return (userData.cards || []).slice().sort((a, b) => (a.dueDate || 0) - (b.dueDate || 0));
+      }, [userData.cards]);
+
+      const current = sortedCards[idx % Math.max(1, sortedCards.length)] || null;
+
+      function rateCard(card, rating, wrongInput) {
+        if (rating === 1 && logMistakeItem) {
+          logMistakeItem(card.front, card.back, wrongInput || '', 'Flashcard', card.id);
+        }
+        const today = getTodayKey();
+        updateUserData((prev) => {
+          const fsrs = prev.fsrsSettings || { dailyCap: 30, reviewedTodayDate: today, reviewedTodayCount: 0 };
+          const count = fsrs.reviewedTodayDate === today ? fsrs.reviewedTodayCount || 0 : 0;
+          return Object.assign({}, prev, {
+            fsrsSettings: Object.assign({}, fsrs, { reviewedTodayDate: today, reviewedTodayCount: count + 1 }),
+            cards: prev.cards.map((c) => (c.id === card.id ? scheduleFSRS(c, rating) : c))
+          });
+        });
+        recordStudyActivity(1);
+        setFlipped(false);
+        setSwipeGlow('');
+        setTypedAnswer('');
+        setTypeEval(null);
+        setIdx((i) => i + 1);
+      }
+
+      useEffect(() => {
+        if (subMode !== 'review' || !current) return;
+        function onKey(e) {
+          const tag = (e.target && e.target.tagName) || '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+          if (e.code === 'Space') {
+            e.preventDefault();
+            setFlipped((f) => !f);
+          } else if (flipped && ['1', '2', '3', '4'].indexOf(e.key) !== -1) {
+            e.preventDefault();
+            rateCard(current, Number(e.key), '');
+          }
+        }
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, [subMode, current, flipped]);
+
+      return (
+        <div className="space-y-5">
+          <div className="p-4 rounded-3xl nx-surface border flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h1 className="text-xl font-extrabold">FSRS Flashcards</h1>
+              <p className="text-xs nx-muted">Space to flip • 1-4 to rate • Swipe right (Good) / left (Again)</p>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <div className="flex gap-1 nx-surface-alt p-1 rounded-2xl border">
+                {[
+                  { id: 'review', label: '3D Flip' },
+                  { id: 'typein', label: 'Type-In' },
+                  { id: 'create', label: '+ Card' }
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => {
+                      setSubMode(t.id);
+                      setFlipped(false);
+                      setTypeEval(null);
+                    }}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
+                      subMode === t.id ? 'bg-indigo-600 text-white' : 'nx-muted'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setZenMode((z) => !z)}
+                title="Zen Study Mode"
+                className="p-2 rounded-xl nx-surface-alt border nx-muted hover:text-indigo-400"
+              >
+                <Icon name={zenMode ? 'minimize' : 'maximize'} className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {subMode === 'review' && (
+            <div className="p-6 rounded-3xl nx-surface border max-w-2xl mx-auto text-center space-y-5">
+              {!current ? (
+                <div className="py-8 space-y-3">
+                  <p className="text-xs nx-muted">No flashcards yet. Create one or sync from Smart Notes.</p>
+                  <button
+                    type="button"
+                    onClick={() => setSubMode('create')}
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+                  >
+                    + Create First Flashcard
+                  </button>
+                </div>
+              ) : (
+                <React.Fragment>
+                  <div
+                    onClick={() => setFlipped((f) => !f)}
+                    onTouchStart={(e) => {
+                      if (e.touches && e.touches[0]) touchStartX.current = e.touches[0].clientX;
+                    }}
+                    onTouchMove={(e) => {
+                      if (touchStartX.current === null || !e.touches[0]) return;
+                      const dx = e.touches[0].clientX - touchStartX.current;
+                      if (dx > 35) setSwipeGlow('good');
+                      else if (dx < -35) setSwipeGlow('again');
+                      else setSwipeGlow('');
+                    }}
+                    onTouchEnd={(e) => {
+                      setSwipeGlow('');
+                      if (touchStartX.current === null) return;
+                      const endX = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : touchStartX.current;
+                      const dx = endX - touchStartX.current;
+                      touchStartX.current = null;
+                      if (Math.abs(dx) < 55) return;
+                      if (!flipped) {
+                        setFlipped(true);
+                        return;
+                      }
+                      if (dx > 0) {
+                        rateCard(current, 3, '');
+                        showToast('Swiped Right → Good');
+                      } else {
+                        rateCard(current, 1, '');
+                        showToast('Swiped Left → Again');
+                      }
+                    }}
+                    className="nx-flip-scene cursor-pointer select-none"
+                  >
+                    <div
+                      className={`nx-flip-card rounded-3xl border ${flipped ? 'is-flipped ' : ''}${
+                        swipeGlow === 'good'
+                          ? 'border-emerald-400 shadow-lg shadow-emerald-500/25'
+                          : swipeGlow === 'again'
+                          ? 'border-rose-400 shadow-lg shadow-rose-500/25'
+                          : 'nx-border'
+                      }`}
+                    >
+                      <div className="nx-flip-face min-h-[230px] p-8 rounded-3xl nx-surface-alt flex flex-col items-center justify-center">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-indigo-400 mb-3">
+                          PROMPT (TAP / SPACE)
+                        </span>
+                        <p className="text-lg font-extrabold">{current.front}</p>
+                      </div>
+                      <div className="nx-flip-face nx-flip-back p-8 rounded-3xl nx-surface-alt flex flex-col items-center justify-center">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-3">
+                          ANSWER
+                        </span>
+                        <p className="text-lg font-extrabold">{current.back}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {!flipped ? (
+                    <button
+                      type="button"
+                      onClick={() => setFlipped(true)}
+                      className="w-full py-3 rounded-2xl bg-indigo-600 text-white font-bold text-sm"
+                    >
+                      Reveal Answer
+                    </button>
+                  ) : (
+                    <div className="grid grid-cols-4 gap-2">
+                      {[
+                        { r: 1, label: '1 · Again', cls: 'bg-rose-600/20 text-rose-400 border border-rose-500/30' },
+                        { r: 2, label: '2 · Hard', cls: 'bg-amber-600/20 text-amber-400 border border-amber-500/30' },
+                        { r: 3, label: '3 · Good', cls: 'bg-emerald-600/20 text-emerald-400 border border-emerald-500/30' },
+                        { r: 4, label: '4 · Easy', cls: 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30' }
+                      ].map((b) => (
+                        <button
+                          key={b.r}
+                          type="button"
+                          onClick={() => rateCard(current, b.r, '')}
+                          className={`py-3 rounded-2xl font-bold text-xs ${b.cls}`}
+                        >
+                          {b.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </React.Fragment>
+              )}
+            </div>
+          )}
+
+          {subMode === 'typein' && (
+            <div className="p-6 rounded-3xl nx-surface border max-w-2xl mx-auto space-y-4">
+              {!current ? (
+                <p className="text-xs nx-muted text-center py-8">Add flashcards first to practice Type-In Recall.</p>
+              ) : (
+                <React.Fragment>
+                  <div className="p-6 rounded-2xl nx-surface-alt border text-center font-extrabold text-lg">
+                    {current.front}
+                  </div>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!typedAnswer.trim()) return;
+                      setTypeEval(evaluateTypedRecall(typedAnswer, current.back));
+                    }}
+                    className="space-y-3"
+                  >
+                    <input
+                      type="text"
+                      disabled={Boolean(typeEval)}
+                      value={typedAnswer}
+                      onChange={(e) => setTypedAnswer(e.target.value)}
+                      placeholder="Type your exact answer..."
+                      className="w-full px-4 py-3 rounded-xl nx-surface-alt border text-sm"
+                    />
+                    {!typeEval && (
+                      <button type="submit" className="w-full py-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+                        Check Answer
+                      </button>
+                    )}
+                  </form>
+                  {typeEval && (
+                    <div className="p-4 rounded-2xl nx-surface-alt border space-y-2 text-xs">
+                      <p className="font-extrabold text-emerald-500">Match Accuracy: {typeEval.accuracy}%</p>
+                      <p>Expected: {current.back}</p>
+                      <button
+                        type="button"
+                        onClick={() => rateCard(current, typeEval.rating, typedAnswer)}
+                        className="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold"
+                      >
+                        Next Card →
+                      </button>
+                    </div>
+                  )}
+                </React.Fragment>
+              )}
+            </div>
+          )}
+
+          {subMode === 'create' && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!front.trim() || !back.trim()) return;
+                updateUserData((prev) =>
+                  Object.assign({}, prev, {
+                    cards: prev.cards.concat([
+                      { id: makeId('c'), front: front.trim(), back: back.trim(), stability: 0.5, difficulty: 5, dueDate: Date.now() }
+                    ])
+                  })
+                );
+                setFront('');
+                setBack('');
+                showToast('Flashcard saved!');
+              }}
+              className="p-6 rounded-3xl nx-surface border max-w-xl mx-auto space-y-4"
+            >
+              <h2 className="font-extrabold text-base">Create New Flashcard</h2>
+              <input
+                type="text"
+                value={front}
+                onChange={(e) => setFront(e.target.value)}
+                placeholder="Front (Question or Term)"
+                className="w-full px-4 py-2.5 rounded-xl nx-surface-alt border text-sm"
+              />
+              <textarea
+                rows={3}
+                value={back}
+                onChange={(e) => setBack(e.target.value)}
+                placeholder="Back (Answer or Definition)"
+                className="w-full p-3.5 rounded-xl nx-surface-alt border text-sm"
+              />
+              <button type="submit" className="w-full py-3 rounded-xl bg-indigo-600 text-white font-bold text-xs">
+                Save Flashcard
+              </button>
+            </form>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 8. MISTAKE NOTEBOOK
+    // =========================================================================
+    function MistakeNotebookView({ userData, updateUserData, setActiveTab, recordStudyActivity, showToast }) {
+      const mistakes = userData.mistakes || [];
+      const [drillActive, setDrillActive] = useState(false);
+      const [drillIdx, setDrillIdx] = useState(0);
+      const [drillInput, setDrillInput] = useState('');
+      const [drillFeedback, setDrillFeedback] = useState(null);
+
+      const activeItem = mistakes[drillIdx % Math.max(1, mistakes.length)] || null;
+
+      function checkDrill(e) {
+        e.preventDefault();
+        if (!activeItem || !drillInput.trim()) return;
+        const res = evaluateTypedRecall(drillInput, activeItem.answer);
+        const ok = res.accuracy >= 80;
+        setDrillFeedback({ ok });
+        recordStudyActivity(1);
+
+        updateUserData((prev) => {
+          const list = prev.mistakes || [];
+          if (ok) {
+            const nextStreak = (activeItem.consecutiveCorrect || 0) + 1;
+            if (nextStreak >= 2) {
+              showToast('Mastered! Graduated from Mistake Notebook (2/2).');
+              return Object.assign({}, prev, { mistakes: list.filter((m) => m.id !== activeItem.id) });
+            }
+            showToast('Correct (1/2)! One more consecutive pass to graduate.');
+            return Object.assign({}, prev, {
+              mistakes: list.map((m) => (m.id === activeItem.id ? Object.assign({}, m, { consecutiveCorrect: nextStreak }) : m))
+            });
+          }
+          return Object.assign({}, prev, {
+            mistakes: list.map((m) =>
+              m.id === activeItem.id ? Object.assign({}, m, { consecutiveCorrect: 0, wrongCount: (m.wrongCount || 1) + 1 }) : m
+            )
+          });
+        });
+      }
+
+      return (
+        <div className="space-y-5">
+          <div className="p-5 rounded-3xl nx-surface border flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h1 className="text-xl font-extrabold">Error Log & Mistake Notebook</h1>
+              <p className="text-xs nx-muted">Answer missed items twice in a row to graduate them.</p>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('exam')}
+                className="px-3.5 py-2.5 rounded-xl nx-surface-alt border text-xs font-bold"
+              >
+                Mock Exam →
+              </button>
+              {mistakes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrillActive((d) => !d);
+                    setDrillIdx(0);
+                    setDrillInput('');
+                    setDrillFeedback(null);
+                  }}
+                  className="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold"
+                >
+                  {drillActive ? 'Exit Drill' : `Re-Test (${mistakes.length})`}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {drillActive && activeItem ? (
+            <div className="p-6 rounded-3xl nx-surface border border-rose-500/40 max-w-2xl mx-auto space-y-4">
+              <p className="text-xs font-bold text-rose-400">Streak: {activeItem.consecutiveCorrect || 0} / 2</p>
+              <div className="p-5 rounded-2xl nx-surface-alt border font-extrabold text-center">{activeItem.prompt}</div>
+              <form onSubmit={checkDrill} className="space-y-3">
+                <input
+                  type="text"
+                  disabled={Boolean(drillFeedback)}
+                  value={drillInput}
+                  onChange={(e) => setDrillInput(e.target.value)}
+                  placeholder="Type the correct answer..."
+                  className="w-full px-4 py-3 rounded-xl nx-surface-alt border text-sm"
+                />
+                {!drillFeedback && (
+                  <button type="submit" className="w-full py-3 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">
+                    Check Answer
+                  </button>
+                )}
+              </form>
+              {drillFeedback && (
+                <div className="p-4 rounded-2xl nx-surface-alt border space-y-2 text-xs">
+                  <p className={`font-bold ${drillFeedback.ok ? 'text-emerald-500' : 'text-rose-400'}`}>
+                    {drillFeedback.ok ? 'Correct!' : 'Incorrect'}
+                  </p>
+                  <p>Answer: {activeItem.answer}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDrillFeedback(null);
+                      setDrillInput('');
+                      setDrillIdx((i) => i + 1);
+                    }}
+                    className="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold"
+                  >
+                    Next Item →
+                  </button>
+                </div>
+              )}
+            </div>
+          ) : mistakes.length === 0 ? (
+            <p className="p-12 rounded-3xl nx-surface border text-center text-xs nx-muted">No mistakes logged yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {mistakes.map((m) => (
+                <div key={m.id} className="p-4 rounded-2xl nx-surface border flex justify-between items-start gap-3 text-xs">
+                  <div className="space-y-1">
+                    <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold text-[10px]">
+                      {`${m.sourceType} • ${m.consecutiveCorrect || 0}/2`}
+                    </span>
+                    <p className="font-extrabold text-sm">{m.prompt}</p>
+                    <p className="text-emerald-500 font-semibold">Correct: {m.answer}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateUserData((prev) =>
+                        Object.assign({}, prev, { mistakes: (prev.mistakes || []).filter((x) => x.id !== m.id) })
+                      )
+                    }
+                    className="nx-muted hover:text-rose-400"
+                  >
+                    <Icon name="trash" className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 9. PDF HANDOUT EXTRACTOR, CAMERA OCR SCANNER & LECTURE VOICE RECORDER
+    // =========================================================================
+    function PdfExtractorView({ userData, updateUserData, setActiveTab, showToast }) {
+      const [extracting, setExtracting] = useState(false);
+      const [selectedId, setSelectedId] = useState((userData.files[0] && userData.files[0].id) || '');
+
+      const activeFile = userData.files.find((f) => f.id === selectedId) || userData.files[0] || null;
+
+      async function handleUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setExtracting(true);
+        try {
+          if (/\.pdf$/i.test(file.name) && window.pdfjsLib && window.pdfjsLib.getDocument) {
+            const buf = await file.arrayBuffer();
+            const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+            const pages = [];
+            for (let p = 1; p <= pdf.numPages; p++) {
+              const page = await pdf.getPage(p);
+              const tc = await page.getTextContent();
+              pages.push(`--- Page ${p} ---\n` + tc.items.map((i) => i.str).join(' '));
+            }
+            const f = { id: makeId('pdf'), name: file.name, size: `${pdf.numPages} pages`, content: pages.join('\n\n') };
+            updateUserData((prev) => Object.assign({}, prev, { files: [f].concat(prev.files) }));
+            setSelectedId(f.id);
+            showToast(`Extracted ${pdf.numPages} PDF pages into IndexedDB!`);
+          } else {
+            const text = await file.text();
+            const f = { id: makeId('txt'), name: file.name, size: `${Math.max(1, Math.round(file.size / 1024))} KB`, content: text };
+            updateUserData((prev) => Object.assign({}, prev, { files: [f].concat(prev.files) }));
+            setSelectedId(f.id);
+            showToast('File saved to IndexedDB!');
+          }
+        } catch (err) {
+          showToast('Could not read file: ' + (err.message || 'Error'));
+        } finally {
+          setExtracting(false);
+        }
+        e.target.value = '';
+      }
+
+      return (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="p-5 rounded-3xl nx-surface border space-y-4">
+            <h2 className="font-extrabold text-base">PDF & Study Handouts</h2>
+            <label className="w-full py-3 px-4 rounded-xl bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+              <Icon name="upload" className="w-4 h-4" />
+              {extracting ? 'Extracting PDF...' : 'Upload PDF or Text File'}
+              <input type="file" accept=".pdf,.txt,.md" disabled={extracting} onChange={handleUpload} className="hidden" />
+            </label>
+            <div className="space-y-2">
+              {userData.files.map((f) => (
+                <div
+                  key={f.id}
+                  onClick={() => setSelectedId(f.id)}
+                  className={`p-3 rounded-xl border cursor-pointer flex justify-between items-center text-xs ${
+                    activeFile && activeFile.id === f.id ? 'bg-indigo-600/15 border-indigo-500' : 'nx-surface-alt'
+                  }`}
+                >
+                  <span className="font-bold truncate">{f.name}</span>
+                  <span className="text-[10px] nx-muted shrink-0 ml-2">{f.size}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-2 p-5 rounded-3xl nx-surface border space-y-4">
+            {!activeFile ? (
+              <p className="text-xs nx-muted text-center py-16">
+                Upload a PDF handout on the left to extract text into IndexedDB.
+              </p>
+            ) : (
+              <React.Fragment>
+                <div className="flex justify-between items-center gap-2 border-b nx-border pb-3">
+                  <h3 className="font-extrabold text-base truncate">{activeFile.name}</h3>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const n = { id: makeId('note'), title: activeFile.name, content: activeFile.content, versions: [], updatedAt: Date.now() };
+                      updateUserData((prev) => Object.assign({}, prev, { notes: [n].concat(prev.notes) }));
+                      showToast('Converted to Smart Note!');
+                      setActiveTab('notes');
+                    }}
+                    className="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shrink-0"
+                  >
+                    Send to Smart Notes
+                  </button>
+                </div>
+                <div className="p-4 rounded-2xl nx-surface-alt border text-xs leading-relaxed whitespace-pre-wrap max-h-[420px] overflow-y-auto">
+                  {activeFile.content}
+                </div>
+              </React.Fragment>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function OcrScannerView({ updateUserData, setActiveTab, showToast }) {
+      const [ocrText, setOcrText] = useState('');
+      const [scanning, setScanning] = useState(false);
+
+      async function handleScan(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setScanning(true);
+        try {
+          if (!window.Tesseract || !window.Tesseract.recognize) throw new Error('OCR library loading...');
+          const res = await window.Tesseract.recognize(file, 'eng');
+          setOcrText((res && res.data && res.data.text ? res.data.text : '').trim());
+          showToast('Text extracted from photo!');
+        } catch (err) {
+          showToast('OCR error: ' + (err.message || 'Retry'));
+        } finally {
+          setScanning(false);
+        }
+        e.target.value = '';
+      }
+
+      return (
+        <div className="p-6 rounded-3xl nx-surface border space-y-4">
+          <h1 className="text-xl font-extrabold">Camera Photo-to-Text OCR Scanner</h1>
+          <p className="text-xs nx-muted">Snap a textbook page, printed handout, or whiteboard to extract editable study text.</p>
+          <div className="flex flex-wrap gap-2">
+            <label className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer">
+              <Icon name="camera" className="w-4 h-4" />
+              {scanning ? 'Scanning Image...' : 'Snap Photo / Upload Image'}
+              <input type="file" accept="image/*" capture="environment" disabled={scanning} onChange={handleScan} className="hidden" />
+            </label>
+            {ocrText.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  const n = { id: makeId('note'), title: 'OCR Scanned Note', content: ocrText, versions: [], updatedAt: Date.now() };
+                  updateUserData((prev) => Object.assign({}, prev, { notes: [n].concat(prev.notes) }));
+                  showToast('Saved to Smart Notes!');
+                  setActiveTab('notes');
+                }}
+                className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"
+              >
+                Save to Smart Notes
+              </button>
+            )}
+          </div>
+          <textarea
+            rows={10}
+            value={ocrText}
+            onChange={(e) => setOcrText(e.target.value)}
+            placeholder="Extracted OCR text will appear here..."
+            className="w-full p-4 rounded-2xl nx-surface-alt border text-xs sm:text-sm"
+          />
+        </div>
+      );
+    }
+
+    function VoiceLectureView({ updateUserData, setActiveTab, showToast }) {
+      const [recording, setRecording] = useState(false);
+      const [transcript, setTranscript] = useState('');
+      const [audioUrl, setAudioUrl] = useState('');
+      const recRef = useRef(null);
+      const mrRef = useRef(null);
+      const chunksRef = useRef([]);
+
+      async function startRec() {
+        setAudioUrl('');
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRec) {
+          try {
+            const r = new SpeechRec();
+            r.continuous = true;
+            r.interimResults = true;
+            r.onresult = (ev) => {
+              let finalStr = '';
+              for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                if (ev.results[i].isFinal) finalStr += ev.results[i][0].transcript + ' ';
+              }
+              if (finalStr) setTranscript((p) => (p + ' ' + finalStr).trim());
+            };
+            r.start();
+            recRef.current = r;
+          } catch (e) {}
+        }
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const mr = new MediaRecorder(stream);
+            chunksRef.current = [];
+            mr.ondataavailable = (ev) => {
+              if (ev.data.size > 0) chunksRef.current.push(ev.data);
+            };
+            mr.onstop = () => {
+              setAudioUrl(URL.createObjectURL(new Blob(chunksRef.current, { type: 'audio/webm' })));
+              stream.getTracks().forEach((t) => t.stop());
+            };
+            mr.start();
+            mrRef.current = mr;
+          }
+        } catch (e) {}
+        setRecording(true);
+        showToast('Recording lecture...');
+      }
+
+      function stopRec() {
+        setRecording(false);
+        if (recRef.current) {
+          try {
+            recRef.current.stop();
+          } catch (e) {}
+        }
+        if (mrRef.current) {
+          try {
+            mrRef.current.stop();
+          } catch (e) {}
+        }
+      }
+
+      return (
+        <div className="p-6 rounded-3xl nx-surface border space-y-4">
+          <h1 className="text-xl font-extrabold">Lecture Recorder & Live Speech-to-Text</h1>
+          <div className="flex flex-wrap gap-2">
+            {!recording ? (
+              <button
+                type="button"
+                onClick={startRec}
+                className="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold flex items-center gap-2"
+              >
+                <Icon name="mic" className="w-4 h-4" />
+                Start Recording
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={stopRec}
+                className="px-5 py-2.5 rounded-xl nx-surface-alt border text-xs font-extrabold flex items-center gap-2"
+              >
+                <Icon name="pause" className="w-4 h-4 text-rose-400" />
+                Stop Recording
+              </button>
+            )}
+            {transcript.trim() && (
+              <button
+                type="button"
+                onClick={() => {
+                  const n = { id: makeId('note'), title: 'Lecture Transcript', content: transcript, versions: [], updatedAt: Date.now() };
+                  updateUserData((prev) => Object.assign({}, prev, { notes: [n].concat(prev.notes) }));
+                  showToast('Saved to Smart Notes!');
+                  setActiveTab('notes');
+                }}
+                className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+              >
+                Send to Smart Notes
+              </button>
+            )}
+          </div>
+          {audioUrl && <audio controls src={audioUrl} className="w-full h-10 rounded-xl" />}
+          <textarea
+            rows={9}
+            value={transcript}
+            onChange={(e) => setTranscript(e.target.value)}
+            placeholder="Spoken lecture transcript appears here in real time..."
+            className="w-full p-4 rounded-2xl nx-surface-alt border text-xs sm:text-sm"
+          />
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 10. MOCK EXAM SIMULATOR
+    // =========================================================================
+    function MockExamView({ userData, zenMode, setZenMode, setActiveTab, recordStudyActivity, logMistakeItem, showToast }) {
+      const [answers, setAnswers] = useState({});
+      const [submitted, setSubmitted] = useState(false);
+
+      const questions = useMemo(() => {
+        const cards = userData.cards || [];
+        return cards.map((c, idx) => {
+          const others = cards
+            .filter((o) => o.id !== c.id && o.back !== c.back)
+            .slice(0, 3)
+            .map((o) => o.back);
+          return { id: `ex_${c.id}_${idx}`, prompt: c.front, answer: c.back, options: [c.back].concat(others).sort() };
+        });
+      }, [userData.cards]);
+
+      const score = questions.reduce((s, q) => (answers[q.id] === q.answer ? s + 1 : s), 0);
+
+      return (
+        <div className="p-6 rounded-3xl nx-surface border space-y-5">
+          <div className="flex flex-wrap justify-between items-center gap-2">
+            <h1 className="text-xl font-extrabold">Mock Exam Simulator</h1>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveTab('mistakes')}
+                className="px-3 py-2 rounded-xl nx-surface-alt border text-xs font-bold text-rose-400"
+              >
+                Mistake Notebook ({(userData.mistakes || []).length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setZenMode((z) => !z)}
+                title="Zen Exam Mode"
+                className="p-2 rounded-xl nx-surface-alt border nx-muted hover:text-indigo-400"
+              >
+                <Icon name={zenMode ? 'minimize' : 'maximize'} className="w-4 h-4" />
+              </button>
+              {submitted && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAnswers({});
+                    setSubmitted(false);
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"
+                >
+                  Retake
+                </button>
+              )}
+            </div>
+          </div>
+
+          {questions.length === 0 ? (
+            <p className="text-xs nx-muted py-10 text-center">Create flashcards first to auto-generate a practice exam.</p>
+          ) : (
+            <React.Fragment>
+              {submitted && (
+                <div className="p-5 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 space-y-3">
+                  <p className="text-emerald-500 font-black text-base">
+                    Session Complete — Score: {score} / {questions.length}
+                  </p>
+                  <div
+                    id="nexisity-session-ad-slot"
+                    className="p-3 rounded-xl nx-surface border border-dashed text-center text-[11px] nx-muted"
+                  >
+                    <span className="uppercase tracking-widest font-extrabold text-[9px] block opacity-70 mb-0.5">
+                      Advertisement
+                    </span>
+                    <span>Post-Session Summary Ad Slot (#nexisity-session-ad-slot)</span>
+                  </div>
+                </div>
+              )}
+
+              {questions.map((q, i) => (
+                <div key={q.id} className="p-4 rounded-2xl nx-surface-alt border space-y-2.5">
+                  <p className="font-bold text-sm">{`${i + 1}. ${q.prompt}`}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {q.options.map((opt) => {
+                      const chosen = answers[q.id] === opt;
+                      const right = submitted && opt === q.answer;
+                      const wrong = submitted && chosen && opt !== q.answer;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={submitted}
+                          onClick={() => setAnswers(Object.assign({}, answers, { [q.id]: opt }))}
+                          className={`p-3 rounded-xl border text-left text-xs font-semibold ${
+                            right
+                              ? 'bg-emerald-600/25 border-emerald-500 text-emerald-400'
+                              : wrong
+                              ? 'bg-rose-600/25 border-rose-500 text-rose-400'
+                              : chosen
+                              ? 'bg-indigo-600/25 border-indigo-500 text-indigo-400'
+                              : 'nx-surface'
+                          }`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              {!submitted && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    questions.forEach((q) => {
+                      if (answers[q.id] !== q.answer && logMistakeItem) {
+                        logMistakeItem(q.prompt, q.answer, answers[q.id] || '', 'Mock Exam', q.id);
+                      }
+                    });
+                    recordStudyActivity(questions.length);
+                    setSubmitted(true);
+                    showToast('Exam graded! Missed questions logged to Mistake Notebook.');
+                  }}
+                  className="w-full py-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
+                >
+                  Submit & Grade Exam
+                </button>
+              )}
+            </React.Fragment>
+          )}
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 11. MODALS: PWA & PNG ICON EXPORT, SEARCH, CLOUD, INDEXEDDB, PRIVACY
+    // =========================================================================
+    function OfflinePwaModal({ deferredInstallPrompt, onTriggerNativeInstall, onClose, showToast }) {
+      function downloadDataUrl(dataUrl, filename) {
+        if (!dataUrl) return;
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Downloaded ' + filename);
+      }
+
+      function downloadTextFile(text, filename, mime) {
+        const url = URL.createObjectURL(new Blob([text], { type: mime }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Downloaded ' + filename);
+      }
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-lg bg-slate-900 text-slate-200 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4 my-auto text-xs">
+            <div className="flex justify-between items-center">
+              <div className="flex items-center gap-2.5">
+                <NexisityLogoIcon size="sm" />
+                <div>
+                  <h2 className="text-base font-extrabold text-white">Install Nexisity App & Cover Icons</h2>
+                  <p className="text-[11px] text-slate-400">Full-color PNG icons & offline service worker</p>
+                </div>
+              </div>
+              <button type="button" onClick={onClose} className="p-1.5 rounded-xl bg-slate-800 text-slate-300">
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
+
+            {deferredInstallPrompt && (
+              <button
+                type="button"
+                onClick={onTriggerNativeInstall}
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg"
+              >
+                <Icon name="smartphone" className="w-4 h-4" />
+                Install App Now (Native Android / Desktop Prompt)
+              </button>
+            )}
+
+            <div className="p-3.5 rounded-2xl bg-slate-950 border border-slate-800 space-y-1.5">
+              <p className="font-bold text-indigo-300">1-Click Export for Your GitHub Repo Root:</p>
+              <p>
+                Upload these 4 files next to index.html so Android Chrome installs your full-color squircle icon with zero monochrome fallback:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => downloadDataUrl(ICON_192_PNG, 'icon-192.png')}
+                className="py-2.5 px-3 rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-200 font-bold flex items-center justify-center gap-1.5"
+              >
+                <Icon name="download" className="w-3.5 h-3.5" />
+                icon-192.png
+              </button>
+              <button
+                type="button"
+                onClick={() => downloadDataUrl(ICON_512_PNG, 'icon-512.png')}
+                className="py-2.5 px-3 rounded-xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-200 font-bold flex items-center justify-center gap-1.5"
+              >
+                <Icon name="download" className="w-3.5 h-3.5" />
+                icon-512.png
+              </button>
+              <button
+                type="button"
+                onClick={() => downloadTextFile(EXPORT_MANIFEST_JSON, 'manifest.json', 'application/manifest+json')}
+                className="py-2.5 px-3 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-200 font-bold flex items-center justify-center gap-1.5"
+              >
+                <Icon name="download" className="w-3.5 h-3.5" />
+                manifest.json
+              </button>
+              <button
+                type="button"
+                onClick={() => downloadTextFile(EXPORT_SW_JS, 'sw.js', 'application/javascript')}
+                className="py-2.5 px-3 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-200 font-bold flex items-center justify-center gap-1.5"
+              >
+                <Icon name="download" className="w-3.5 h-3.5" />
+                sw.js
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function GlobalSearchModal({ userData, onSelectTab, onClose }) {
+      const [q, setQ] = useState('');
+      const term = q.trim().toLowerCase();
+
+      const results = useMemo(() => {
+        if (!term) return [];
+        const hits = [];
+        (userData.notes || []).forEach((n) => {
+          if ((n.title + ' ' + n.content).toLowerCase().indexOf(term) !== -1) {
+            hits.push({ tab: 'notes', label: 'Note: ' + (n.title || 'Untitled'), sub: n.content.slice(0, 70) });
+          }
+        });
+        (userData.cards || []).forEach((c) => {
+          if ((c.front + ' ' + c.back).toLowerCase().indexOf(term) !== -1) {
+            hits.push({ tab: 'flashcards', label: 'Card: ' + c.front, sub: c.back.slice(0, 70) });
+          }
+        });
+        (userData.mistakes || []).forEach((m) => {
+          if ((m.prompt + ' ' + m.answer).toLowerCase().indexOf(term) !== -1) {
+            hits.push({ tab: 'mistakes', label: 'Mistake: ' + m.prompt, sub: m.answer });
+          }
+        });
+        (userData.files || []).forEach((f) => {
+          if ((f.name + ' ' + f.content).toLowerCase().indexOf(term) !== -1) {
+            hits.push({ tab: 'files', label: 'File: ' + f.name, sub: f.size });
+          }
+        });
+        return hits.slice(0, 12);
+      }, [term, userData]);
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-start justify-center p-4 pt-16">
+          <div className="w-full max-w-lg bg-slate-900 text-slate-200 border border-slate-800 rounded-3xl p-4 shadow-2xl space-y-3">
+            <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3.5 py-2.5 rounded-2xl">
+              <Icon name="search" className="w-4 h-4 text-indigo-400" />
+              <input
+                type="text"
+                autoFocus
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search notes, flashcards, mistakes, or PDFs..."
+                className="flex-1 bg-transparent text-sm focus:outline-none"
+              />
+              <button type="button" onClick={onClose} className="text-slate-400 hover:text-white">
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
+            {results.length === 0 ? (
+              <p className="text-xs text-slate-500 text-center py-6">
+                {term ? 'No matching study items found.' : 'Type to search across your entire workspace.'}
+              </p>
+            ) : (
+              <div className="space-y-1.5 max-h-72 overflow-y-auto">
+                {results.map((r, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => onSelectTab(r.tab)}
+                    className="w-full p-3 rounded-2xl bg-slate-950 hover:bg-slate-800 text-left text-xs"
+                  >
+                    <p className="font-extrabold text-indigo-300 truncate">{r.label}</p>
+                    <p className="text-slate-400 truncate mt-0.5">{r.sub}</p>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    function CloudSyncModal({ cloudConfig, setCloudConfig, currentUserKey, onPush, onPull, onClose }) {
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-slate-900 text-slate-200 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4 text-xs">
+            <div className="flex justify-between items-center">
+              <h2 className="text-base font-extrabold">Optional Supabase Cloud Sync</h2>
+              <button type="button" onClick={onClose} className="p-1.5 rounded-xl bg-slate-800">
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-slate-400">Account: {currentUserKey}</p>
+            <input
+              type="url"
+              value={cloudConfig.url}
+              onChange={(e) => setCloudConfig(Object.assign({}, cloudConfig, { url: e.target.value }))}
+              placeholder="Supabase Project URL (https://xxx.supabase.co)"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800"
+            />
+            <input
+              type="password"
+              value={cloudConfig.anonKey}
+              onChange={(e) => setCloudConfig(Object.assign({}, cloudConfig, { anonKey: e.target.value }))}
+              placeholder="Supabase Anon Public Key"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800"
+            />
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button" onClick={onPush} className="py-2.5 rounded-xl bg-emerald-600 text-white font-bold">
+                Push to Cloud
+              </button>
+              <button type="button" onClick={onPull} className="py-2.5 rounded-xl bg-indigo-600 text-white font-bold">
+                Pull from Cloud
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    function IndexedDbStorageModal({ userData, currentUserKey, onImportWorkspace, onClose, showToast }) {
+      const [importJson, setImportJson] = useState('');
+      const [quotaInfo, setQuotaInfo] = useState('Checking IndexedDB quota...');
+
+      useEffect(() => {
+        if (navigator.storage && navigator.storage.estimate) {
+          navigator.storage.estimate().then((est) => {
+            const usedMb = ((est.usage || 0) / (1024 * 1024)).toFixed(2);
+            const quotaMb = Math.round((est.quota || 0) / (1024 * 1024));
+            setQuotaInfo(`${usedMb} MB used of ~${quotaMb} MB available in IndexedDB`);
+          });
+        } else {
+          setQuotaInfo('IndexedDB active (unlimited workspace capacity)');
+        }
+      }, []);
+
+      function exportBackup() {
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify({ email: currentUserKey, workspace: userData }, null, 2)], { type: 'application/json' })
+        );
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `nexisity-backup-${getTodayKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Backup JSON downloaded!');
+      }
+
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-slate-900 text-slate-200 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4 text-xs">
+            <div className="flex justify-between items-center">
+              <h2 className="text-base font-extrabold">IndexedDB Storage & Backup</h2>
+              <button type="button" onClick={onClose} className="p-1.5 rounded-xl bg-slate-800">
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800 text-indigo-300 font-bold">{quotaInfo}</div>
+            <button type="button" onClick={exportBackup} className="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold">
+              Download Workspace Backup (.json)
+            </button>
+            <textarea
+              rows={4}
+              value={importJson}
+              onChange={(e) => setImportJson(e.target.value)}
+              placeholder="Paste backup JSON here to restore..."
+              className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                try {
+                  const parsed = JSON.parse(importJson.trim());
+                  const ws = parsed.workspace || parsed;
+                  if (ws && typeof ws === 'object') onImportWorkspace(ws);
+                } catch (e) {
+                  showToast('Invalid JSON format.');
+                }
+              }}
+              className="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold"
+            >
+              Restore Pasted Backup
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    function PrivacyPolicyModal({ onClose }) {
+      return (
+        <div className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+          <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4 my-auto text-xs text-slate-300">
+            <div className="flex justify-between items-center">
+              <h2 className="text-base font-extrabold text-white">Privacy & Data Policy</h2>
+              <button type="button" onClick={onClose} className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:text-white">
+                <Icon name="x" className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-2.5 leading-relaxed">
+              <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
+                <p className="font-bold text-indigo-300 mb-0.5">1. Local-First On-Device Storage</p>
+                <p>
+                  All notes, flashcards, PDFs, camera scans, and voice recordings stay inside your browser storage (IndexedDB & LocalStorage) on your own device.
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
+                <p className="font-bold text-emerald-300 mb-0.5">2. Optional Cloud Sync</p>
+                <p>
+                  Data is never transmitted to external servers unless you explicitly configure and trigger your own Supabase project sync.
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl bg-slate-950 border border-slate-800">
+                <p className="font-bold text-purple-300 mb-0.5">3. Camera, Microphone & Ad Disclosure</p>
+                <p>
+                  Camera and microphone access is activated only when you initiate OCR scanning or Voice Memos. Standard non-sensitive ad cookies may be used when online if ad scripts are inserted into the designated transition ad slots.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 12. SAFE MOUNTING
+    // =========================================================================
+    const container = document.getElementById('root');
+    if (container) {
+      const root = ReactDOM.createRoot(container);
+      root.render(
+        <NexisityErrorBoundary>
+          <NexisityWorkspace />
+        </NexisityErrorBoundary>
+      );
+    }
+  </script>
+</body>
+</html>
